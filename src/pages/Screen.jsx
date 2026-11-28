@@ -3,11 +3,47 @@ import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize, Pause, WifiOff } from 'lucide-react';
 import { useScreenData } from '../ads/useScreenData';
-import { adStatus, imageRef } from '../ads/defaults';
+import { INTRO_VIDEO, INTRO_VIDEO_WIDE, adStatus, imageRef, videoSrc } from '../ads/defaults';
 import { Showroom, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
 import { img } from '../data/images';
 import { products as liveProducts } from '../data/products';
 import { STORE } from '../data/store';
+
+/**
+ * Full-screen video: everything else fades away while the clip plays, then
+ * comes back when it ends (the screen moves on to the next ad).
+ */
+function FullScreenVideo({ src, poster, loop, paused, onEnded }) {
+  const ref = useRef(null);
+  // the brand intro has a landscape cut that fills a normal TV edge to edge
+  const landscape = typeof window !== 'undefined' && window.innerWidth > window.innerHeight;
+  const file = src === INTRO_VIDEO && landscape ? INTRO_VIDEO_WIDE : src;
+  const fills = file === INTRO_VIDEO_WIDE;
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (paused) v.pause?.();
+    else v.play?.().catch(() => {});
+  }, [paused]);
+  return (
+    <motion.div
+      className="absolute inset-0 z-40 grid place-items-center overflow-hidden bg-[#080504]"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {/* any other clip: its photo, softly blurred, fills the screen behind it — no black bars */}
+      {!fills && poster && (
+        <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover" style={{ filter: 'blur(36px) brightness(.45) saturate(1.1)' }} />
+      )}
+      {!fills && <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 55% 75% at 50% 50%, rgba(217,181,111,.14), rgba(8,5,4,.55) 75%)' }} />}
+      <motion.video
+        ref={ref} src={file} poster={fills ? undefined : poster} muted playsInline autoPlay loop={loop}
+        onEnded={onEnded} onError={onEnded}
+        initial={{ scale: fills ? 1.03 : 0.96 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className={fills ? 'absolute inset-0 h-full w-full object-cover' : 'relative h-full max-w-full object-contain shadow-[0_0_120px_-20px_rgba(217,181,111,.35)]'}
+      />
+    </motion.div>
+  );
+}
 
 /** Decode the next ad's photo ahead of time (smooth slide changes). */
 function preloadAd(ad) {
@@ -78,6 +114,8 @@ export default function Screen() {
   const safeIndex = live.length ? ((pos % live.length) + live.length) % live.length : 0;
   const current = live[safeIndex];
   const duration = Math.min(120, Math.max(3, Number(current?.duration) || 8));
+  // video ads play full screen by default (turn off per ad in the editor)
+  const fullVideo = !!(current && videoSrc(current.video) && current.fullVideo !== false);
 
   const go = useCallback((dir = 1) => {
     if (!live.length) return;
@@ -85,12 +123,13 @@ export default function Screen() {
     setCycle((c) => c + 1);
   }, [live.length]);
 
-  // advance after the current ad's duration
+  // advance after the current ad's duration (full-screen videos move on when they end;
+  // the long timer is only a safety net in case the clip never reports "ended")
   useEffect(() => {
     if (!current || paused || live.length < 2) return;
-    const t = setTimeout(() => go(1), duration * 1000);
+    const t = setTimeout(() => go(1), (fullVideo ? Math.max(duration, 90) : duration) * 1000);
     return () => clearTimeout(t);
-  }, [current, paused, live.length, duration, go, cycle]);
+  }, [current, paused, live.length, duration, go, cycle, fullVideo]);
 
   // decode the next ad's photo ahead of time
   useEffect(() => {
@@ -129,8 +168,9 @@ export default function Screen() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <ScreenChrome settings={settings} rates={rates} store={data.store} now={now} progressKey={`${cycle}-${current?.id}`} duration={live.length > 1 ? duration : 0} paused={paused} light={current?.theme === 'light'} hideRates={board || current?.kind === 'rates'} reviewQr={!board}>
-        <Showroom ads={live} data={{ ...data, rates }} pos={pos} cycle={cycle} board={board} />
+      <div className={`absolute inset-0 transition-opacity duration-700 ${fullVideo ? 'opacity-0' : 'opacity-100'}`} aria-hidden={fullVideo || undefined}>
+      <ScreenChrome settings={settings} rates={rates} store={data.store} now={now} progressKey={`${cycle}-${current?.id}`} duration={live.length > 1 && !fullVideo ? duration : 0} paused={paused} light={current?.theme === 'light'} hideRates={board || current?.kind === 'rates'} reviewQr={!board}>
+        <Showroom ads={live} data={{ ...data, rates }} pos={pos} cycle={cycle} board={board} videoOff={fullVideo} />
 
         {!loading && !current && !board && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-cocoa text-center text-champagne">
@@ -142,6 +182,14 @@ export default function Screen() {
           </div>
         )}
       </ScreenChrome>
+      </div>
+
+      <AnimatePresence>
+        {fullVideo && (
+          <FullScreenVideo key={`${current.id}-${cycle}`} src={videoSrc(current.video)} poster={img(imageRef(current.image)).src}
+            loop={live.length < 2} paused={paused} onEnded={() => go(1)} />
+        )}
+      </AnimatePresence>
 
       {offline && (
         <div className="pointer-events-none absolute right-6 top-28 z-30 flex items-center gap-2 rounded-full bg-cocoa/90 px-3 py-1.5 text-xs text-champagne" title="Showing the last saved ads">

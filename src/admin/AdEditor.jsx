@@ -162,6 +162,12 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
 
                 {ad.kind !== 'product' && <ImageField label={isStd ? 'Photo' : 'Background photo'} value={ad.image} onChange={set('image')} aspect="aspect-[16/7]" />}
                 {isStd && <VideoField value={ad.video || ''} onChange={set('video')} error={errors.video} />}
+                {isStd && videoSrc(ad.video) && (
+                  <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
+                    <Toggle checked={ad.fullVideo !== false} onChange={set('fullVideo')} label="Play the video full screen"
+                      hint="Rates, stand and text fade away while it plays, then everything comes back and the next ad starts. Off: the video plays inside the card." />
+                  </div>
+                )}
                 {isStd && (
                   <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
                     <Toggle checked={ad.waQr !== false} onChange={set('waQr')} label="WhatsApp QR on this ad"

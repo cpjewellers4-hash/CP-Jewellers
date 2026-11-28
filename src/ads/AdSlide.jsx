@@ -124,7 +124,7 @@ function Stage({ light, cx = '71%' }) {
 /* Cards                                                               */
 /* ------------------------------------------------------------------ */
 
-function CardFace({ ad, data, front, near = false, hideTitle = false }) {
+function CardFace({ ad, data, front, near = false, hideTitle = false, videoOff = false }) {
   if (ad.kind === 'rates') {
     const r = (data.rates?.items || []).find((x) => x.price > 0) || data.rates?.items?.[0];
     return (
@@ -154,7 +154,7 @@ function CardFace({ ad, data, front, near = false, hideTitle = false }) {
   const a = resolveAd(ad, data);
   return (
     <div className="relative h-full overflow-hidden bg-[#1a1411]">
-      {videoSrc(a.video) && front ? (
+      {videoSrc(a.video) && front && !videoOff ? (
         <AdVideo src={videoSrc(a.video)} poster={img(imageRef(a.image)).src} play={front} />
       ) : (
         <img src={img(imageRef(a.image)).src} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover"
@@ -169,7 +169,7 @@ function CardFace({ ad, data, front, near = false, hideTitle = false }) {
   );
 }
 
-function Card({ ad, data, front, near = false, light, softReflect = false, dim = 0 }) {
+function Card({ ad, data, front, near = false, light, softReflect = false, dim = 0, videoOff = false }) {
   return (
     <div className={`h-full w-full rounded-[calc(1.4*var(--u))] p-[calc(0.32*var(--u))] ${light ? 'shadow-[0_3cqh_5cqh_-2cqh_rgba(80,60,40,.45)]' : 'shadow-[0_3cqh_6cqh_-2cqh_rgba(0,0,0,.9)]'}`}
       style={{
@@ -178,7 +178,7 @@ function Card({ ad, data, front, near = false, light, softReflect = false, dim =
         WebkitBoxReflect: videoSrc(ad.video) && front ? undefined : `below 1.4cqh linear-gradient(transparent ${softReflect ? '86%' : '62%'}, ${light ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.22)'})`,
       }}>
       <div className="relative h-full w-full overflow-hidden rounded-[calc(1.1*var(--u))]">
-        <CardFace ad={ad} data={data} front={front} near={near} hideTitle={softReflect && front} />
+        <CardFace ad={ad} data={data} front={front} near={near} hideTitle={softReflect && front} videoOff={videoOff} />
         {front && isStdKind(ad.kind) && ad.waQr !== false && <WaTile ad={ad} />}
         {/* glass gloss */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,.16)_0%,rgba(255,255,255,0)_38%)]" />
@@ -199,7 +199,7 @@ const CARD_W = 'var(--card-w)'; // see .tv-scope in index.css
 const CARD_H = 'var(--card-h)';
 
 /** 3D ring of cards. `pos` grows forever so the stand never spins backwards on wrap. */
-function Carousel({ ads, data, pos, light, still = false, cx = '71%', top = '17cqh', softReflect = false }) {
+function Carousel({ ads, data, pos, light, still = false, cx = '71%', top = '17cqh', softReflect = false, videoOff = false }) {
   // At least 6 positions so the ring looks full — always a multiple of the ad
   // count, so the card in front is the same ad the info panel describes.
   const len = ads.length;
@@ -224,7 +224,7 @@ function Carousel({ ads, data, pos, light, still = false, cx = '71%', top = '17c
                 opacity: dist <= 2 ? 1 : 0,
                 transition: still ? 'none' : 'opacity 1.2s ease',
               }}>
-              <Card ad={ad} data={data} front={front} near={dist === 1} light={light} softReflect={softReflect} dim={front ? 0 : dist === 1 ? 0.5 : 0.78} />
+              <Card ad={ad} data={data} front={front} near={dist === 1} light={light} softReflect={softReflect} videoOff={videoOff} dim={front ? 0 : dist === 1 ? 0.5 : 0.78} />
             </div>
           );
         })}
@@ -433,7 +433,7 @@ export function AdSlide({ ad, data = {}, board = false }) {
 /** True when the screen should show the permanent rate board. */
 export const hasRateBoard = (settings, rates) => settings?.showRates !== false && (rates?.items || []).some((r) => Number(r.price) > 0);
 
-export function Showroom({ ads, data, pos, cycle, board = false }) {
+export function Showroom({ ads, data, pos, cycle, board = false, videoOff = false }) {
   const n = ads.length;
   if (!n) return board ? <div className="absolute inset-0"><Stage light={false} cx={BOARD_CX} /><RateBoard rates={data.rates} store={data.store} /></div> : null;
   const index = ((pos % n) + n) % n;
@@ -445,7 +445,7 @@ export function Showroom({ ads, data, pos, cycle, board = false }) {
         <motion.div key={light ? 'l' : 'd'} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
           <Stage light={light} cx={BOARD_CX} />
         </motion.div>
-        <Carousel ads={ads} data={data} pos={pos} light={light} cx={BOARD_CX} top="15cqh" softReflect />
+        <Carousel ads={ads} data={data} pos={pos} light={light} cx={BOARD_CX} top="15cqh" softReflect videoOff={videoOff} />
         <AdCaption key={`${ad.id}-${cycle}`} ad={ad} data={data} light={light} motionOn />
         <RateBoard rates={data.rates} store={data.store} />
       </div>
@@ -456,7 +456,7 @@ export function Showroom({ ads, data, pos, cycle, board = false }) {
       <motion.div key={light ? 'l' : 'd'} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
         <Stage light={light} />
       </motion.div>
-      <Carousel ads={ads} data={data} pos={pos} light={light} />
+      <Carousel ads={ads} data={data} pos={pos} light={light} videoOff={videoOff} />
       {/* scrim so side cards never fight the big type */}
       <div data-tv="scrim" className="pointer-events-none absolute inset-y-0 left-0 w-[52%]" style={{ background: light ? 'linear-gradient(90deg,#f4ede3 0%,#f4ede3 62%,rgba(244,237,227,0) 100%)' : 'linear-gradient(90deg,#0c0907 0%,rgba(12,9,7,.96) 62%,rgba(12,9,7,0) 100%)' }} />
       <InfoPanel key={`${ad.id}-${cycle}`} ad={ad} data={data} motionOn light={light} index={index} total={n} />

@@ -63,6 +63,7 @@ export const blankAd = (kind = 'custom') => ({
   cta: '',
   image: kind === 'visit' ? 'neckLayers' : 'roseRing',
   video: '', // optional clip: media:<id> or https link (plays on the TV instead of the photo)
+  fullVideo: true, // video plays full screen (everything else hides until it ends)
   waQr: true, // WhatsApp QR on custom / product / offer slides
   waText: '', // custom WhatsApp message (empty → “I’d like to know about …”)
   offerEnds: '', // offer slides: local date-time the countdown runs to
@@ -121,3 +122,5 @@ export const videoSrc = (ref) => {
 
 /** Brand intro clip that ships with the site. */
 export const INTRO_VIDEO = '/videos/cp-intro.webm';
+/** Same intro laid out for a landscape TV — used when it plays full screen. */
+export const INTRO_VIDEO_WIDE = '/videos/cp-intro-wide.webm';
