@@ -1,7 +1,7 @@
 // One request handler for the whole /api surface. Used by the Vite dev/preview
 // middleware locally and by the Vercel function in production.
 import { randomBytes } from 'node:crypto';
-import { kvGet, kvGetMany, kvSet, mediaDelete, mediaGet, mediaList, mediaPut, usingTurso } from './db.js';
+import { DEFAULT_TURSO_URL, kvGet, kvGetMany, kvSet, mediaDelete, mediaGet, mediaList, mediaPut, usingTurso } from './db.js';
 import { LIVE_TTL, computeLiveItems, fetchSpot } from './liveRates.js';
 import { clearCookie, createSession, hashPassword, isAuthed, sessionCookie, verifyPassword } from './auth.js';
 
@@ -126,12 +126,21 @@ export async function handle(req, res, pathOverride) {
     if (method === 'GET' && path === '/api/health') {
       const env = { TURSO_DATABASE_URL: !!process.env.TURSO_DATABASE_URL, TURSO_AUTH_TOKEN: !!process.env.TURSO_AUTH_TOKEN, SESSION_SECRET: !!process.env.SESSION_SECRET };
       const url = String(process.env.TURSO_DATABASE_URL || '');
-      const looksRight = !url || (url.startsWith('libsql://') && !/\s|["']/.test(url));
+      const token = String(process.env.TURSO_AUTH_TOKEN || '');
+      const info = {
+        database: usingTurso() ? 'turso' : 'local',
+        settings: env,
+        urlLooksRight: !url || (url.startsWith('libsql://') && !/\s|["']/.test(url)),
+        urlSource: url === DEFAULT_TURSO_URL ? 'built-in default' : url ? 'environment' : 'none',
+        tokenLooksRight: !token || token.startsWith('eyJ'), // a Turso token is a JWT; a libsql:// value here means the boxes were swapped
+        // names only (never values) of database-looking settings this deployment can see
+        envNames: Object.keys(process.env).filter((k) => /TURSO|LIBSQL|DATABASE|SESSION_SECRET/i.test(k)).sort(),
+      };
       try {
         await kvGet('admin_auth');
-        return send(res, 200, { ok: true, database: usingTurso() ? 'turso' : 'local', settings: env, urlLooksRight: looksRight });
+        return send(res, 200, { ok: true, ...info });
       } catch (e) {
-        return send(res, 503, { ok: false, database: usingTurso() ? 'turso' : 'local', settings: env, urlLooksRight: looksRight, problem: dbProblem(e) || 'Database error.' });
+        return send(res, 503, { ok: false, ...info, problem: dbProblem(e) || 'Database error.' });
       }
     }
 

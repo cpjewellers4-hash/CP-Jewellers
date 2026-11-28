@@ -11,6 +11,15 @@ const clean = (v) => String(v || '').trim().replace(/^["']+|["']+$/g, '').trim()
 for (const k of ['TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN', 'SESSION_SECRET']) {
   if (process.env[k] !== undefined) process.env[k] = clean(process.env[k]);
 }
+// Accept the address under other common names too.
+if (!process.env.TURSO_DATABASE_URL) {
+  const alt = ['TURSO_URL', 'TURSO_DB_URL', 'TURSO_DATABASE', 'LIBSQL_URL', 'DATABASE_URL'].find((k) => clean(process.env[k]).startsWith('libsql://'));
+  if (alt) process.env.TURSO_DATABASE_URL = clean(process.env[alt]);
+}
+// The shop's own Turso database. Its address is not a secret (the token is,
+// and stays in the environment), so use it when only the token was set.
+export const DEFAULT_TURSO_URL = 'libsql://cp-jeweller-cpjewellers.aws-ap-south-1.turso.io';
+if (!process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN) process.env.TURSO_DATABASE_URL = DEFAULT_TURSO_URL;
 
 export function getClient() {
   if (client) return client;
