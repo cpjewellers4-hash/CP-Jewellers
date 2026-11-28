@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Phone, MapPin, Star, ArrowUpRight } from 'lucide-react';
 import Newsletter from './Newsletter';
+import Qr from '../ads/Qr';
 import { useGsap } from '../hooks/useGsap';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { collections } from '../data/collections';
-import { STORE } from '../data/store';
+import { STORE, areasLabel, storeLocations } from '../data/store';
 import { SITE } from '../data/site';
 
 const getCols = () => [
@@ -42,8 +43,14 @@ export default function Footer() {
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-champagne/75">
                 {SITE.texts.footerAbout}
               </p>
-              <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-champagne/10 px-4 py-2 text-sm text-champagne/90 transition-colors hover:bg-champagne/20">
-                <Star size={14} className="fill-gold text-gold" aria-hidden /> {STORE.rating} on Google · {STORE.reviews} reviews
+              <a href={STORE.reviewLink} target="_blank" rel="noreferrer" aria-label={`Review ${STORE.name} on Google`}
+                className="group mt-6 flex w-fit items-center gap-4 rounded-2xl bg-champagne/10 p-3 pr-6 transition-colors hover:bg-champagne/15">
+                <span className="block rounded-xl bg-[#F8F3ED] p-1.5"><Qr value={STORE.reviewLink} className="h-[84px] w-[84px]" /></span>
+                <span className="block">
+                  <span className="label block text-[0.68rem] text-gold">Scan to review us</span>
+                  <span className="mt-1 block font-display text-lg leading-tight text-cream">Loved your jewellery?<br />Tell others on Google</span>
+                  <span className="mt-1.5 flex items-center gap-1.5 text-xs text-champagne/75"><Star size={12} className="fill-gold text-gold" aria-hidden /> {STORE.rating} · {STORE.reviews} reviews</span>
+                </span>
               </a>
             </div>
 
@@ -61,14 +68,21 @@ export default function Footer() {
             </div>
 
             <div data-reveal className="lg:col-span-3 lg:col-start-10">
-              <p className="label mb-6 text-cream">Visit the store</p>
-              <ul className="space-y-4 text-sm text-champagne/80">
-                <li className="flex gap-3">
-                  <MapPin size={16} strokeWidth={1.3} className="mt-0.5 shrink-0" />
-                  <address className="not-italic">{STORE.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
-                </li>
+              <p className="label mb-6 text-cream">{storeLocations().length > 1 ? 'Visit our stores' : 'Visit the store'}</p>
+              <ul className="space-y-5 text-sm text-champagne/80">
+                {storeLocations().map((l) => (
+                  <li key={l.address} className="flex gap-3">
+                    <MapPin size={16} strokeWidth={1.3} className="mt-0.5 shrink-0" />
+                    <div>
+                      <p className="label mb-1 text-[0.68rem] text-gold">{l.label}</p>
+                      <a href={l.mapsUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-cream">
+                        <address className="not-italic">{l.addressLines.map((x) => <span key={x} className="block">{x}</span>)}</address>
+                      </a>
+                      {l.plusCode && <p className="mt-1 text-xs text-champagne/55">Plus code: {l.plusCode}</p>}
+                    </div>
+                  </li>
+                ))}
                 <li><a href={`tel:${STORE.tel}`} className="flex gap-3 transition-colors hover:text-cream"><Phone size={16} strokeWidth={1.3} className="mt-0.5" /> {STORE.phone}</a></li>
-                <li className="text-xs text-champagne/60">Plus code: {STORE.plusCode}</li>
               </ul>
               <div className="mt-8">
                 <p className="label mb-4 text-cream">Stay updated</p>
@@ -85,8 +99,8 @@ export default function Footer() {
           {/* Bottom bar */}
           {/* right padding keeps the floating back-to-top button clear of the credit */}
           <div className="flex flex-col gap-3 border-t border-champagne/15 py-6 pr-16 text-xs text-champagne/60 lg:flex-row lg:items-center lg:justify-between lg:pr-14">
-            <p>© {new Date().getFullYear()} {STORE.name}, {STORE.area}. All rights reserved.</p>
-            <p className="lg:text-center">Product photos are representative · Online orders are a demo — please visit or call the store.</p>
+            <p>© {new Date().getFullYear()} {STORE.name}, {areasLabel()}. All rights reserved.</p>
+            <p className="lg:text-center">Product photos are representative · Send your picks on WhatsApp for today’s price.</p>
             <p className="flex flex-wrap items-center gap-x-1.5">
               <span>Designed &amp; Developed by</span>
               <a

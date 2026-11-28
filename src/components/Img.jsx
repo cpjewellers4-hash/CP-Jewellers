@@ -1,10 +1,24 @@
+import { useEffect, useRef, useState } from 'react';
 import { img } from '../data/images';
 
-/** Responsive, lazy-loaded image with intrinsic dimensions (no layout shift). */
-export default function Img({ name, alt, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, className = '', ...rest }) {
+/**
+ * Responsive, lazy-loaded image with intrinsic dimensions (no layout shift).
+ * Below-the-fold images load only when they near the viewport and fade in;
+ * `priority` images (first screen) load eagerly with no fade.
+ */
+export default function Img({ name, alt, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, className = '', onLoad, ...rest }) {
   const i = img(name);
+  const ref = useRef(null);
+  const [loaded, setLoaded] = useState(priority);
+
+  // already in the browser cache → show at once (no fade flash)
+  useEffect(() => {
+    if (!priority && ref.current?.complete && ref.current.naturalWidth) setLoaded(true);
+  }, [priority, i.src]);
+
   return (
     <img
+      ref={ref}
       src={i.src}
       srcSet={i.srcSet}
       sizes={sizes}
@@ -14,7 +28,9 @@ export default function Img({ name, alt, sizes = '(min-width: 1024px) 50vw, 100v
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : undefined}
       decoding="async"
-      className={className}
+      onLoad={(e) => { setLoaded(true); onLoad?.(e); }}
+      onError={() => setLoaded(true)}
+      className={`${priority ? '' : `img-lazy ${loaded ? 'is-loaded' : ''}`} ${className}`}
       {...rest}
     />
   );

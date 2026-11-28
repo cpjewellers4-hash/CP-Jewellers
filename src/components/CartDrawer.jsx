@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Minus, Plus, ShoppingBag } from 'lucide-react';
-import { useCart, useUI, selectSubtotal, selectCount, MAX_ITEM_QTY } from '../store/cartStore';
-import { getProduct, formatPrice } from '../data/products';
+import { X, Minus, Plus, ShoppingBag, MessageCircle } from 'lucide-react';
+import { useCart, useUI, selectCount, MAX_ITEM_QTY } from '../store/cartStore';
+import { getProduct } from '../data/products';
+import { getCollection } from '../data/collections';
+import { STORE, whatsappUrl } from '../data/store';
 import { drawerVariants, fadeVariants, EASE_LUXE } from '../animations/pageTransitions';
 import Img from './Img';
 
@@ -12,8 +14,19 @@ export default function CartDrawer() {
   const items = useCart((s) => s.items);
   const setQty = useCart((s) => s.setQty);
   const remove = useCart((s) => s.remove);
-  const subtotal = useCart(selectSubtotal);
   const count = useCart(selectCount);
+
+  // "I like these pieces" message with names, quantities and links
+  const sendOnWhatsApp = () => {
+    const lines = items.map((item, i) => {
+      const p = getProduct(item.id);
+      if (!p) return null;
+      const cat = getCollection(p.category)?.name || p.category;
+      return `${i + 1}. ${p.name}${cat ? ` (${cat})` : ''} × ${item.qty}\n   ${window.location.origin}/product/${p.id}`;
+    }).filter(Boolean);
+    const text = `Namaste ${STORE.name} 🙏\n\nMujhe ye jewellery pasand aayi hai:\n\n${lines.join('\n')}\n\nKripya aaj ka price aur availability bataiye.`;
+    window.open(whatsappUrl(text), '_blank', 'noopener');
+  };
 
   useEffect(() => {
     if (!cartOpen) return;
@@ -77,7 +90,6 @@ export default function CartDrawer() {
                                 <p className="label text-xs text-muted">{p.category}</p>
                                 <Link to={`/product/${p.id}`} onClick={closeCart} className="mt-1 block font-display text-xl leading-tight">{p.name}</Link>
                               </div>
-                              <p className="font-display text-lg">{formatPrice(p.price * item.qty)}</p>
                             </div>
                             <div className="mt-auto flex items-center justify-between pt-3">
                               <div className="flex items-center rounded-full border border-line">
@@ -94,12 +106,11 @@ export default function CartDrawer() {
                   </AnimatePresence>
                 </ul>
                 <div className="border-t border-line px-6 py-6 sm:px-8">
-                  <div className="flex items-baseline justify-between">
-                    <span className="label">Subtotal</span>
-                    <span className="font-display text-3xl">{formatPrice(subtotal)}</span>
-                  </div>
-                  <p className="mt-2 text-xs text-muted">Complimentary insured shipping. Taxes calculated at checkout.</p>
-                  <Link to="/checkout" onClick={closeCart} className="btn btn-dark mt-5 w-full">Proceed to checkout</Link>
+                  <p className="font-display text-2xl leading-snug">Liked these pieces?</p>
+                  <p className="mt-1.5 text-sm text-muted">Send your picks to us on WhatsApp — we’ll reply with today’s price and availability.</p>
+                  <button type="button" onClick={sendOnWhatsApp} className="btn mt-5 w-full bg-[#1f8f4e] text-white hover:bg-[#187a42]">
+                    <MessageCircle size={16} /> Send on WhatsApp
+                  </button>
                   <button type="button" onClick={closeCart} className="label link-underline mx-auto mt-4 block text-xs text-muted">Continue shopping</button>
                 </div>
               </>

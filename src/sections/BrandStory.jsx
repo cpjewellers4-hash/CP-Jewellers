@@ -5,13 +5,13 @@ import SectionCard from '../components/SectionCard';
 import { useGsap } from '../hooks/useGsap';
 import { revealLines, fadeUp } from '../animations/scrollAnimations';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
-import { STORE } from '../data/store';
+import { STORE, storeLocations } from '../data/store';
 import { SITE } from '../data/site';
 
 const getPillars = () => [
   { Icon: Gem, title: 'For every occasion', text: 'Weddings, festivals, gifts or everyday wear — find jewellery for every moment under one roof.' },
   { Icon: HeartHandshake, title: 'Personal guidance', text: 'Come in, try pieces on and get honest help choosing what suits you and your budget.' },
-  { Icon: MapPin, title: 'Easy to find', text: `${STORE.addressLines[0]}, ${STORE.area} — call ${STORE.phone} before you visit.` },
+  { Icon: MapPin, title: 'Easy to find', text: `${storeLocations().map((l) => `${l.addressLines[0]}, ${String(l.area).split(',')[0]}`).join(' · ')} — call ${STORE.phone} before you visit.` },
 ];
 
 export default function BrandStory() {

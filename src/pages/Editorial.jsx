@@ -18,7 +18,7 @@ const GUIDES = [
 export default function Editorial() {
   const scope = useGsap((root) => fadeUp(root.querySelectorAll('[data-meta]'), { stagger: 0.1, y: 20 }));
   return (
-    <Page title="Guides" description="Jewellery guides and style notes from C.P. Jewellers, Supela, Bhilai.">
+    <Page title="Guides" description="Jewellery guides and style notes from C.P. Jewellers, Kohka & Supela, Bhilai.">
       <PageHeader
         eyebrow="Guides"
         title={<>Jewellery <em>notes</em></>}

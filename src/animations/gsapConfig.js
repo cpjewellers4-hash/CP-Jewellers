@@ -7,6 +7,10 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
 gsap.defaults({ ease: 'expo.out', duration: 1.2 });
 ScrollTrigger.config({ ignoreMobileResize: true });
+// The app restores scroll itself on Back / Forward (see App.jsx). ScrollTrigger
+// re-applies whatever mode it saw at start-up after every refresh, so tell it
+// "manual" — otherwise the browser jumps first and fights our restore.
+ScrollTrigger.clearScrollMemory('manual');
 
 export const EASE = {
   luxe: 'expo.out',
@@ -25,6 +29,14 @@ export const getLenis = () => lenisInstance;
 export function scrollToTop(immediate = false) {
   if (lenisInstance) lenisInstance.scrollTo(0, { immediate, duration: 1.6 });
   else window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' });
+}
+
+/** Jump to a scroll position (works even while Lenis is paused). */
+export function scrollToY(y) {
+  if (lenisInstance) {
+    lenisInstance.resize(); // page height may have changed since Lenis last measured
+    lenisInstance.scrollTo(y, { immediate: true, force: true });
+  } else window.scrollTo(0, y);
 }
 
 export function lockScroll(locked) {

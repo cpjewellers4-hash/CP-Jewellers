@@ -16,10 +16,11 @@ export function ImagePickerModal({ open, value, onPick, onClose }) {
   const [uploads, setUploads] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [saved, setSaved] = useState('');
   const [url, setUrl] = useState(/^https?:/.test(value || '') ? value : '');
   const fileRef = useRef(null);
 
-  const load = () => api.media().then((d) => setUploads(d.items)).catch((e) => setError(e.message));
+  const load = () => api.media().then((d) => setUploads(d.items.filter((x) => String(x.type).startsWith('image/')))).catch((e) => setError(e.message));
   useEffect(() => { if (open && tab === 'uploads' && uploads === null) load(); }, [open, tab, uploads]);
   useEffect(() => {
     if (!open) return;
@@ -33,10 +34,15 @@ export function ImagePickerModal({ open, value, onPick, onClose }) {
     e.target.value = '';
     if (!files.length) return;
     setError('');
+    setSaved('');
     setBusy(true);
     let last = null;
+    let before = 0;
+    let after = 0;
     try {
-      for (const f of files) last = await api.uploadImage(f);
+      for (const f of files) { last = await api.uploadImage(f); before += last.before || 0; after += last.after || 0; }
+      const size = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+      if (before) setSaved(`Compressed ${files.length > 1 ? `${files.length} photos` : 'photo'}: ${size(before)} → ${size(after)} (${Math.max(0, Math.round((1 - after / before) * 100))}% smaller)`);
       await load();
       if (last && files.length === 1) onPick(`media:${last.id}`);
     } catch (err) { setError(err.message); }
@@ -99,9 +105,10 @@ export function ImagePickerModal({ open, value, onPick, onClose }) {
                   <button type="button" onClick={() => fileRef.current?.click()} disabled={busy}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-white/60 px-4 py-6 text-sm transition-colors hover:border-cocoa disabled:opacity-60">
                     {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
-                    {busy ? 'Uploading…' : 'Upload photos from this device'}
+                    {busy ? 'Compressing & uploading…' : 'Upload photos from this device'}
                   </button>
-                  <p className="mt-2 text-xs text-muted">JPG, PNG or WebP. Photos are resized to 1920px and saved on the server, so every device can use them.</p>
+                  <p className="mt-2 text-xs text-muted">JPG, PNG or WebP. Every photo is compressed automatically (≈350 KB, up to 1920px) so the site and TV stay fast.</p>
+                  {saved && <p role="status" className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-800">{saved}</p>}
                   {uploads === null ? (
                     <p className="mt-4 text-sm text-muted">Loading…</p>
                   ) : uploads.length === 0 ? (
@@ -138,7 +145,7 @@ export function ImageField({ label, value, onChange, aspect = 'aspect-[4/3]', on
       {label && <p className="label mb-1.5 px-1 text-xs text-muted">{label}</p>}
       <div className="group relative">
         <button type="button" onClick={() => setOpen(true)} className={`relative block w-full overflow-hidden rounded-2xl bg-sand ring-1 ring-line ${aspect}`}>
-          {value ? <img src={thumb(value)} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-muted"><ImagePlus size={22} /></span>}
+          {value ? <img src={thumb(value)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-muted"><ImagePlus size={22} /></span>}
           <span className="absolute inset-x-2 bottom-2 rounded-full bg-cream/95 px-3 py-1.5 text-center text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100">Change photo</span>
         </button>
         {onRemove && (

@@ -6,6 +6,7 @@ export const KINDS = [
   { id: 'product', label: 'Product spotlight', hint: 'Pick a product — photo, name and price fill in' },
   { id: 'rates', label: 'Gold rate board', hint: 'Shows today’s rates from the Gold rates page' },
   { id: 'visit', label: 'Visit us + QR', hint: 'QR code to Google Maps, address and phone' },
+  { id: 'offer', label: 'Offer + countdown', hint: 'Festive offer with a live countdown to its end' },
 ];
 export const LAYOUTS = [
   { id: 'split', label: 'Arch' },
@@ -32,7 +33,7 @@ export const defaultSettings = () => ({
   ratesInTicker: false,
   showRates: true, // elegant rate plaque at the top of the screen
   // {name} {address} {phone} {area} are filled from Store info at display time
-  tickerText: '{name} · {address} · Call {phone}',
+  tickerText: '{name} · {address} · Also at {branch} · Call {phone}',
 });
 
 export const defaultRates = () => ({
@@ -57,10 +58,14 @@ export const blankAd = (kind = 'custom') => ({
   title: kind === 'rates' ? 'Today’s rates' : kind === 'visit' ? 'Visit us today' : '',
   tagline: kind === 'rates' ? 'Gold & Silver' : kind === 'visit' ? 'Scan for directions' : '',
   subtitle: '',
-  badge: '',
+  badge: kind === 'offer' ? 'Offer' : '',
   price: '',
   cta: '',
   image: kind === 'visit' ? 'neckLayers' : 'roseRing',
+  video: '', // optional clip: media:<id> or https link (plays on the TV instead of the photo)
+  waQr: true, // WhatsApp QR on custom / product / offer slides
+  waText: '', // custom WhatsApp message (empty → “I’d like to know about …”)
+  offerEnds: '', // offer slides: local date-time the countdown runs to
   productId: '',
   layout: 'split',
   theme: 'dark',
@@ -70,15 +75,15 @@ export const blankAd = (kind = 'custom') => ({
   endDate: '',
 });
 
-/** Sample loop shown until the admin publishes their own. */
+/** Default loop until the admin publishes their own: brand intro video, then products. */
 export const sampleScreen = () => ({
   settings: defaultSettings(),
   ads: [
-    { ...blankAd(), id: 'sample-1', title: STORE.name, tagline: 'Timeless Elegance', subtitle: 'Tradition meets modern luxury', cta: `Visit us · ${STORE.area}`, image: 'roseRing', duration: 9 },
-    { ...blankAd('product'), id: 'sample-2', productId: 'diamond-solitaire-ring', tagline: 'Bestseller', cta: 'Ask us in store', layout: 'centered' },
-    { ...blankAd(), id: 'sample-3', badge: 'Bridal', title: 'Jewellery for every celebration', subtitle: 'Necklace sets, earrings and bangles for the big day.', image: 'heroModel', layout: 'full', theme: 'dark' },
-    { ...blankAd('rates'), id: 'sample-4', active: false },
-    { ...blankAd('visit'), id: 'sample-5' },
+    { ...blankAd(), id: 'intro', title: STORE.name, tagline: 'Timeless Elegance', cta: 'Kohka · Supela, Bhilai', image: 'roseRing', video: INTRO_VIDEO, waQr: false, duration: 12 },
+    { ...blankAd('product'), id: 'p-solitaire', productId: 'diamond-solitaire-ring', tagline: 'Bestseller', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-heart', productId: 'heart-diamond-necklace', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-bangles', productId: 'gold-bangle-set', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-studs', productId: 'diamond-studs', cta: 'Ask us in store' },
   ],
 });
 
@@ -91,6 +96,7 @@ export function adStatus(ad, now = new Date()) {
   const today = localDate(now);
   if (ad.startDate && today < ad.startDate) return 'scheduled';
   if (ad.endDate && today > ad.endDate) return 'expired';
+  if (ad.kind === 'offer' && ad.offerEnds && now >= new Date(ad.offerEnds)) return 'expired'; // offer over
   return 'live';
 }
 
@@ -101,3 +107,17 @@ export const imageRef = (image) => {
   if (image?.type === 'url') return image.url;
   return 'roseRing';
 };
+
+/** Ad kinds that can carry a WhatsApp QR and a video. */
+export const isStdKind = (kind) => kind === 'custom' || kind === 'product' || kind === 'offer';
+
+/** Playable URL for an ad video ref (media:<id> or https link). */
+export const videoSrc = (ref) => {
+  if (typeof ref !== 'string' || !ref) return '';
+  if (ref.startsWith('media:')) return `/api/media/${ref.slice(6)}`;
+  if (ref.startsWith('/videos/')) return ref; // clips shipped with the site (e.g. the brand intro)
+  return ref.startsWith('https://') ? ref : '';
+};
+
+/** Brand intro clip that ships with the site. */
+export const INTRO_VIDEO = '/videos/cp-intro.webm';

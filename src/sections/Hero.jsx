@@ -9,7 +9,7 @@ import { useUI } from '../store/cartStore';
 import { useReducedMotion } from '../hooks/useMediaQuery';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { EASE_LUXE } from '../animations/pageTransitions';
-import { STORE } from '../data/store';
+import { STORE, areasLabel } from '../data/store';
 import { SITE } from '../data/site';
 
 // Hero slides come from SITE.hero (editable in Admin → Home page).
@@ -196,7 +196,7 @@ export default function Hero() {
             </li>
             <li>
               <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
-                <MapPin size={14} /> {STORE.area}
+                <MapPin size={14} /> {areasLabel()}
               </a>
             </li>
             <li>

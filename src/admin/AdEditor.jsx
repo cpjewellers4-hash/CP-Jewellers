@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Film, Loader2, Trash2, Upload, X } from 'lucide-react';
 import { Field, Segmented, Toggle } from './ui';
 import { ImageField } from './ImagePicker';
-import { AdSlide, ScreenChrome } from '../ads/AdSlide';
-import { KINDS, LAYOUTS, THEMES, imageRef } from '../ads/defaults';
+import { AdSlide, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
+import { INTRO_VIDEO, KINDS, LAYOUTS, THEMES, imageRef, isStdKind, videoSrc } from '../ads/defaults';
+import { api } from './api';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -16,7 +17,58 @@ function validate(ad) {
   const d = Number(ad.duration);
   if (!Number.isFinite(d) || d < 3 || d > 120) e.duration = 'Between 3 and 120 seconds.';
   if (ad.startDate && ad.endDate && ad.endDate < ad.startDate) e.endDate = 'End date is before the start date.';
+  if (ad.kind === 'offer') {
+    if (!ad.title.trim()) e.title = 'Please add a headline, e.g. “Dhanteras offer”.';
+    if (!ad.offerEnds) e.offerEnds = 'When does the offer end?';
+    else if (new Date(ad.offerEnds) <= new Date()) e.offerEnds = 'This time has already passed.';
+  }
+  if (ad.video && !videoSrc(ad.video)) e.video = 'Use an uploaded video, a link starting with https:// or /videos/cp-intro.webm';
   return e;
+}
+
+/** Optional short clip: upload (≤ 4 MB) or paste a link. */
+function VideoField({ value, onChange, error }) {
+  const input = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const isLink = typeof value === 'string' && (value.startsWith('https://') || value.startsWith('/videos/'));
+  const pick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setBusy(true); setMsg('');
+    try { const r = await api.uploadVideo(file); onChange(`media:${r.id}`); }
+    catch (err) { setMsg(err.message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div>
+      <p className="label mb-1.5 px-1 text-xs text-muted">Video (optional)</p>
+      <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
+        {videoSrc(value) ? (
+          <div className="flex items-center gap-3">
+            <video src={videoSrc(value)} muted loop autoPlay playsInline className="h-20 w-32 shrink-0 rounded-xl bg-ink object-cover" />
+            <div className="min-w-0 flex-1 text-sm">
+              <p className="font-medium">{isLink ? 'Video link' : 'Uploaded video'}</p>
+              <p className="truncate text-xs text-muted">{isLink ? value : 'Plays on the TV instead of the photo (muted, looping).'}</p>
+            </div>
+            <button type="button" onClick={() => onChange('')} aria-label="Remove video" className="grid h-10 w-10 place-items-center rounded-full text-red-600 hover:bg-red-50"><Trash2 size={16} /></button>
+          </div>
+        ) : (
+          <div className="grid gap-3">
+            <button type="button" onClick={() => input.current?.click()} disabled={busy} className="btn btn-light min-h-11 w-fit px-5 text-xs disabled:opacity-50">
+              {busy ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />} {busy ? 'Uploading…' : 'Upload MP4 / WebM'}
+            </button>
+            <input ref={input} type="file" accept="video/mp4,video/webm" className="hidden" onChange={pick} />
+            <Field id="ad-video-url" label="…or paste a video link" placeholder="https://…/clip.mp4" value={isLink ? value : ''} onChange={(e) => onChange(e.target.value.trim())} />
+            <button type="button" onClick={() => onChange(INTRO_VIDEO)} className="btn btn-light min-h-10 w-fit px-4 text-xs"><Film size={14} /> Use the C.P. Jewellers intro video</button>
+          </div>
+        )}
+        <p className="mt-2 flex items-start gap-1.5 text-xs text-muted"><Film size={13} className="mt-0.5 shrink-0" /> Best: 5–10 seconds, 720p, under 4 MB. The photo is still used as the cover.</p>
+        {(msg || error) && <p role="alert" className="mt-2 text-xs text-red-600">{msg || error}</p>}
+      </div>
+    </div>
+  );
 }
 
 /** Modal editor with a live 16:9 preview of exactly what the TV will show. */
@@ -46,7 +98,7 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
   };
 
   const products = data?.products || [];
-  const isStd = ad?.kind === 'custom' || ad?.kind === 'product';
+  const isStd = isStdKind(ad?.kind);
 
   return (
     <AnimatePresence>
@@ -94,6 +146,10 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
                   <Field id="ad-tagline" label="Script line (gold)" value={ad.tagline} onChange={set('tagline')} maxLength={40} placeholder="e.g. Timeless Elegance" />
                   {isStd && <Field id="ad-badge" label="Badge" value={ad.badge} onChange={set('badge')} maxLength={24} placeholder="e.g. New, Offer" />}
                 </div>
+                {ad.kind === 'offer' && (
+                  <Field id="ad-offer-ends" type="datetime-local" label="Offer ends *" value={ad.offerEnds || ''} onChange={set('offerEnds')} error={errors.offerEnds}
+                    hint="A live countdown runs to this time. The slide hides itself when the offer is over." />
+                )}
                 {isStd && (
                   <>
                     <Field id="ad-sub" as="textarea" rows={2} label="Description" value={ad.subtitle} onChange={set('subtitle')} maxLength={140} hint="One short sentence reads best on a TV." />
@@ -104,7 +160,18 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
                   </>
                 )}
 
-                {ad.kind !== 'product' && <ImageField label={ad.kind === 'custom' ? 'Photo' : 'Background photo'} value={ad.image} onChange={set('image')} aspect="aspect-[16/7]" />}
+                {ad.kind !== 'product' && <ImageField label={isStd ? 'Photo' : 'Background photo'} value={ad.image} onChange={set('image')} aspect="aspect-[16/7]" />}
+                {isStd && <VideoField value={ad.video || ''} onChange={set('video')} error={errors.video} />}
+                {isStd && (
+                  <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
+                    <Toggle checked={ad.waQr !== false} onChange={set('waQr')} label="WhatsApp QR on this ad"
+                      hint="Customers scan it and a WhatsApp chat opens with a message about this piece." />
+                    {ad.waQr !== false && (
+                      <Field id="ad-wa" className="mt-3" as="textarea" rows={2} label="WhatsApp message (optional)" value={ad.waText || ''} onChange={set('waText')} maxLength={240}
+                        placeholder={`Namaste, mujhe "${ad.title || 'this piece'}" ke baare mein jaanna hai…`} hint="Leave empty for an automatic message with the ad’s name." />
+                    )}
+                  </div>
+                )}
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   {isStd && <Segmented label="Layout" value={ad.layout} options={LAYOUTS} onChange={set('layout')} />}
@@ -122,8 +189,8 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
               <div className="lg:sticky lg:top-0 lg:self-start">
                 <p className="label mb-2 px-1 text-xs text-muted">Live preview (TV 16:9)</p>
                 <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_-30px_rgba(51,37,29,.8)]">
-                  <ScreenChrome settings={settings} rates={data?.rates} store={data?.store} duration={0}>
-                    <AdSlide ad={ad} data={data} />
+                  <ScreenChrome settings={settings} rates={data?.rates} store={data?.store} duration={0} hideRates={hasRateBoard(settings, data?.rates)} reviewQr={!hasRateBoard(settings, data?.rates)}>
+                    <AdSlide ad={ad} data={data} board={hasRateBoard(settings, data?.rates) && ad.kind !== 'rates'} />
                   </ScreenChrome>
                 </div>
               </div>

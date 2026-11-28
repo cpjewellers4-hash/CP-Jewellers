@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Clock, Copy, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Card, Field, IconBtn, PageTitle, Segmented, Toggle, moveItem } from '../ui';
 import AdEditor from '../AdEditor';
-import { AdSlide, ScreenChrome } from '../../ads/AdSlide';
+import { AdSlide, ScreenChrome, hasRateBoard } from '../../ads/AdSlide';
 import { adStatus, blankAd, KINDS, newAdId } from '../../ads/defaults';
 
 const STATUS = {
@@ -86,8 +86,8 @@ export default function ScreenTab({ screen, setScreen, data }) {
         <div className="space-y-6 lg:sticky lg:top-6 lg:self-start">
           <Card title="Preview">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_-30px_rgba(51,37,29,.8)]">
-              <ScreenChrome settings={settings} rates={data.rates} store={data.store} duration={0}>
-                {selected && <AdSlide key={selected.id} ad={selected} data={data} />}
+              <ScreenChrome settings={settings} rates={data.rates} store={data.store} duration={0} hideRates={hasRateBoard(settings, data.rates)} reviewQr={!hasRateBoard(settings, data.rates)}>
+                {selected && <AdSlide key={selected.id} ad={selected} data={data} board={hasRateBoard(settings, data.rates) && selected.kind !== 'rates'} />}
               </ScreenChrome>
             </div>
           </Card>
@@ -96,11 +96,11 @@ export default function ScreenTab({ screen, setScreen, data }) {
               <Toggle checked={settings.showClock} onChange={(v) => setSettings({ showClock: v })} label="Show clock" />
               <Toggle checked={settings.showProgress} onChange={(v) => setSettings({ showProgress: v })} label="Show progress bar" />
               <Toggle checked={settings.showTicker} onChange={(v) => setSettings({ showTicker: v })} label="Show info strip at the bottom" />
-              <Toggle checked={settings.showRates !== false} onChange={(v) => setSettings({ showRates: v })} label="Show gold & silver rates in the top bar" hint="Live or manual rates from the Gold rates page, between the logo and the clock." />
+              <Toggle checked={settings.showRates !== false} onChange={(v) => setSettings({ showRates: v })} label="Gold & silver rate board on the left" hint="Rates stay on the left all the time and ads play on the right. Turn off for full-width ads." />
               <Toggle checked={settings.ratesInTicker} onChange={(v) => setSettings({ ratesInTicker: v })} label="Add today’s gold rates to the info strip" />
             </div>
             {settings.showTicker && (
-              <Field id="ticker" className="mt-4" label="Info strip text" value={settings.tickerText} onChange={(e) => setSettings({ tickerText: e.target.value })} maxLength={160} hint="Use {name}, {address}, {phone} or {area} to fill in your Store info automatically." />
+              <Field id="ticker" className="mt-4" label="Info strip text" value={settings.tickerText} onChange={(e) => setSettings({ tickerText: e.target.value })} maxLength={160} hint="Use {name}, {address} (main store), {branch} (second store), {phone} or {area} to fill in your Store info automatically." />
             )}
           </Card>
         </div>

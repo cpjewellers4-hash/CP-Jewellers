@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import './animations/gsapConfig';
-import { ScrollTrigger, lockScroll, scrollToTop } from './animations/gsapConfig';
+import { ScrollTrigger, lockScroll, scrollToTop, scrollToY } from './animations/gsapConfig';
 import { curtainVariants } from './animations/pageTransitions';
 import { useUI } from './store/cartStore';
 import SmoothScroll from './components/SmoothScroll';
@@ -21,26 +21,71 @@ const loadProduct = () => import('./pages/ProductDetails');
 const loadAbout = () => import('./pages/About');
 const loadEditorial = () => import('./pages/Editorial');
 const loadContact = () => import('./pages/Contact');
-const loadAccount = () => import('./pages/Account');
-const loadCheckout = () => import('./pages/Checkout');
 const loadNotFound = () => import('./pages/NotFound');
-const PAGE_IMPORTS = [loadCollection, loadProduct, loadAbout, loadEditorial, loadContact, loadAccount, loadCheckout, loadNotFound];
+const PAGE_IMPORTS = [loadCollection, loadProduct, loadAbout, loadEditorial, loadContact, loadNotFound];
 
 const Collection = lazy(loadCollection);
 const ProductDetails = lazy(loadProduct);
 const About = lazy(loadAbout);
 const Editorial = lazy(loadEditorial);
 const Contact = lazy(loadContact);
-const Account = lazy(loadAccount);
-const Checkout = lazy(loadCheckout);
 const NotFound = lazy(loadNotFound);
 // Standalone tools (no site chrome, loader or smooth scroll)
 const Screen = lazy(() => import('./pages/Screen'));
+const WaRedirect = lazy(() => import('./pages/WaRedirect'));
 const Admin = lazy(() => import('./pages/Admin'));
-const isStandalone = (path) => /^\/(screen|admin)(\/|$)/.test(path);
+/* ---- scroll positions per history entry (kept for the browser session) ---- */
+const POS_KEY = 'cp-scroll-positions';
+const positions = (() => { try { return JSON.parse(sessionStorage.getItem(POS_KEY)) || {}; } catch { return {}; } })();
+let persistTimer = 0;
+function savePosition(key, y, now = true) {
+  if (!key) return;
+  positions[key] = Math.round(y);
+  const persist = () => {
+    const keys = Object.keys(positions);
+    if (keys.length > 60) delete positions[keys[0]]; // keep it small
+    try { sessionStorage.setItem(POS_KEY, JSON.stringify(positions)); } catch { /* storage blocked */ }
+  };
+  clearTimeout(persistTimer);
+  if (now) persist(); else persistTimer = setTimeout(persist, 300);
+}
+const readPosition = (key) => (key && Number.isFinite(positions[key]) ? positions[key] : null);
+
+/**
+ * Scroll back to y. The page grows while images and sections mount, and
+ * ScrollTrigger refreshes can nudge the scroll, so keep re-checking for a
+ * moment — and stop as soon as the visitor scrolls themselves.
+ */
+let cancelRestore = null;
+function restorePosition(y, onDone) {
+  cancelRestore?.();
+  const start = performance.now();
+  let measured = false;
+  let timer = 0;
+  const stop = () => {
+    clearTimeout(timer);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => window.removeEventListener(e, stop));
+    cancelRestore = null;
+    onDone?.();
+  };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  cancelRestore = stop;
+  const check = () => {
+    const tallEnough = document.documentElement.scrollHeight - window.innerHeight >= y - 2;
+    if (tallEnough && !measured) { measured = true; ScrollTrigger.refresh(); }
+    if (Math.abs(window.scrollY - y) > 30) scrollToY(y);
+    if (performance.now() - start < 2500) timer = setTimeout(check, 150);
+    else stop();
+  };
+  scrollToY(y);
+  timer = setTimeout(check, 50);
+}
+
+const isStandalone = (path) => /^\/(screen|admin|w)(\/|$)/.test(path);
 
 export default function App() {
   const location = useLocation();
+  const navType = useNavigationType(); // 'POP' = browser back / forward
   const standalone = isStandalone(location.pathname);
   const [loading, setLoading] = useState(() => !isStandalone(window.location.pathname));
   const setReady = useUI((s) => s.setReady);
@@ -75,6 +120,35 @@ export default function App() {
     setCurtainKey((k) => k + 1);
   }, [location.pathname]);
 
+  // Remember where each history entry was scrolled to, so Back / Forward
+  // returns to the same spot instead of the top of the page.
+  // The first render with a new location happens before any scroll reset or
+  // restore, so that is where the old position is saved and the target read.
+  const lastKey = useRef(location.key);
+  const nav = useRef({ target: null, busy: false });
+  if (lastKey.current !== location.key) {
+    savePosition(lastKey.current, window.scrollY);
+    nav.current = { target: navType === 'POP' ? readPosition(location.key) : null, busy: true };
+    lastKey.current = location.key;
+  }
+  const settle = useCallback(() => { nav.current.busy = false; }, []);
+  // safety net: never stay "busy" if no page transition runs (e.g. same page)
+  useEffect(() => {
+    const t = setTimeout(settle, 4000);
+    return () => clearTimeout(t);
+  }, [location.key, settle]);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; if (!nav.current.busy) savePosition(lastKey.current, window.scrollY, false); });
+    };
+    const onHide = () => savePosition(lastKey.current, window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', onHide);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); window.removeEventListener('pagehide', onHide); };
+  }, []);
+
   // Recalculate trigger positions once late images/fonts settle
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -83,10 +157,13 @@ export default function App() {
   }, []);
 
   const onExitComplete = () => {
-    if (location.hash) {
-      requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+    const { target } = nav.current;
+    if (target != null) {
+      restorePosition(target, settle);
     } else {
-      scrollToTop(true);
+      if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+      else scrollToTop(true);
+      setTimeout(settle, 400);
     }
     requestAnimationFrame(() => ScrollTrigger.refresh());
   };
@@ -97,6 +174,7 @@ export default function App() {
         <Routes location={location}>
           <Route path="/screen" element={<Screen />} />
           <Route path="/admin/*" element={<Admin />} />
+          <Route path="/w/:id" element={<WaRedirect />} />
         </Routes>
       </Suspense>
     );
@@ -122,8 +200,8 @@ export default function App() {
             <Route path="/our-story" element={<About />} />
             <Route path="/editorial" element={<Editorial />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/account" element={<Account />} />
-            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/account" element={<Navigate to="/" replace />} />
+            <Route path="/checkout" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -1,11 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { pageVariants } from '../animations/pageTransitions';
-import { STORE } from '../data/store';
+import { STORE, areasLabel } from '../data/store';
 
 /** Route wrapper: document metadata + enter/exit transition. */
 export default function Page({ title, description, children, className = '' }) {
-  const full = title ? `${title} — ${STORE.name}` : `${STORE.name} — Jewellery Store in ${STORE.area}`;
+  const full = title ? `${title} — ${STORE.name}` : `${STORE.name} — Jewellery Store in ${areasLabel()}`;
   return (
     <motion.main id="main" variants={pageVariants} initial="initial" animate="enter" exit="exit" className={className}>
       <Helmet>

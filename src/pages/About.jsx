@@ -7,19 +7,18 @@ import SectionCard, { RoundArrow } from '../components/SectionCard';
 import DesignedWithIntention from '../sections/DesignedWithIntention';
 import { useGsap } from '../hooks/useGsap';
 import { revealLines, fadeUp } from '../animations/scrollAnimations';
-import { STORE } from '../data/store';
+import { STORE, areasLabel, storeLocations } from '../data/store';
 
 const STEPS = [
-  ['Visit', 'Come to our store at Akash Ganga, Supela and see the designs in person.', 'ringTray', '/contact'],
+  ['Visit', 'Come to our main store on Sirsa Road, Kohka, or our branch at Akash Ganga, Supela, and see the designs in person.', 'ringTray', '/contact'],
   ['Choose', 'Try pieces on and get help picking what suits the occasion and your budget.', 'portrait', '/jewellery'],
   ['Celebrate', 'Take home jewellery for weddings, festivals, gifts and everyday wear.', 'roseRing', '/collections/rings'],
 ];
 
 const getFacts = () => [
-  [MapPin, 'Address', STORE.address],
+  ...storeLocations().map((l) => [MapPin, l.label, `${l.address}${l.plusCode ? ` · ${l.plusCode}` : ''}`]),
   [Phone, 'Phone', STORE.phone],
-  [Hash, 'Plus code', STORE.plusCode],
-  [Star, 'Google rating', `${STORE.rating} ★ (${STORE.reviews} reviews)`],
+  ...storeLocations().filter((l) => l.rating).map((l) => [Star, `Google rating · ${String(l.area).split(',')[0]}`, `${l.rating} ★ (${l.reviews} reviews)`]),
 ];
 
 export default function About() {
@@ -29,11 +28,11 @@ export default function About() {
   });
 
   return (
-    <Page title="About Us" description={`About ${STORE.name} — jewellery store at ${STORE.address}.`}>
+    <Page title="About Us" description={`About ${STORE.name} — jewellery stores in ${areasLabel()}: ${storeLocations().map((l) => l.address).join(' and ')}.`}>
       <PageHeader
         eyebrow={`About Us · ${STORE.hindiName}`}
         title={<>C.P. <em>Jewellers</em></>}
-        intro={`A jewellery store in ${STORE.area}, Chhattisgarh — rated ${STORE.rating} on Google by our customers.`}
+        intro={`Jewellery in ${areasLabel()}, Chhattisgarh — ${storeLocations().map((l) => `${l.label.toLowerCase()} at ${l.addressLines[0]}`).join(', ')}.`}
         crumbs={[['About Us']]}
         image="portrait"
         imageAlt="Woman wearing delicate gold jewellery against a soft pink backdrop"

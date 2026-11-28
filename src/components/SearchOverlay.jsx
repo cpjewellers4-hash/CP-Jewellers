@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { useUI } from '../store/cartStore';
-import { visibleProducts, formatPrice } from '../data/products';
+import { visibleProducts } from '../data/products';
 import { collections } from '../data/collections';
 import { EASE_LUXE } from '../animations/pageTransitions';
 import Img from './Img';
@@ -119,7 +119,6 @@ export default function SearchOverlay() {
                               <p className="font-display text-2xl leading-tight">{p.name}</p>
                               <p className="label text-xs text-muted">{p.category}</p>
                             </div>
-                            <span className="font-display text-xl">{formatPrice(p.price)}</span>
                             <ArrowRight size={16} strokeWidth={1.2} className="transition-transform duration-500 group-hover:translate-x-1" />
                           </Link>
                         </motion.li>

@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Copy, Loader2, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { Card, Field, IconBtn, PageTitle, Segmented, Toggle, moveItem } from '../ui';
-import { AdSlide, ScreenChrome } from '../../ads/AdSlide';
+import { AdSlide, ScreenChrome, hasRateBoard } from '../../ads/AdSlide';
 import { blankAd } from '../../ads/defaults';
 import { METALS, cleanAuto, computeLiveItems } from '../../../server/liveRates.js';
 import { formatPrice } from '../../data/products';
@@ -108,8 +108,8 @@ export default function RatesTab({ rates, setRates, settings, data, spot, spotSt
         <div>
           <p className="label mb-2 px-1 text-xs text-muted">TV preview</p>
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_-30px_rgba(51,37,29,.8)]">
-            <ScreenChrome settings={{ ...settings, showRates: false }} rates={data.rates} store={data.store} duration={0}>
-              <AdSlide ad={blankAd('rates')} data={data} />
+            <ScreenChrome settings={settings} rates={data.rates} store={data.store} duration={0} hideRates>
+              {hasRateBoard(settings, data.rates) ? <AdSlide ad={blankAd('visit')} data={data} board /> : <AdSlide ad={blankAd('rates')} data={data} />}
             </ScreenChrome>
           </div>
         </div>

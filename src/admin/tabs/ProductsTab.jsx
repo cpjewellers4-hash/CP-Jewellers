@@ -10,7 +10,7 @@ import { formatPrice } from '../../data/products';
 const DEFAULT_TEXT = {
   materials: 'Ask in store for metal purity, weight and making charges.',
   care: 'Store each piece separately in a soft pouch. Wipe gently with a dry cloth and keep away from perfume and water.',
-  shipping: 'Please visit the store in Supela or call to check availability and today’s price.',
+  shipping: 'Please visit our store in Kohka or Supela or call to check availability and today’s price.',
 };
 
 const blankProduct = (category) => ({ id: '', name: '', category, price: 0, badge: '', alt: '', description: '', ...DEFAULT_TEXT, images: ['roseRing'], featured: false, hidden: false });

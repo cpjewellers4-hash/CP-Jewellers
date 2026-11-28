@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize, Pause, WifiOff } from 'lucide-react';
 import { useScreenData } from '../ads/useScreenData';
 import { adStatus, imageRef } from '../ads/defaults';
-import { Showroom, ScreenChrome } from '../ads/AdSlide';
+import { Showroom, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
 import { img } from '../data/images';
 import { products as liveProducts } from '../data/products';
 import { STORE } from '../data/store';
@@ -69,7 +69,12 @@ export default function Screen() {
     return () => clearInterval(t);
   }, []);
 
-  const live = useMemo(() => ads.filter((a) => adStatus(a, now) === 'live'), [ads, now]);
+  const board = hasRateBoard(settings, rates); // rates always on the left, ads on the right
+  const live = useMemo(() => {
+    const all = ads.filter((a) => adStatus(a, now) === 'live');
+    const noRates = all.filter((a) => a.kind !== 'rates'); // the board already shows them
+    return board && noRates.length ? noRates : all;
+  }, [ads, now, board]);
   const safeIndex = live.length ? ((pos % live.length) + live.length) % live.length : 0;
   const current = live[safeIndex];
   const duration = Math.min(120, Math.max(3, Number(current?.duration) || 8));
@@ -124,10 +129,10 @@ export default function Screen() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <ScreenChrome settings={settings} rates={rates} store={data.store} now={now} progressKey={`${cycle}-${current?.id}`} duration={live.length > 1 ? duration : 0} paused={paused} light={current?.theme === 'light'} hideRates={current?.kind === 'rates'}>
-        <Showroom ads={live} data={data} pos={pos} cycle={cycle} />
+      <ScreenChrome settings={settings} rates={rates} store={data.store} now={now} progressKey={`${cycle}-${current?.id}`} duration={live.length > 1 ? duration : 0} paused={paused} light={current?.theme === 'light'} hideRates={board || current?.kind === 'rates'} reviewQr={!board}>
+        <Showroom ads={live} data={{ ...data, rates }} pos={pos} cycle={cycle} board={board} />
 
-        {!loading && !current && (
+        {!loading && !current && !board && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-cocoa text-center text-champagne">
             <p className="text-goldfoil font-script text-[5cqw]">Timeless Elegance</p>
             <p className="font-display text-[7cqw] font-semibold text-cream">{STORE.name}</p>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, User, ShoppingBag, ChevronDown, X, ArrowUpRight } from 'lucide-react';
+import { Search, ShoppingBag, ChevronDown, X, ArrowUpRight } from 'lucide-react';
 import { useCart, useUI, selectCount } from '../store/cartStore';
 import { collections } from '../data/collections';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
@@ -65,6 +65,13 @@ export default function Navbar({ ready }) {
 
   useEffect(() => { closeMenu(); setDropdown(false); }, [pathname, closeMenu]);
 
+  // Let sticky page bars sit under the header, or move up when it hides
+  const navHidden = hidden && !dropdown && !menuOpen;
+  useEffect(() => {
+    document.documentElement.dataset.nav = navHidden ? 'hidden' : 'shown';
+    return () => { delete document.documentElement.dataset.nav; };
+  }, [navHidden]);
+
   const onDark = false;
   const solid = scrolled || dropdown;
 
@@ -109,7 +116,7 @@ export default function Navbar({ ready }) {
 
           <Link to="/" data-nav-item className="flex flex-col leading-none lg:items-center lg:px-10" aria-label={`${STORE.name} home`}>
             <span className="font-display text-[1.2rem] font-medium tracking-[0.14em] sm:text-[1.35rem] lg:text-[1.55rem]">{STORE.wordmark}</span>
-            <span className="mt-1 text-[0.7rem] tracking-[0.2em] text-muted">{STORE.hindiName}</span>
+            <span className="mt-1 text-[0.7rem] tracking-[0.04em] text-muted">{STORE.hindiName}</span>
           </Link>
 
           <div className="flex items-center justify-end gap-1">
@@ -119,9 +126,6 @@ export default function Navbar({ ready }) {
             <button data-nav-item type="button" onClick={openSearch} aria-label="Search" className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ivory/70">
               <Search size={18} strokeWidth={1.3} />
             </button>
-            <Link data-nav-item to="/account" aria-label="Account" className="hidden h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ivory/70 sm:grid">
-              <User size={18} strokeWidth={1.3} />
-            </Link>
             <button data-nav-item type="button" onClick={openCart} aria-label={`Shopping bag, ${count} items`} className="relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ivory/70">
               <ShoppingBag size={18} strokeWidth={1.3} />
               {count > 0 && (
@@ -214,8 +218,7 @@ export default function Navbar({ ready }) {
                 </motion.li>
               ))}
             </ul>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="container-x mt-auto flex items-center justify-between pb-8">
-              <Link to="/account" className="label">Account</Link>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="container-x mt-auto flex items-center justify-end pb-8">
               <button type="button" onClick={closeMenu} className="label inline-flex items-center gap-2">Close <X size={14} /></button>
             </motion.div>
           </motion.div>

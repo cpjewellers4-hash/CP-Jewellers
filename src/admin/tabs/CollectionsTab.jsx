@@ -47,7 +47,7 @@ export default function CollectionsTab({ content, setContent }) {
           return (
             <li key={c.slug} className="rounded-[22px] bg-[#EFE4D6] p-3">
               <div className="flex items-center gap-3">
-                <img src={thumb(c.image)} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                <img src={thumb(c.image)} alt="" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                 <button type="button" onClick={() => setOpen(isOpen ? null : c.slug)} aria-expanded={isOpen} className="min-w-0 flex-1 text-left">
                   <p className="truncate font-display text-xl">{c.name}</p>
                   <p className="text-xs text-muted">/collections/{c.slug} · {count} product{count === 1 ? '' : 's'}</p>

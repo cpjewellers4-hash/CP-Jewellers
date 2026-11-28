@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MapPin, ArrowUpRight, Navigation } from 'lucide-react';
-import { STORE } from '../data/store';
+import { STORE, areasLabel } from '../data/store';
 import Img from '../components/Img';
 import { useGsap } from '../hooks/useGsap';
 import { revealLines, fadeUp } from '../animations/scrollAnimations';
@@ -53,7 +53,7 @@ export default function InstagramGallery() {
       <div data-pin className="relative flex flex-col justify-center overflow-hidden bg-[#EFE4D6] pb-10 pt-24 lg:h-screen lg:py-0">
         <div className="flex flex-col justify-between gap-6 px-5 sm:flex-row sm:items-end sm:px-10 lg:px-16">
           <div>
-            <p data-fade className="label flex items-center gap-3 text-muted"><MapPin size={14} strokeWidth={1.3} className="text-gold" /> {STORE.area}</p>
+            <p data-fade className="label flex items-center gap-3 text-muted"><MapPin size={14} strokeWidth={1.3} className="text-gold" /> {areasLabel()}</p>
             <h2 id="ig-title" className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-[4.4rem]">Moments <em>in gold</em></h2>
           </div>
           <a data-fade href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-dark w-fit">

@@ -175,3 +175,45 @@
 .rate-band-track { animation: ad-ticker 60s linear infinite; }
 .rate-band:hover .rate-band-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .rate-band-track { animation: none; } }
+
+/* Sticky bars that follow the header (shown / hidden on scroll) */
+.sticky-under-nav {
+  position: sticky;
+  top: calc(var(--band-h, 0px) + 80px);
+  transition: top .7s cubic-bezier(.22, 1, .36, 1);
+}
+@media (min-width: 1024px) { .sticky-under-nav { top: calc(var(--band-h, 0px) + 92px); } }
+html[data-nav="hidden"] .sticky-under-nav { top: calc(var(--band-h, 0px) + 10px); }
+
+/* Lazy images fade in once loaded */
+.img-lazy { opacity: 0; transition: opacity .7s cubic-bezier(.22, 1, .36, 1); }
+.img-lazy.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .img-lazy { transition: none; } }
+
+/* ------------------------------------------------------------------ */
+/* TV screen sizing. --u is the screen's size unit: 1cqw on a normal   */
+/* landscape TV; on a portrait TV or phone it grows so text stays      */
+/* readable, and the layout stacks: stand + ad on top, rates below.    */
+/* ------------------------------------------------------------------ */
+:root {
+  --u: 1cqw;
+  --card-w: min(22cqw, 39.4cqh);
+  --card-h: min(30.5cqw, 54.2cqh);
+}
+@container (orientation: portrait) {
+  .tv-scope > * {
+    --u: min(2.2cqw, 1.05cqh);
+    --card-w: min(42cqw, 19.5cqh);
+    --card-h: calc(var(--card-w) * 1.386);
+  }
+  .tv-scope [data-tv="cx"] { left: 50% !important; }
+  .tv-scope [data-tv="glow"] { left: 50% !important; top: calc(11cqh + var(--card-h) - 4cqh) !important; }
+  .tv-scope [data-tv="carousel"] { left: 50% !important; top: 11cqh !important; }
+  .tv-scope [data-tv="caption"] { left: 50% !important; top: calc(11cqh + var(--card-h) + 2.5cqh) !important; width: 90cqw !important; }
+  .tv-scope [data-tv="board"] { left: 5cqw !important; right: 5cqw !important; width: auto !important; top: auto !important; bottom: 10.5cqh !important; }
+  .tv-scope [data-tv="rows"] { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: calc(3 * var(--u)); flex: none !important; }
+  .tv-scope [data-tv="rows"] > * { border-top-width: 0 !important; border-bottom: 1px solid rgb(255 255 255 / .1); flex-direction: column; align-items: flex-start !important; gap: calc(.7 * var(--u)); padding-block: calc(1 * var(--u)) !important; }
+  .tv-scope [data-tv="rows"] > * > p { white-space: nowrap; }
+  .tv-scope [data-tv="info"] { left: 6cqw !important; right: 6cqw !important; width: auto !important; top: calc(11cqh + var(--card-h) + 2.5cqh) !important; bottom: 11cqh !important; justify-content: flex-start !important; }
+  .tv-scope [data-tv="plaque"], .tv-scope [data-tv="scrim"], .tv-scope [data-tv="review-corner"] { display: none !important; }
+}

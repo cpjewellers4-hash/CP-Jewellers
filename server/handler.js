@@ -9,6 +9,7 @@ const DOCS = ['content', 'screen', 'rates'];
 const MAX_JSON = 2 * 1024 * 1024; // 2 MB
 const MAX_IMAGE = 4 * 1024 * 1024; // 4 MB (client resizes before upload)
 const IMAGE_TYPES = new Set(['image/webp', 'image/jpeg', 'image/png']);
+const VIDEO_TYPES = new Set(['video/mp4', 'video/webm']); // short clips, same 4 MB cap (Vercel body limit)
 
 /* ---------- helpers ---------- */
 function send(res, status, data, headers = {}) {
@@ -126,9 +127,27 @@ export async function handle(req, res, pathOverride) {
     if (method === 'GET' && mediaMatch) {
       const m = await mediaGet(mediaMatch[1]);
       if (!m) return fail(res, 404, 'Not found');
-      res.statusCode = 200;
       res.setHeader('Content-Type', m.type);
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); // ids are never reused
+      res.setHeader('Accept-Ranges', 'bytes');
+      // Byte ranges: Safari / smart-TV browsers need these to play video
+      const range = String(req.headers.range || '').match(/^bytes=(\d*)-(\d*)$/);
+      if (range) {
+        const size = m.data.length;
+        let start = range[1] === '' ? size - Number(range[2]) : Number(range[1]);
+        let end = range[1] === '' || range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1);
+        if (!(start >= 0) || start >= size || end < start) {
+          res.statusCode = 416;
+          res.setHeader('Content-Range', `bytes */${size}`);
+          return res.end();
+        }
+        res.statusCode = 206;
+        res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+        res.setHeader('Content-Length', String(end - start + 1));
+        return res.end(m.data.subarray(start, end + 1));
+      }
+      res.statusCode = 200;
+      res.setHeader('Content-Length', String(m.data.length));
       return res.end(m.data);
     }
 
@@ -194,7 +213,7 @@ export async function handle(req, res, pathOverride) {
 
       if (path === '/api/admin/media' && method === 'POST') {
         const type = String(req.headers['content-type'] || '').split(';')[0].trim();
-        if (!IMAGE_TYPES.has(type)) return fail(res, 415, 'Only WebP, JPEG or PNG images.');
+        if (!IMAGE_TYPES.has(type) && !VIDEO_TYPES.has(type)) return fail(res, 415, 'Only WebP, JPEG or PNG images, or MP4 / WebM videos.');
         const bytes = await readBody(req, MAX_IMAGE);
         if (!bytes.length) return fail(res, 400, 'Empty upload.');
         const id = `m${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;

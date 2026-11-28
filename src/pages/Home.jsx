@@ -1,22 +1,31 @@
+import { lazy, Suspense } from 'react';
 import Page from '../components/Page';
 import Hero from '../sections/Hero';
-import EditorialGallery from '../sections/EditorialGallery';
-import DesignedWithIntention from '../sections/DesignedWithIntention';
-import ExtraordinaryCollections from '../sections/ExtraordinaryCollections';
-import InstagramGallery from '../sections/InstagramGallery';
-import FeaturedProducts from '../sections/FeaturedProducts';
-import BrandStory from '../sections/BrandStory';
+
+// Below-the-fold sections ship as separate chunks, so the first screen
+// (hero) loads and paints sooner. They start downloading right away.
+const EditorialGallery = lazy(() => import('../sections/EditorialGallery'));
+const DesignedWithIntention = lazy(() => import('../sections/DesignedWithIntention'));
+const ExtraordinaryCollections = lazy(() => import('../sections/ExtraordinaryCollections'));
+const FeaturedProducts = lazy(() => import('../sections/FeaturedProducts'));
+const InstagramGallery = lazy(() => import('../sections/InstagramGallery'));
+const BrandStory = lazy(() => import('../sections/BrandStory'));
+
+/** Keeps roughly a section's height while its code arrives (no jump). */
+const Hold = () => <div aria-hidden="true" className="min-h-[80vh]" />;
 
 export default function Home() {
   return (
-    <Page description="C.P. Jewellers — gold, silver and diamond jewellery store at Shop no 133, Akash Ganga, Supela, Bhilai, Chhattisgarh. Call 088171 99991.">
+    <Page description="C.P. Jewellers — gold, silver and diamond jewellery stores in Bhilai, Chhattisgarh: main store on Sirsa Road, Kohka and branch at Shop no 133, Akash Ganga, Supela. Call 088171 99991.">
       <Hero />
-      <EditorialGallery />
-      <DesignedWithIntention />
-      <ExtraordinaryCollections />
-      <FeaturedProducts />
-      <InstagramGallery />
-      <BrandStory />
+      <Suspense fallback={<Hold />}>
+        <EditorialGallery />
+        <DesignedWithIntention />
+        <ExtraordinaryCollections />
+        <FeaturedProducts />
+        <InstagramGallery />
+        <BrandStory />
+      </Suspense>
     </Page>
   );
 }

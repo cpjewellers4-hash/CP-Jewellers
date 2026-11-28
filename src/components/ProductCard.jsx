@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Check, Plus, ArrowUpRight } from 'lucide-react';
 import Img from './Img';
 import { useCart, useUI } from '../store/cartStore';
-import { formatPrice } from '../data/products';
 
 /** Product tile in the hero's card language: rounded photo, glass badge, round actions. */
 function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw', className = '' }) {
@@ -45,7 +44,6 @@ function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 6
           <h3 className="mt-1 font-display text-[1.3rem] leading-tight">
             <Link to={`/product/${product.id}`}>{product.name}</Link>
           </h3>
-          <p className="mt-1.5 font-display text-lg text-cocoa/90">{formatPrice(product.price)}</p>
         </div>
         <Link to={`/product/${product.id}`} aria-label={`Details for ${product.name}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors hover:border-cocoa hover:bg-cocoa hover:text-cream">
           <ArrowUpRight size={15} strokeWidth={1.4} />

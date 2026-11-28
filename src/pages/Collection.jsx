@@ -10,8 +10,6 @@ import { gsap, Flip, ScrollTrigger, prefersReducedMotion } from '../animations/g
 
 const SORTS = {
   featured: { label: 'Featured', fn: () => 0 },
-  'price-asc': { label: 'Price: low to high', fn: (a, b) => a.price - b.price },
-  'price-desc': { label: 'Price: high to low', fn: (a, b) => b.price - a.price },
   name: { label: 'Name', fn: (a, b) => a.name.localeCompare(b.name) },
 };
 
@@ -57,11 +55,11 @@ export default function Collection() {
   const title = collection ? collection.title : 'The Jewellery';
   const chip = (active) => `label shrink-0 rounded-full px-5 py-2.5 text-xs capitalize transition-colors duration-300 ${active ? 'bg-cocoa text-cream' : 'hover:bg-ivory/80'}`;
   return (
-    <Page title={title} description={collection ? collection.intro : 'Browse jewellery from C.P. Jewellers, Supela, Bhilai: rings, earrings, necklaces, bracelets and bangles.'}>
+    <Page title={title} description={collection ? collection.intro : 'Browse jewellery from C.P. Jewellers, Kohka & Supela, Bhilai: rings, earrings, necklaces, bracelets and bangles.'}>
       <PageHeader
         eyebrow={collection ? 'Collection' : `${visibleProducts().length} designs`}
         title={collection ? <>{collection.name.slice(0, -1)}<em>{collection.name.slice(-1)}</em></> : <>The <em>jewellery</em></>}
-        intro={collection ? collection.intro : 'A selection of designs from C.P. Jewellers. Visit our store in Supela, Bhilai to see the full range.'}
+        intro={collection ? collection.intro : 'A selection of designs from C.P. Jewellers. Visit our stores in Kohka or Supela, Bhilai to see the full range.'}
         crumbs={collection ? [['Collections', '/collections'], [collection.name]] : [['Jewellery']]}
         image={collection ? collection.image : 'handsRings'}
         imageAlt={collection ? collection.alt : 'Hands with fine rings resting on a white shirt with layered necklaces'}
@@ -71,7 +69,7 @@ export default function Collection() {
       <SectionCard tone="sand" clip={false} label={`${list.length} pieces`} aria-label="Products">
         <div className="px-3 pb-6 pt-20 sm:px-4 lg:px-5 lg:pb-8">
           {/* Floating glass filter bar */}
-          <div className="sticky top-[80px] z-20 mb-8 flex flex-col gap-2 rounded-[22px] bg-cream/92 p-2 shadow-[0_14px_40px_-26px_rgba(51,37,29,.7)] sm:flex-row sm:items-center sm:justify-between sm:rounded-full lg:top-[92px]">
+          <div className="sticky-under-nav z-30 mb-8 flex flex-col gap-2 rounded-[22px] bg-cream p-2 shadow-[0_14px_40px_-22px_rgba(51,37,29,.75)] ring-1 ring-line/70 sm:flex-row sm:items-center sm:justify-between sm:rounded-full">
             <div className="no-scrollbar flex gap-1 overflow-x-auto" role="tablist" aria-label="Filter by category">
               {collection ? (
                 collections.map((c) => (

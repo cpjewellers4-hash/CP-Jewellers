@@ -21,15 +21,21 @@ export const defaultContent = () => clone(DEFAULTS);
 const str = (v, max = 400) => (typeof v === 'string' ? v.slice(0, max) : undefined);
 const isRef = (v) => typeof v === 'string' && v.length > 0 && v.length < 600;
 
-function cleanStore(s = {}) {
+const LOCATION_FIELDS = ['label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'rating', 'reviews', 'reviewUrl'];
+function cleanFields(s, fields) {
   const out = {};
-  for (const k of STORE_FIELDS) {
+  for (const k of fields) {
     if (k === 'addressLines') { if (Array.isArray(s[k])) out[k] = s[k].map((x) => str(x, 120)).filter(Boolean).slice(0, 4); }
     else if (k === 'reviews') { if (Number.isFinite(Number(s[k]))) out[k] = Math.max(0, Math.round(Number(s[k]))); }
+    else if (k === 'branches') {
+      if (Array.isArray(s[k])) out[k] = s[k].filter((x) => x && typeof x === 'object').map((x) => cleanFields(x, LOCATION_FIELDS)).filter((x) => x.addressLines?.length).slice(0, 4);
+    }
+    else if (k === 'reviewUrl') { const u = str(s[k], 500); if (u !== undefined) out[k] = u.startsWith('https://') ? u : ''; }
     else if (str(s[k], 120) !== undefined) out[k] = str(s[k], 120);
   }
   return out;
 }
+const cleanStore = (s = {}) => cleanFields(s, STORE_FIELDS);
 
 function cleanProduct(p) {
   if (!p || typeof p.id !== 'string' || !/^[a-z0-9-]{1,80}$/.test(p.id) || !str(p.name)) return null;

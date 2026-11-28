@@ -11,7 +11,7 @@ import Page from '../components/Page';
 import Img from '../components/Img';
 import ProductCard from '../components/ProductCard';
 import MagneticButton from '../components/MagneticButton';
-import { getProduct, visibleProducts, formatPrice } from '../data/products';
+import { getProduct, visibleProducts } from '../data/products';
 import { getCollection } from '../data/collections';
 import { useCart, useUI, MAX_ITEM_QTY } from '../store/cartStore';
 import { useGsap } from '../hooks/useGsap';
@@ -101,7 +101,7 @@ function ProductView({ product }) {
 
           {/* Details */}
           <div className="lg:col-span-5">
-            <div className="rounded-[24px] bg-cream/85 p-6 shadow-[0_14px_40px_-30px_rgba(51,37,29,.7)] sm:p-8 lg:sticky lg:top-28">
+            <div className="rounded-[24px] bg-cream/85 p-6 shadow-[0_14px_40px_-30px_rgba(51,37,29,.7)] sm:p-8 lg:sticky lg:top-[calc(var(--band-h,0px)+7rem)]">
               <nav aria-label="Breadcrumb" className="label text-xs text-muted">
                 <ol className="flex flex-wrap gap-2">
                   <li><Link to="/" className="hover:text-cocoa">Home</Link></li>
@@ -110,7 +110,6 @@ function ProductView({ product }) {
               </nav>
               {product.badge && <p data-fade className="label mt-5 inline-flex rounded-full bg-[#EFE4D6] px-3 py-1.5 text-xs">{product.badge}</p>}
               <h1 className="display mt-4 text-5xl lg:text-[3.8rem]">{product.name}</h1>
-              <p data-fade className="mt-4 font-display text-3xl">{formatPrice(product.price)} <span className="font-sans text-xs text-muted">indicative price</span></p>
               <p data-fade className="mt-5 leading-relaxed text-muted">{product.description}</p>
 
               <div data-fade className="mt-8 flex flex-wrap items-center gap-3">
@@ -120,12 +119,12 @@ function ProductView({ product }) {
                   <button type="button" onClick={() => setQty((q) => Math.min(MAX_ITEM_QTY, q + 1))} aria-label="Increase quantity" className="grid h-11 w-11 place-items-center"><Plus size={14} /></button>
                 </div>
                 <MagneticButton onClick={onAdd} variant="dark" strength={0.2} className="flex-1">
-                  {added ? <><Check size={14} /> Added to bag</> : <>Add to bag — {formatPrice(product.price * qty)}</>}
+                  {added ? <><Check size={14} /> Added to bag</> : <>Add to bag</>}
                 </MagneticButton>
               </div>
 
               <ul data-fade className="mt-6 grid grid-cols-3 gap-2 text-center">
-                {[[MapPin, 'See it in Supela', STORE.mapsUrl], [Phone, 'Call for today’s price', `tel:${STORE.tel}`], [Gem, 'Try it on in store', '/contact']].map(([Icon, t, href]) => (
+                {[[MapPin, 'See it in store', STORE.mapsUrl], [Phone, 'Call for today’s price', `tel:${STORE.tel}`], [Gem, 'Try it on in store', '/contact']].map(([Icon, t, href]) => (
                   <li key={t}>
                     <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex h-full flex-col items-center gap-2 rounded-2xl bg-ivory px-2 py-4 transition-colors hover:bg-[#EFE4D6]">
                       <span className="grid h-9 w-9 place-items-center rounded-full bg-cocoa text-cream"><Icon size={15} strokeWidth={1.4} /></span>

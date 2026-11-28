@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { img } from '../data/images';
-import { STORE } from '../data/store';
+import { STORE, areasLabel } from '../data/store';
 
 // Above-the-fold imagery for the home page, with the same `sizes` the hero
 // uses so the browser fetches exactly the rendition it will paint.
@@ -164,7 +164,7 @@ export default function Preloader({ onReveal, onDone }) {
         </div>
         <p data-sub className="mt-3 text-base text-champagne/80">{STORE.hindiName}</p>
         <p data-sub className="label mt-5 flex items-center gap-3 text-xs text-champagne/60">
-          <span className="h-px w-8 bg-champagne/40" /> Jewellery · {STORE.area} <span className="h-px w-8 bg-champagne/40" />
+          <span className="h-px w-8 bg-champagne/40" /> Jewellery · {areasLabel()} <span className="h-px w-8 bg-champagne/40" />
         </p>
       </div>
     </div>
