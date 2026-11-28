@@ -1,0 +1,93 @@
+// The store's public details. Defaults come from its Google listings; the admin
+// can override them (Admin → Store info). Derived fields are recomputed by
+// refreshStoreDerived() whenever the editable fields change.
+//
+// The top-level fields are the MAIN store (Sirsa Road, Kohka). `branches` holds
+// the other locations (Akash Ganga, Supela).
+export const STORE = {
+  name: 'C.P. Jewellers',
+  short: 'C.P.',
+  wordmark: 'C.P. JEWELLERS',
+  hindiName: 'सी.पी. ज्वैलर्स',
+  category: 'Jewellery store',
+  label: 'Main store',
+  addressLines: ['Sirsa Road, Kohka', 'Bhilai', 'Chhattisgarh 490023'],
+  area: 'Kohka, Bhilai',
+  plusCode: '68CV+Q6 Bhilai, Chhattisgarh',
+  hours: 'Closes 9 PM',
+  phone: '088171 99991', // contact number used by every “Call” button
+  whatsapp: '', // WhatsApp number for enquiries (empty → same as phone)
+  rating: '4.0',
+  reviews: 21,
+  // Google “write a review” link (Business Profile → Ask for reviews). Empty → the Maps listing.
+  reviewUrl: '',
+  branches: [
+    {
+      label: 'Branch',
+      addressLines: ['Shop no 133, Akash Ganga', 'Supela, Bhilai', 'Chhattisgarh 490023'],
+      area: 'Supela, Bhilai',
+      plusCode: '6942+75 Bhilai, Chhattisgarh',
+      hours: '',
+      phone: '088171 99991',
+      rating: '5.0',
+      reviews: 5,
+      reviewUrl: '',
+    },
+  ],
+  // derived (see refreshStoreDerived)
+  address: '',
+  tel: '',
+  mapsUrl: '',
+  mapsEmbed: '',
+};
+
+const telOf = (phone) => {
+  const digits = String(phone || '').replace(/\D/g, '');
+  // Indian numbers: 0XXXXXXXXXX or XXXXXXXXXX → +91XXXXXXXXXX
+  return digits.length === 11 && digits.startsWith('0') ? `+91${digits.slice(1)}` : digits.length === 10 ? `+91${digits}` : digits ? `+${digits}` : '';
+};
+
+/** Fill address / tel / maps links on one location. */
+function deriveLocation(loc, name) {
+  loc.address = (loc.addressLines || []).filter(Boolean).join(', ');
+  loc.tel = telOf(loc.phone);
+  // "Shop no 133," confuses Google's listing match — search by name + place instead
+  const place = loc.address.replace(/^shop\s*no\.?\s*\d+\s*,?\s*/i, '');
+  const query = `${name}, ${place}`;
+  loc.mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  loc.mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+  loc.reviewLink = String(loc.reviewUrl || '').startsWith('https://') ? loc.reviewUrl : loc.mapsUrl;
+  return loc;
+}
+
+/** Recompute address / tel / maps links from the editable fields. */
+export function refreshStoreDerived(s = STORE) {
+  s.wordmark = String(s.name || '').toUpperCase();
+  s.waNumber = telOf(s.whatsapp || s.phone).replace('+', '');
+  deriveLocation(s, s.name);
+  s.branches = (Array.isArray(s.branches) ? s.branches : []).map((b) => deriveLocation({ ...b }, s.name));
+  return s;
+}
+refreshStoreDerived();
+
+/** Main store first, then branches — each with label, address, tel, maps links, rating. */
+export function storeLocations(s = STORE) {
+  const main = { label: s.label || 'Main store', addressLines: s.addressLines, area: s.area, plusCode: s.plusCode, hours: s.hours, phone: s.phone, rating: s.rating, reviews: s.reviews, address: s.address, tel: s.tel, mapsUrl: s.mapsUrl, mapsEmbed: s.mapsEmbed, reviewLink: s.reviewLink, primary: true };
+  return [main, ...(s.branches || []).filter((b) => b.address)];
+}
+
+/** “Kohka & Supela, Bhilai”-style short label covering every location. */
+export function areasLabel(s = STORE) {
+  const parts = storeLocations(s).map((l) => String(l.area || '').split(',')[0].trim()).filter(Boolean);
+  const city = String(s.area || '').split(',').slice(1).join(',').trim();
+  const uniq = [...new Set(parts)];
+  return uniq.length > 1 ? `${uniq.slice(0, -1).join(', ')} & ${uniq.at(-1)}${city ? `, ${city}` : ''}` : s.area;
+}
+
+/** wa.me link that opens WhatsApp with a ready message to the store. */
+export function whatsappUrl(text, s = STORE) {
+  return `https://wa.me/${s.waNumber || telOf(s.whatsapp || s.phone).replace('+', '')}?text=${encodeURIComponent(text)}`;
+}
+
+/** Fields the admin can edit. */
+export const STORE_FIELDS = ['name', 'short', 'hindiName', 'label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'whatsapp', 'rating', 'reviews', 'reviewUrl', 'branches'];
