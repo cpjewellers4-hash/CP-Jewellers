@@ -6,6 +6,12 @@ import { mkdirSync } from 'node:fs';
 let client = null;
 let ready = null;
 
+// Pasted settings often carry stray spaces or quotes — tidy them.
+const clean = (v) => String(v || '').trim().replace(/^["']+|["']+$/g, '').trim();
+for (const k of ['TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN', 'SESSION_SECRET']) {
+  if (process.env[k] !== undefined) process.env[k] = clean(process.env[k]);
+}
+
 export function getClient() {
   if (client) return client;
   const url = process.env.TURSO_DATABASE_URL;

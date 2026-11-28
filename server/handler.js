@@ -101,6 +101,19 @@ function withLiveRates(rates, spot) {
   return { ...rates, manualItems: rates.items, items, updatedAt: spot.fetchedAt, live: true };
 }
 
+/* ---------- database diagnostics ---------- */
+/** Plain-language reason a database call failed (never includes secrets). */
+function dbProblem(e) {
+  const msg = String(e?.message || e || '');
+  const onVercel = !!process.env.VERCEL;
+  if (onVercel && !process.env.TURSO_DATABASE_URL) return 'Database is not set up on this deployment: add TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel → Settings → Environment Variables, then redeploy.';
+  if (!process.env.TURSO_AUTH_TOKEN && process.env.TURSO_DATABASE_URL) return 'TURSO_AUTH_TOKEN is missing on this deployment: add it in Vercel → Settings → Environment Variables, then redeploy.';
+  if (/status 40[013]\b|unauthori[sz]ed|jwt|token/i.test(msg)) return 'The database rejected the login: TURSO_AUTH_TOKEN is wrong, expired or for another database. Paste the token again (no spaces or quotes) and redeploy.';
+  if (/status 50[234]\b|ENOTFOUND|EAI_AGAIN|getaddrinfo|status 404|not found|invalid url|URL_INVALID/i.test(msg)) return 'The database address could not be reached: check TURSO_DATABASE_URL (it should start with libsql:// and have no spaces or quotes).';
+  if (/SQLITE_CANTOPEN|EROFS|read-only|unable to open/i.test(msg)) return 'No database configured (falling back to a local file, which Vercel cannot write). Add the TURSO_* settings and redeploy.';
+  return '';
+}
+
 /* ---------- routes ---------- */
 export async function handle(req, res, pathOverride) {
   const url = new URL(req.url, 'http://localhost');
@@ -109,6 +122,19 @@ export async function handle(req, res, pathOverride) {
 
   try {
     // Public: everything the site and TV need, with versions for change detection.
+    // Health check: which settings this deployment sees (yes/no only) and whether the DB answers.
+    if (method === 'GET' && path === '/api/health') {
+      const env = { TURSO_DATABASE_URL: !!process.env.TURSO_DATABASE_URL, TURSO_AUTH_TOKEN: !!process.env.TURSO_AUTH_TOKEN, SESSION_SECRET: !!process.env.SESSION_SECRET };
+      const url = String(process.env.TURSO_DATABASE_URL || '');
+      const looksRight = !url || (url.startsWith('libsql://') && !/\s|["']/.test(url));
+      try {
+        await kvGet('admin_auth');
+        return send(res, 200, { ok: true, database: usingTurso() ? 'turso' : 'local', settings: env, urlLooksRight: looksRight });
+      } catch (e) {
+        return send(res, 503, { ok: false, database: usingTurso() ? 'turso' : 'local', settings: env, urlLooksRight: looksRight, problem: dbProblem(e) || 'Database error.' });
+      }
+    }
+
     if (method === 'GET' && path === '/api/content') {
       const rows = await kvGetMany([...DOCS, 'rates_live']);
       const out = { versions: {} };
@@ -237,6 +263,7 @@ export async function handle(req, res, pathOverride) {
     return fail(res, 404, 'Not found');
   } catch (e) {
     console.error('[api]', method, path, e);
-    return fail(res, e.status || 500, e.status ? e.message : 'Server error. Please try again.');
+    const problem = e.status ? '' : dbProblem(e);
+    return fail(res, e.status || (problem ? 503 : 500), e.status ? e.message : problem || 'Server error. Please try again.');
   }
 }
