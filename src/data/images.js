@@ -12,12 +12,13 @@ export const SITE_IMAGE_KEYS = Object.keys(manifest);
  *  - "media:<id>" (uploaded in the admin)         → /api/media/<id>
  *  - a full https:// link
  */
-export function img(ref) {
+export function img(ref, { marked = false } = {}) {
   if (typeof ref === 'string' && manifest[ref]) {
     const m = manifest[ref];
+    const v = marked ? `${ref}-wm` : ref; // -wm copies carry the burned-in watermark
     return {
-      src: `/images/${ref}-1600.webp`,
-      srcSet: `/images/${ref}-800.webp 800w, /images/${ref}-1600.webp 1600w`,
+      src: `/images/${v}-1600.webp`,
+      srcSet: `/images/${v}-800.webp 800w, /images/${v}-1600.webp 1600w`,
       width: m.w,
       height: m.h,
     };
@@ -32,4 +33,11 @@ export function img(ref) {
 }
 
 /** Small thumbnail URL for admin pickers. */
-export const thumb = (ref) => (isSiteImage(ref) ? `/images/${ref}-800.webp` : img(ref).src);
+export const thumb = (ref, { marked = false } = {}) => (isSiteImage(ref) ? `/images/${ref}${marked ? '-wm' : ''}-800.webp` : img(ref).src);
+
+/**
+ * True when the photo has the C.P. Jewellers watermark burned in when shown
+ * with `marked`: built-in photos (their -wm copies) and admin uploads saved
+ * with the mark (ids starting with "w"). Plain links are never marked.
+ */
+export const isMarked = (ref) => isSiteImage(ref) || (typeof ref === 'string' && /^media:w/.test(ref));

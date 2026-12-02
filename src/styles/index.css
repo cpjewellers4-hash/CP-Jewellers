@@ -164,7 +164,7 @@
   .btn:hover > svg:last-child, .btn:hover > span > svg:last-child { transform: translateX(3px); }
   .btn-outline:hover { color: var(--color-cream); border-color: var(--color-cocoa); }
   .btn:active { transform: translateY(0) scale(.97); }
-  .img-zoom:hover img { transform: scale(1.06); }
+  .img-zoom:hover img, .img-zoom-wrap:hover .img-zoom img { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -216,4 +216,19 @@ html[data-nav="hidden"] .sticky-under-nav { top: calc(var(--band-h, 0px) + 10px)
   .tv-scope [data-tv="rows"] > * > p { white-space: nowrap; }
   .tv-scope [data-tv="info"] { left: 6cqw !important; right: 6cqw !important; width: auto !important; top: calc(11cqh + var(--card-h) + 2.5cqh) !important; bottom: 11cqh !important; justify-content: flex-start !important; }
   .tv-scope [data-tv="plaque"], .tv-scope [data-tv="scrim"], .tv-scope [data-tv="review-corner"] { display: none !important; }
+}
+
+/* ---- Content guard (public site; see ContentGuard.jsx) ---- */
+.content-shield {
+  background: rgba(33, 23, 17, .82);
+  -webkit-backdrop-filter: blur(28px) saturate(.8);
+  backdrop-filter: blur(28px) saturate(.8);
+}
+.guarded img, .guarded video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+@media print {
+  html.guarded body > * { display: none !important; }
+  html.guarded body::after {
+    content: "Printing is disabled — C.P. Jewellers";
+    display: block; padding: 4rem; text-align: center; font: 20px Georgia, serif;
+  }
 }

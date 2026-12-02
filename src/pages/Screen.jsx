@@ -50,7 +50,7 @@ function preloadAd(ad) {
   let ref = imageRef(ad?.image);
   if (ad?.kind === 'product') ref = liveProducts.find((p) => p.id === ad.productId)?.images?.[0] || ref;
   const i = new Image();
-  i.src = img(ref).src;
+  i.src = img(ref, { marked: ad?.kind === 'product' }).src;
   i.decode?.().catch(() => {});
 }
 

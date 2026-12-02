@@ -251,7 +251,9 @@ export async function handle(req, res, pathOverride) {
         if (!IMAGE_TYPES.has(type) && !VIDEO_TYPES.has(type)) return fail(res, 415, 'Only WebP, JPEG or PNG images, or MP4 / WebM videos.');
         const bytes = await readBody(req, MAX_IMAGE);
         if (!bytes.length) return fail(res, 400, 'Empty upload.');
-        const id = `m${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;
+        // "w…" ids = photos uploaded with the C.P. Jewellers watermark burned in (see src/data/images.js)
+        const prefix = url.searchParams.get('wm') === '1' && IMAGE_TYPES.has(type) ? 'w' : 'm';
+        const id = `${prefix}${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;
         await mediaPut(id, type, bytes);
         return send(res, 200, { id, url: `/api/media/${id}` });
       }

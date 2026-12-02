@@ -114,7 +114,7 @@ export default function SearchOverlay() {
                       {results.map((p, i) => (
                         <motion.li key={p.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
                           <Link to={`/product/${p.id}`} onClick={closeSearch} className="group flex items-center gap-5 py-4">
-                            <div className="h-20 w-16 shrink-0 overflow-hidden bg-sand"><Img name={p.images[0]} alt="" sizes="80px" className="h-full w-full object-cover" /></div>
+                            <div className="h-20 w-16 shrink-0 overflow-hidden bg-sand"><Img name={p.images[0]} marked alt="" sizes="80px" className="h-full w-full object-cover" /></div>
                             <div className="flex-1">
                               <p className="font-display text-2xl leading-tight">{p.name}</p>
                               <p className="label text-xs text-muted">{p.category}</p>

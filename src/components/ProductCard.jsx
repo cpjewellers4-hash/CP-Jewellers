@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plus, ArrowUpRight } from 'lucide-react';
 import Img from './Img';
+import ImageMark from './ImageMark';
 import { shownPrice } from '../data/products';
 import { useCart, useUI } from '../store/cartStore';
 
@@ -23,11 +24,12 @@ function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 6
   return (
     <article className={`group flex flex-col rounded-[24px] bg-cream/80 p-2 shadow-[0_14px_40px_-30px_rgba(51,37,29,.7)] transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 hover:bg-cream hover:shadow-[0_28px_50px_-30px_rgba(51,37,29,.75)] ${className}`} data-product>
       <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sand">
-        <Link to={`/product/${product.id}`} className="absolute inset-0" aria-label={`View ${product.name}`}>
-          <Img name={primary} alt={product.alt} sizes={sizes} className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" />
+        <Link to={`/product/${product.id}`} className="absolute inset-0 isolate" aria-label={`View ${product.name}`}>
+          <Img name={primary} marked alt={product.alt} sizes={sizes} className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" />
           {secondary && (
-            <Img name={secondary} alt="" sizes={sizes} className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-[transform,opacity] duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-100 group-hover:opacity-100" />
+            <Img name={secondary} marked alt="" sizes={sizes} className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-[transform,opacity] duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-100 group-hover:opacity-100" />
           )}
+          <ImageMark photos={[primary, secondary]} />
         </Link>
         {product.badge && <span className="label pointer-events-none absolute left-3 top-3 rounded-full bg-cream/95 px-3 py-1.5 text-xs">{product.badge}</span>}
         <button

@@ -9,6 +9,7 @@ import SectionCard from '../components/SectionCard';
 import { STORE } from '../data/store';
 import Page from '../components/Page';
 import Img from '../components/Img';
+import ImageMark from '../components/ImageMark';
 import ProductCard from '../components/ProductCard';
 import MagneticButton from '../components/MagneticButton';
 import { getProduct, shownPrice, visibleProducts } from '../data/products';
@@ -83,10 +84,11 @@ function ProductView({ product }) {
               a11y={{ prevSlideMessage: 'Previous image', nextSlideMessage: 'Next image' }}
             >
               {gallery.map((g, i) => (
-                <SwiperSlide key={g} className="bg-sand">
+                <SwiperSlide key={g} className="img-zoom-wrap bg-sand">
                   <div className="img-zoom h-full w-full overflow-hidden">
-                    <Img name={g} alt={i === 0 ? product.alt : `${product.name} — view ${i + 1}`} sizes="(min-width: 1024px) 55vw, 100vw" priority={i === 0} className="h-full w-full object-cover" />
+                    <Img name={g} marked alt={i === 0 ? product.alt : `${product.name} — view ${i + 1}`} sizes="(min-width: 1024px) 55vw, 100vw" priority={i === 0} className="h-full w-full object-cover" />
                   </div>
+                  <ImageMark photos={[g]} />
                 </SwiperSlide>
               ))}
             </Swiper>

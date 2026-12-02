@@ -82,7 +82,7 @@ export default function CartDrawer() {
                           className="flex gap-5 overflow-hidden border-b border-line py-6"
                         >
                           <Link to={`/product/${p.id}`} onClick={closeCart} className="h-28 w-22 shrink-0 overflow-hidden bg-sand">
-                            <Img name={p.images[0]} alt={p.alt} sizes="100px" className="h-full w-full object-cover" />
+                            <Img name={p.images[0]} marked alt={p.alt} sizes="100px" className="h-full w-full object-cover" />
                           </Link>
                           <div className="flex flex-1 flex-col">
                             <div className="flex justify-between gap-3">

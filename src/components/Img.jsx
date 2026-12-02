@@ -6,8 +6,8 @@ import { img } from '../data/images';
  * Below-the-fold images load only when they near the viewport and fade in;
  * `priority` images (first screen) load eagerly with no fade.
  */
-export default function Img({ name, alt, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, className = '', onLoad, ...rest }) {
-  const i = img(name);
+export default function Img({ name, alt, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, marked = false, className = '', onLoad, ...rest }) {
+  const i = img(name, { marked });
   const ref = useRef(null);
   const [loaded, setLoaded] = useState(priority);
 

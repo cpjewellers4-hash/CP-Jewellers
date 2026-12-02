@@ -10,6 +10,7 @@ import { STORE, storeLocations, whatsappUrl } from '../data/store';
 import { formatPrice } from '../data/products';
 import { imageRef, isStdKind, videoSrc } from './defaults';
 import Qr from './Qr';
+import ImageMark from '../components/ImageMark';
 
 const EASE = [0.22, 1, 0.36, 1];
 const fmtTime = (ts) => (ts ? new Date(ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '');
@@ -157,10 +158,11 @@ function CardFace({ ad, data, front, near = false, hideTitle = false, videoOff =
       {videoSrc(a.video) && front && !videoOff ? (
         <AdVideo src={videoSrc(a.video)} poster={img(imageRef(a.image)).src} play={front} />
       ) : (
-        <img src={img(imageRef(a.image)).src} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover"
+        <img src={img(imageRef(a.image), { marked: ad.kind === 'product' }).src} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover"
           style={front ? { animation: `ad-kenburns ${Math.max(5, (ad.duration || 8) + 2)}s linear forwards` } : undefined} />
       )}
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(0,0,0,.55))]" />
+      {ad.kind === 'product' && <ImageMark photos={[imageRef(a.image)]} store={data.store || STORE} passThrough />}
       {a.badge && (ad.kind === 'offer'
         ? <span className="absolute left-[calc(1*var(--u))] top-[calc(1*var(--u))] rounded-full bg-[linear-gradient(135deg,#f6e3b4,#c99a52)] px-[calc(1*var(--u))] py-[calc(0.4*var(--u))] font-label text-[calc(0.75*var(--u))] font-bold uppercase tracking-[0.24em] text-[#2a1d12] shadow-[0_calc(0.4*var(--u))_calc(1*var(--u))_-calc(0.3*var(--u))_rgba(0,0,0,.6)]">{a.badge}</span>
         : <span className="absolute left-[calc(1*var(--u))] top-[calc(1*var(--u))] rounded-full bg-[#120d09]/70 px-[calc(0.9*var(--u))] py-[calc(0.35*var(--u))] font-label text-[calc(0.7*var(--u))] font-semibold uppercase tracking-[0.24em] text-[#e9cf98] ring-1 ring-[#d9b56f]/40 backdrop-blur-sm">{a.badge}</span>)}

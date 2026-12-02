@@ -1,3 +1,5 @@
+import { watermarkSvg } from '../data/watermark';
+import { STORE } from '../data/store';
 // Browser-side client for the admin API (session cookie is httpOnly).
 
 async function request(method, url, body, headers = {}) {
@@ -29,9 +31,10 @@ export const api = {
     if (file.size > 4 * 1024 * 1024) throw new Error(`This video is ${(file.size / 1048576).toFixed(1)} MB — keep it under 4 MB (5–10 seconds, 720p). Or paste a video link instead.`);
     return request('POST', '/api/admin/media', file, { 'Content-Type': file.type });
   },
-  uploadImage: async (file) => {
-    const blob = await resizeImage(file);
-    const r = await request('POST', '/api/admin/media', blob, { 'Content-Type': blob.type });
+  /** `watermark`: burn the C.P. Jewellers mark into the photo (product photos). */
+  uploadImage: async (file, { watermark = false } = {}) => {
+    const blob = await resizeImage(file, MAX_SIDE, { watermark });
+    const r = await request('POST', `/api/admin/media${watermark ? '?wm=1' : ''}`, blob, { 'Content-Type': blob.type });
     return { ...r, before: file.size, after: blob.size };
   },
 };
@@ -46,13 +49,13 @@ const encode = (canvas, type, q) => new Promise((r) => canvas.toBlob(r, type, q)
  * resizes to ≤1920px and encodes WebP (JPEG fallback), lowering quality — and
  * if needed the size — until the photo is ≈350 KB, keeping it sharp on a TV.
  */
-export async function resizeImage(file, maxSide = MAX_SIDE) {
+export async function resizeImage(file, maxSide = MAX_SIDE, { watermark = false } = {}) {
   if (!file.type.startsWith('image/')) throw new Error('Please choose an image file (JPG, PNG or WebP).');
   if (file.size > 30 * 1024 * 1024) throw new Error('That image is larger than 30 MB.');
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file).catch(() => null));
   if (!bitmap) throw new Error('This image could not be read. Try a JPG or PNG.');
 
-  const draw = (side) => {
+  const draw = async (side) => {
     const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -61,12 +64,13 @@ export async function resizeImage(file, maxSide = MAX_SIDE) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (watermark) await stampWatermark(ctx, canvas.width, canvas.height);
     return canvas;
   };
 
   // WebP keeps transparency and is ~30% smaller; fall back to JPEG where unsupported
   let type = 'image/webp';
-  let canvas = draw(maxSide);
+  let canvas = await draw(maxSide);
   let blob = await encode(canvas, type, 0.82);
   if (!blob || blob.type !== 'image/webp') { type = 'image/jpeg'; blob = await encode(canvas, type, 0.82); }
   if (!blob) { bitmap.close?.(); throw new Error('Could not process this image.'); }
@@ -77,13 +81,36 @@ export async function resizeImage(file, maxSide = MAX_SIDE) {
   for (let i = 0; blob.size > TARGET_BYTES && i < 8; i++) {
     const q = qualities[i];
     if (q) blob = (await encode(canvas, type, q)) || blob;
-    else { side = Math.round(side * 0.82); canvas = draw(side); blob = (await encode(canvas, type, 0.7)) || blob; }
+    else { side = Math.round(side * 0.82); canvas = await draw(side); blob = (await encode(canvas, type, 0.7)) || blob; }
   }
   bitmap.close?.();
   if (blob.size > 4 * 1024 * 1024) throw new Error('Image is still too large after compressing.');
   // never upload something bigger than the original (e.g. an already-tiny WebP)
-  if (file.size < blob.size && file.size <= TARGET_BYTES && ['image/webp', 'image/jpeg'].includes(file.type)) return file;
+  if (!watermark && file.size < blob.size && file.size <= TARGET_BYTES && ['image/webp', 'image/jpeg'].includes(file.type)) return file;
   return blob;
 }
 
 export const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60);
+
+/** Draw the C.P. Jewellers watermark (same design as the site photos) onto a canvas. */
+export async function stampWatermark(ctx, w, h) {
+  const svg = watermarkSvg(w, h, { name: STORE.wordmark || String(STORE.name || '').toUpperCase() || undefined });
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const mark = new Image();
+    mark.src = url;
+    await mark.decode();
+    ctx.drawImage(mark, 0, 0, w, h);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Re-save an already uploaded photo with the watermark burned in; returns the new media id. */
+export async function watermarkMedia(id) {
+  const res = await fetch(`/api/media/${encodeURIComponent(id)}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Could not load photo ${id}.`);
+  const blob = await res.blob();
+  const file = new File([blob], `${id}`, { type: blob.type || 'image/webp' });
+  return (await api.uploadImage(file, { watermark: true })).id;
+}

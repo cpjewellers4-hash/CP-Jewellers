@@ -14,6 +14,7 @@ import CartDrawer from './components/CartDrawer';
 import SearchOverlay from './components/SearchOverlay';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
+import ContentGuard from './components/ContentGuard';
 import Home from './pages/Home';
 
 const loadCollection = () => import('./pages/Collection');
@@ -216,6 +217,7 @@ export default function App() {
       <SearchOverlay />
       <Toast />
       <BackToTop />
+      <ContentGuard />
 
       {curtainKey > 0 && (
         <motion.div

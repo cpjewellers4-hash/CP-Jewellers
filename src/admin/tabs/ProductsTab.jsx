@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, IndianRupee, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react';
 import { Field, IconBtn, PageTitle, Toggle, moveItem } from '../ui';
 import { ImageField } from '../ImagePicker';
-import { slugify } from '../api';
+import { slugify, watermarkMedia } from '../api';
 import { thumb } from '../../data/images';
 import { formatPrice } from '../../data/products';
 
@@ -75,7 +75,7 @@ function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClos
                 <p className="label px-1 text-xs text-muted">Photos (first is the main one)</p>
                 {p.images.map((m, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <div className="flex-1"><ImageField value={m} onChange={(v) => setImg(i, v)} aspect="aspect-[4/3]" onRemove={p.images.length > 1 ? () => setP((x) => ({ ...x, images: x.images.filter((_, j) => j !== i) })) : undefined} /></div>
+                    <div className="flex-1"><ImageField watermark value={m} onChange={(v) => setImg(i, v)} aspect="aspect-[4/3]" onRemove={p.images.length > 1 ? () => setP((x) => ({ ...x, images: x.images.filter((_, j) => j !== i) })) : undefined} /></div>
                     <div className="flex flex-col">
                       <IconBtn label="Move up" disabled={i === 0} onClick={() => setP((x) => ({ ...x, images: moveItem(x.images, i, i - 1) }))}><ArrowUp size={15} /></IconBtn>
                       <IconBtn label="Move down" disabled={i === p.images.length - 1} onClick={() => setP((x) => ({ ...x, images: moveItem(x.images, i, i + 1) }))}><ArrowDown size={15} /></IconBtn>
@@ -127,6 +127,22 @@ export default function ProductsTab({ content, setContent }) {
   const remove = (p) => { if (window.confirm(`Delete “${p.name}”? It will disappear from the site after you publish.`)) setProducts((ps) => ps.filter((x) => x.id !== p.id)); };
   const toggle = (p, k) => setProducts((ps) => ps.map((x) => (x.id === p.id ? { ...x, [k]: !x[k] } : x)));
 
+  // older uploaded product photos (saved before the watermark) → re-save them with the mark
+  const unmarked = [...new Set(products.flatMap((p) => p.images).filter((r) => /^media:m/.test(r)))];
+  const [marking, setMarking] = useState({ busy: false, done: 0, error: '' });
+  const markOld = async () => {
+    setMarking({ busy: true, done: 0, error: '' });
+    const map = {};
+    try {
+      for (const ref of unmarked) {
+        map[ref] = `media:${await watermarkMedia(ref.slice(6))}`;
+        setMarking((m) => ({ ...m, done: m.done + 1 }));
+      }
+    } catch (e) { setMarking((m) => ({ ...m, error: e.message })); }
+    if (Object.keys(map).length) setProducts((ps) => ps.map((p) => ({ ...p, images: p.images.map((r) => map[r] || r) })));
+    setMarking((m) => ({ ...m, busy: false }));
+  };
+
   return (
     <>
       <PageTitle title={<>Prod<em>ucts</em></>} description={`${products.length} products · ${products.filter((p) => p.featured && !p.hidden).length} featured on the home page (first 4 are shown).`}
@@ -155,12 +171,28 @@ export default function ProductsTab({ content, setContent }) {
         </select>
       </div>
 
+      {(unmarked.length > 0 || marking.error) && (
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            {unmarked.length > 0
+              ? `${unmarked.length} uploaded product photo${unmarked.length > 1 ? 's were' : ' was'} saved before the C.P. Jewellers marking. Add the marking to ${unmarked.length > 1 ? 'them' : 'it'}, then Publish.`
+              : 'Some photos could not be marked.'}
+            {marking.error && <span className="mt-1 block text-red-700">{marking.error}</span>}
+          </p>
+          {unmarked.length > 0 && (
+            <button type="button" onClick={markOld} disabled={marking.busy} className="btn btn-dark min-h-10 shrink-0 px-5 text-xs disabled:opacity-60">
+              {marking.busy ? `Marking ${marking.done + 1} of ${unmarked.length}…` : 'Add marking'}
+            </button>
+          )}
+        </div>
+      )}
+
       <ul className="grid gap-2.5">
         {list.length === 0 && <li className="rounded-2xl bg-[#EFE4D6] p-8 text-center text-sm text-muted">No products match.</li>}
         {list.map(({ p, i }) => (
           <li key={p.id} className={`flex items-center gap-3 rounded-2xl bg-[#EFE4D6] p-2.5 ${p.hidden ? 'opacity-60' : ''}`}>
             <button type="button" onClick={() => setEditing(p)} className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-20 sm:w-20" aria-label={`Edit ${p.name}`}>
-              <img src={thumb(p.images[0])} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <img src={thumb(p.images[0], { marked: true })} alt="" loading="lazy" className="h-full w-full object-cover" />
             </button>
             <button type="button" onClick={() => setEditing(p)} className="min-w-0 flex-1 text-left">
               <p className="truncate font-display text-lg leading-tight">{p.name}</p>

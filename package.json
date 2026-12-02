@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "images": "node scripts/fetch-images.mjs"
+    "images": "node scripts/fetch-images.mjs",
+    "watermark": "node scripts/watermark-images.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",
