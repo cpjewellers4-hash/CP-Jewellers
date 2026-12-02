@@ -200,12 +200,19 @@ const CARD_H = 'var(--card-h)';
 
 /** 3D ring of cards. `pos` grows forever so the stand never spins backwards on wrap. */
 function Carousel({ ads, data, pos, light, still = false, cx = '71%', top = '17cqh', softReflect = false, videoOff = false }) {
-  // At least 6 positions so the ring looks full — always a multiple of the ad
-  // count, so the card in front is the same ad the info panel describes.
+  // A ring of 6–8 positions. Each position shows the playlist item nearest to
+  // it, so the card in front is always ads[pos] (what the info panel describes)
+  // and long playlists (repeats) never make the ring huge — cards out of view
+  // change quietly behind the stand.
   const len = ads.length;
-  const slots = len ? Array.from({ length: len * Math.ceil(6 / len) }, (_, i) => ads[i % len]) : [];
-  const n = slots.length;
-  if (!n) return null;
+  if (!len) return null;
+  const n = Math.min(len * Math.ceil(6 / len), 8);
+  const slots = Array.from({ length: n }, (_, s) => {
+    let d = (((s - pos) % n) + n) % n;
+    if (d >= n / 2) d -= n; // offset from the front: … -2 -1 0 1 2 …
+    const p = pos + d;
+    return ads[((p % len) + len) % len];
+  });
   const angle = 360 / n;
   const radius = Math.max(26, 11 / Math.tan(Math.PI / n) + 4); // cqw
   const frontSlot = ((pos % n) + n) % n;
@@ -338,6 +345,7 @@ export { ReviewQr };
 
 function RateBoard({ rates, store }) {
   const items = (rates?.items || []).filter((r) => Number(r.price) > 0).slice(0, 5);
+  const tight = items.length > 4; // 5 rows (24K, 22K, 20K, 18K, silver) need slimmer rows to fit
   const updated = rates?.updatedAt ? new Date(rates.updatedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
   return (
     <div data-tv="board" className="absolute bottom-[12.5cqh] left-[calc(5*var(--u))] top-[16.5cqh] z-10 flex w-[calc(34*var(--u))] flex-col overflow-hidden rounded-[calc(1.6*var(--u))] p-[calc(2.2*var(--u))] text-[#f6efe6]"
@@ -359,9 +367,9 @@ function RateBoard({ rates, store }) {
 
       <div data-tv="rows" className="relative mt-[calc(1.6*var(--u))] flex flex-1 flex-col justify-around">
         {items.map((r, i) => (
-          <div key={r.label} className={`flex items-baseline justify-between gap-[calc(1.5*var(--u))] py-[calc(0.6*var(--u))] ${i ? 'border-t border-white/10' : ''}`}>
-            <p className="font-display text-[calc(1.75*var(--u))] leading-none">{r.label}<span className="ml-[calc(0.6*var(--u))] font-sans text-[calc(0.85*var(--u))] text-[#cdbfae]">/ {r.unit}</span></p>
-            <p className="font-display text-[calc(2.9*var(--u))] font-medium leading-none tabular-nums" style={{ color: GOLD }}><CountUp value={Number(r.price) || 0} motionOn delay={0.2 + i * 0.12} /></p>
+          <div key={r.label} className={`flex items-baseline justify-between gap-[calc(1.5*var(--u))] ${tight ? 'py-[calc(0.35*var(--u))]' : 'py-[calc(0.6*var(--u))]'} ${i ? 'border-t border-white/10' : ''}`}>
+            <p className={`font-display leading-none ${tight ? 'text-[calc(1.6*var(--u))]' : 'text-[calc(1.75*var(--u))]'}`}>{r.label}<span className="ml-[calc(0.6*var(--u))] font-sans text-[calc(0.85*var(--u))] text-[#cdbfae]">/ {r.unit}</span></p>
+            <p className={`font-display font-medium leading-none tabular-nums ${tight ? 'text-[calc(2.45*var(--u))]' : 'text-[calc(2.9*var(--u))]'}`} style={{ color: GOLD }}><CountUp value={Number(r.price) || 0} motionOn delay={0.2 + i * 0.12} /></p>
           </div>
         ))}
       </div>
@@ -478,11 +486,12 @@ export const AnalogClock = ScreenClock;
 /** Minimal chrome: wordmark, clock, thin progress line, optional ticker. */
 /** Top-bar rate plaque: today's rates in quiet columns between the wordmark and the clock. */
 function RatePlaque({ rates, light }) {
-  const items = (rates?.items || []).filter((r) => Number(r.price) > 0).slice(0, 4);
+  const items = (rates?.items || []).filter((r) => Number(r.price) > 0).slice(0, 5);
   if (!items.length) return null;
+  const tight = items.length > 4; // five columns: smaller type, no unit suffix
   const line = light ? 'bg-black/15' : 'bg-white/15';
   return (
-    <div data-tv="plaque" className={`absolute left-[calc(31*var(--u))] right-[calc(22*var(--u))] top-[6cqh] z-20 flex items-start justify-center gap-[calc(1.6*var(--u))] leading-none ${light ? 'text-[#21170f]' : 'text-[#f6efe6]'}`}>
+    <div data-tv="plaque" className={`absolute left-[calc(31*var(--u))] right-[calc(22*var(--u))] top-[6cqh] z-20 flex items-start justify-center ${tight ? 'gap-[calc(1*var(--u))]' : 'gap-[calc(1.6*var(--u))]'} leading-none ${light ? 'text-[#21170f]' : 'text-[#f6efe6]'}`}>
       <div className="flex flex-col items-start pt-[calc(0.15*var(--u))]">
         <span className="flex items-center gap-[calc(0.5*var(--u))] font-label text-[calc(0.72*var(--u))] font-semibold uppercase tracking-[0.3em]" style={{ color: GOLD }}>
           <span className="relative flex h-[calc(0.45*var(--u))] w-[calc(0.45*var(--u))]">
@@ -494,11 +503,11 @@ function RatePlaque({ rates, light }) {
         <span className="mt-[calc(0.6*var(--u))] whitespace-nowrap text-[calc(0.95*var(--u))] opacity-60">आज का भाव</span>
       </div>
       {items.map((r) => (
-        <div key={r.label} className="flex items-start gap-[calc(1.6*var(--u))]">
+        <div key={r.label} className={`flex items-start ${tight ? 'gap-[calc(1*var(--u))]' : 'gap-[calc(1.6*var(--u))]'}`}>
           <span className={`h-[calc(2.6*var(--u))] w-px ${line}`} />
           <div>
             <p className="whitespace-nowrap font-label text-[calc(0.72*var(--u))] uppercase tracking-[0.24em] opacity-60">{r.label}</p>
-            <p className="mt-[calc(0.5*var(--u))] whitespace-nowrap font-display text-[calc(1.6*var(--u))] tabular-nums">{formatPrice(r.price)}{r.unit && <span className="ml-[calc(0.3*var(--u))] font-sans text-[calc(0.7*var(--u))] opacity-50">/{r.unit.replace(' ', '')}</span>}</p>
+            <p className={`mt-[calc(0.5*var(--u))] whitespace-nowrap font-display ${tight ? 'text-[calc(1.35*var(--u))]' : 'text-[calc(1.6*var(--u))]'} tabular-nums`}>{formatPrice(r.price)}{r.unit && !tight && <span className="ml-[calc(0.3*var(--u))] font-sans text-[calc(0.7*var(--u))] opacity-50">/{r.unit.replace(' ', '')}</span>}</p>
           </div>
         </div>
       ))}

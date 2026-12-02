@@ -19,6 +19,8 @@ export const SITE = {
     storyLede: 'C.P. Jewellers (सी.पी. ज्वैलर्स) has jewellery stores in Bhilai — our main store on Sirsa Road, Kohka and a branch at Akash Ganga, Supela.',
     footerAbout: 'Jewellery stores in Kohka & Supela, Bhilai — gold, silver and diamond jewellery for weddings, festivals and everyday wear.',
   },
+  // Show product prices on the website (Admin → Products). Each product can also hide its own price.
+  showPrices: true,
   // Today's metal rates (managed in admin → Gold rates)
   rates: { showOnSite: false, mode: 'manual', live: false, items: [], updatedAt: 0, note: '' },
 };

@@ -9,7 +9,7 @@ import { STORE, areasLabel, storeLocations } from '../data/store';
 import { SITE } from '../data/site';
 
 const getCols = () => [
-  { title: 'Explore', links: [['About Us', '/our-story'], ['Guides', '/editorial'], ['All Jewellery', '/jewellery'], ['Contact', '/contact']] },
+  { title: 'Explore', links: [['About Us', '/our-story'], ["Today’s Rate", '/rates'], ['Guides', '/editorial'], ['All Jewellery', '/jewellery'], ['Contact', '/contact']] },
   { title: 'Collections', links: collections.map((c) => [c.name, `/collections/${c.slug}`]) },
 ];
 

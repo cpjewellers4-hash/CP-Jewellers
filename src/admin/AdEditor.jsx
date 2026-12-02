@@ -4,7 +4,7 @@ import { Film, Loader2, Trash2, Upload, X } from 'lucide-react';
 import { Field, Segmented, Toggle } from './ui';
 import { ImageField } from './ImagePicker';
 import { AdSlide, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
-import { INTRO_VIDEO, KINDS, LAYOUTS, THEMES, imageRef, isStdKind, videoSrc } from '../ads/defaults';
+import { EVERY_OPTIONS, INTRO_VIDEO, KINDS, LAYOUTS, REPEAT_OPTIONS, THEMES, adEvery, adRepeat, imageRef, isStdKind, videoSrc } from '../ads/defaults';
 import { api } from './api';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -72,7 +72,7 @@ function VideoField({ value, onChange, error }) {
 }
 
 /** Modal editor with a live 16:9 preview of exactly what the TV will show. */
-export default function AdEditor({ open, initial, settings, data, onSave, onClose }) {
+export default function AdEditor({ open, initial, settings, data, ads, titleOf = (a) => a.title || 'Ad', onSave, onClose }) {
   const [ad, setAd] = useState(initial);
   const [errors, setErrors] = useState({});
   useEffect(() => { setAd(initial ? { ...initial, image: imageRef(initial.image) } : initial); setErrors({}); }, [initial]);
@@ -99,6 +99,13 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
 
   const products = data?.products || [];
   const isStd = isStdKind(ad?.kind);
+  // other ads this one can follow (not itself, and not ads that already follow another)
+  const afterChoices = (ads || []).filter((x) => x.id && x.id !== ad?.id && !x.after).map((x) => ({ id: x.id, name: titleOf(x) }));
+  const afterName = afterChoices.find((x) => x.id === ad?.after)?.name;
+  const playSummary = !ad ? '' : [
+    afterName ? `Plays right after “${afterName}”, each time it plays` : adRepeat(ad) > 1 ? `Plays ${adRepeat(ad)} times in each round, spread out` : 'Plays once per round',
+    adEvery(ad) > 1 ? `only in every ${['', '', '2nd', '3rd', '4th'][adEvery(ad)]} round` : '',
+  ].filter(Boolean).join(', ') + '.';
 
   return (
     <AnimatePresence>
@@ -188,6 +195,23 @@ export default function AdEditor({ open, initial, settings, data, onSave, onClos
                   <Field id="ad-dur" type="number" min={3} max={120} label="Show for (sec)" value={ad.duration} onChange={set('duration')} error={errors.duration} />
                   <Field id="ad-start" type="date" label="Start date" value={ad.startDate} onChange={set('startDate')} hint="Optional" />
                   <Field id="ad-end" type="date" label="End date" value={ad.endDate} onChange={set('endDate')} error={errors.endDate} hint="Optional" />
+                </div>
+                <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
+                  <p className="font-medium">How it plays</p>
+                  <p className="mb-3 text-xs text-muted">One round = every live ad once, top to bottom.</p>
+                  <div className="grid gap-3">
+                    {!afterName && <Segmented label="Times in each round" value={String(adRepeat(ad))} options={REPEAT_OPTIONS} onChange={(v) => setAd((a) => ({ ...a, repeat: Number(v) }))} />}
+                    <Segmented label="Which rounds" value={String(adEvery(ad))} options={EVERY_OPTIONS} onChange={(v) => setAd((a) => ({ ...a, every: Number(v) }))} />
+                    <div>
+                      <label htmlFor="ad-after" className="label mb-1.5 block px-1 text-xs text-muted">Play right after</label>
+                      <select id="ad-after" value={afterChoices.some((x) => x.id === ad.after) ? ad.after : ''} onChange={set('after')}
+                        className="w-full rounded-2xl bg-white/85 px-4 py-3 outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa">
+                        <option value="">Its own place in the list (normal order)</option>
+                        {afterChoices.map((x) => <option key={x.id} value={x.id}>After “{x.name}”</option>)}
+                      </select>
+                    </div>
+                    <p className="text-xs text-muted">{playSummary}</p>
+                  </div>
                 </div>
                 <Toggle checked={ad.active} onChange={set('active')} label={ad.active ? 'Showing on screen' : 'Hidden from screen'} />
               </div>

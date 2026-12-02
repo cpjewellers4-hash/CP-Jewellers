@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize, Pause, WifiOff } from 'lucide-react';
 import { useScreenData } from '../ads/useScreenData';
-import { INTRO_VIDEO, INTRO_VIDEO_WIDE, adStatus, imageRef, videoSrc } from '../ads/defaults';
+import { INTRO_VIDEO, INTRO_VIDEO_WIDE, adStatus, buildPlaylist, imageRef, videoSrc } from '../ads/defaults';
 import { Showroom, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
 import { img } from '../data/images';
 import { products as liveProducts } from '../data/products';
@@ -109,7 +109,7 @@ export default function Screen() {
   const live = useMemo(() => {
     const all = ads.filter((a) => adStatus(a, now) === 'live');
     const noRates = all.filter((a) => a.kind !== 'rates'); // the board already shows them
-    return board && noRates.length ? noRates : all;
+    return buildPlaylist(board && noRates.length ? noRates : all); // repeats / every Nth round / play-after rules
   }, [ads, now, board]);
   const safeIndex = live.length ? ((pos % live.length) + live.length) % live.length : 0;
   const current = live[safeIndex];

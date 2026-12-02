@@ -11,7 +11,7 @@ import Page from '../components/Page';
 import Img from '../components/Img';
 import ProductCard from '../components/ProductCard';
 import MagneticButton from '../components/MagneticButton';
-import { getProduct, visibleProducts } from '../data/products';
+import { getProduct, shownPrice, visibleProducts } from '../data/products';
 import { getCollection } from '../data/collections';
 import { useCart, useUI, MAX_ITEM_QTY } from '../store/cartStore';
 import { useGsap } from '../hooks/useGsap';
@@ -110,6 +110,12 @@ function ProductView({ product }) {
               </nav>
               {product.badge && <p data-fade className="label mt-5 inline-flex rounded-full bg-[#EFE4D6] px-3 py-1.5 text-xs">{product.badge}</p>}
               <h1 className="display mt-4 text-5xl lg:text-[3.8rem]">{product.name}</h1>
+              {shownPrice(product) && (
+                <p data-fade className="mt-4 font-display text-3xl tabular-nums">
+                  {shownPrice(product)}
+                  {product.price > 0 && <span className="ml-2 align-middle font-sans text-xs text-muted">Indicative · confirm today’s price in store</span>}
+                </p>
+              )}
               <p data-fade className="mt-5 leading-relaxed text-muted">{product.description}</p>
 
               <div data-fade className="mt-8 flex flex-wrap items-center gap-3">

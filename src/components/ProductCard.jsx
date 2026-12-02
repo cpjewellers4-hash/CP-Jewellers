@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plus, ArrowUpRight } from 'lucide-react';
 import Img from './Img';
+import { shownPrice } from '../data/products';
 import { useCart, useUI } from '../store/cartStore';
 
 /** Product tile in the hero's card language: rounded photo, glass badge, round actions. */
@@ -10,6 +11,7 @@ function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 6
   const showToast = useUI((s) => s.showToast);
   const [added, setAdded] = useState(false);
   const [primary, secondary] = product.images;
+  const price = shownPrice(product);
 
   const onAdd = () => {
     add(product.id);
@@ -44,6 +46,7 @@ function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 6
           <h3 className="mt-1 font-display text-[1.3rem] leading-tight">
             <Link to={`/product/${product.id}`}>{product.name}</Link>
           </h3>
+          {price && <p className="mt-1.5 text-sm font-medium tabular-nums text-cocoa/80">{price}</p>}
         </div>
         <Link to={`/product/${product.id}`} aria-label={`Details for ${product.name}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-colors hover:border-cocoa hover:bg-cocoa hover:text-cream">
           <ArrowUpRight size={15} strokeWidth={1.4} />

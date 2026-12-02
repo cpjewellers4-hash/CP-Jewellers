@@ -13,7 +13,7 @@ import RatesTab from '../admin/tabs/RatesTab';
 import ScreenTab from '../admin/tabs/ScreenTab';
 import SettingsTab from '../admin/tabs/SettingsTab';
 import { defaultContent } from '../content';
-import { defaultRates, defaultSettings, sampleScreen } from '../ads/defaults';
+import { defaultRates, defaultSettings, sampleScreen, withGold20 } from '../ads/defaults';
 import { cleanAuto, computeLiveItems } from '../../server/liveRates.js';
 import { STORE, refreshStoreDerived } from '../data/store';
 
@@ -82,8 +82,9 @@ function Dashboard({ database, onSignedOut }) {
     try {
       const payload = await api.content();
       const d = normalize(payload);
-      setDocs(d);
       setSaved(serialize(d));
+      // new 20K row shows up as an unpublished change, so the shop checks it before it goes live
+      setDocs({ ...d, rates: withGold20(d.rates) });
       setVersions(payload.versions || {});
     } catch (e) { setLoadError(e.message); }
   }, []);

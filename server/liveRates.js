@@ -13,6 +13,7 @@ export const LIVE_TTL = 30 * 60 * 1000; // refresh at most every 30 minutes
 export const METALS = [
   { id: 'gold24', label: 'Gold 24K', unit: '10 g', metal: 'gold', purity: 1, grams: 10, round: 10 },
   { id: 'gold22', label: 'Gold 22K', unit: '10 g', metal: 'gold', purity: 22 / 24, grams: 10, round: 10 },
+  { id: 'gold20', label: 'Gold 20K', unit: '10 g', metal: 'gold', purity: 20 / 24, grams: 10, round: 10 },
   { id: 'gold18', label: 'Gold 18K', unit: '10 g', metal: 'gold', purity: 0.75, grams: 10, round: 10 },
   { id: 'silver', label: 'Silver', unit: '1 kg', metal: 'silver', purity: 1, grams: 1000, round: 100 },
 ];

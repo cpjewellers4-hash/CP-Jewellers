@@ -45,12 +45,30 @@ export const defaultRates = () => ({
   items: [
     { label: 'Gold 24K', unit: '10 g', price: 0 },
     { label: 'Gold 22K', unit: '10 g', price: 0 },
+    { label: 'Gold 20K', unit: '10 g', price: 0 },
     { label: 'Gold 18K', unit: '10 g', price: 0 },
     { label: 'Silver', unit: '1 kg', price: 0 },
   ],
 });
 
-export const newAdId = () => `ad_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+/**
+ * Older manual rate lists have no 20K row. Insert one right after 22K (or
+ * before 18K), priced from 22K by purity (20/22) as a starting point to edit.
+ */
+export function withGold20(rates) {
+  const items = Array.isArray(rates?.items) ? rates.items : [];
+  const is = (re) => (it) => re.test(String(it?.label || ''));
+  if (!items.length || items.some(is(/\b20\s*k/i))) return rates;
+  const i22 = items.findIndex(is(/\b22\s*k/i));
+  const i18 = items.findIndex(is(/\b18\s*k/i));
+  if (i22 < 0 && i18 < 0) return rates;
+  const p22 = Number(items[i22]?.price) || 0;
+  const row = { label: 'Gold 20K', unit: items[i22]?.unit || items[i18]?.unit || '10 g', price: p22 ? Math.round((p22 * 20) / 22 / 10) * 10 : 0 };
+  const at = i22 >= 0 ? i22 + 1 : i18;
+  return { ...rates, items: [...items.slice(0, at), row, ...items.slice(at)] };
+}
+
+export const newAdId =() => `ad_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 export const blankAd = (kind = 'custom') => ({
   id: '',
@@ -74,6 +92,9 @@ export const blankAd = (kind = 'custom') => ({
   active: true,
   startDate: '',
   endDate: '',
+  repeat: 1, // times per round
+  every: 1, // every Nth round
+  after: '', // play straight after this ad (id)
 });
 
 /** Default loop until the admin publishes their own: brand intro video, then products. */
@@ -99,6 +120,61 @@ export function adStatus(ad, now = new Date()) {
   if (ad.endDate && today > ad.endDate) return 'expired';
   if (ad.kind === 'offer' && ad.offerEnds && now >= new Date(ad.offerEnds)) return 'expired'; // offer over
   return 'live';
+}
+
+/* ---------- playback rules (per ad) ----------
+ * repeat: plays 1–5 times in each round, spread evenly between the others
+ * every:  plays only in every Nth round (1 = every round, 2 = every 2nd …)
+ * after:  id of another ad — plays straight after it, each time that ad plays
+ */
+export const REPEAT_OPTIONS = [1, 2, 3, 4, 5].map((n) => ({ id: String(n), label: n === 1 ? 'Once' : `${n}×` }));
+export const EVERY_OPTIONS = [
+  { id: '1', label: 'Every round' },
+  { id: '2', label: 'Every 2nd' },
+  { id: '3', label: 'Every 3rd' },
+  { id: '4', label: 'Every 4th' },
+];
+const clampInt = (v, lo, hi, d) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+export const adRepeat = (ad) => clampInt(ad?.repeat, 1, 5, 1);
+export const adEvery = (ad) => clampInt(ad?.every, 1, 4, 1);
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** Rounds in one full cycle (until every "every Nth round" rule lines up again). */
+export const cycleRounds = (ads) => ads.reduce((l, a) => (l * adEvery(a)) / gcd(l, adEvery(a)), 1);
+
+/**
+ * Turn the live ads into the order the TV actually plays, following each ad's
+ * repeat / every / after rules. One full cycle covers enough rounds for every
+ * "every Nth round" rule to come round (at most 12). Each entry is the ad
+ * itself (same object), so ids stay the same.
+ */
+export function buildPlaylist(ads) {
+  if (!ads.length) return [];
+  const ids = new Set(ads.map((a) => a.id));
+  // "after" only counts when the other ad is live, isn't itself, and isn't also an "after" ad (no chains/loops)
+  const isFollower = (a) => !!a.after && a.after !== a.id && ids.has(a.after) && !ads.find((x) => x.id === a.after)?.after;
+  const leaders = ads.filter((a) => !isFollower(a));
+  const followers = ads.filter(isFollower);
+
+  const rounds = cycleRounds(ads);
+  const out = [];
+  for (let r = 0; r < rounds; r++) {
+    const inRound = (a) => r % adEvery(a) === 0;
+    const base = leaders.filter(inRound);
+    const n = base.length;
+    // spread repeats: copy j of the ad at index i sits at (i/n + j/k) of the round
+    const marks = [];
+    base.forEach((a, i) => {
+      const k = adRepeat(a);
+      for (let j = 0; j < k; j++) marks.push({ a, at: ((i / n + j / k) % 1) + i * 1e-6 });
+    });
+    marks.sort((x, y) => x.at - y.at);
+    for (const { a } of marks) {
+      out.push(a);
+      for (const f of followers) if (f.after === a.id && inRound(f)) out.push(f);
+    }
+  }
+  return out.length ? out : [...ads];
 }
 
 /** Normalise legacy image objects ({type,key|id|url}) to string refs. */

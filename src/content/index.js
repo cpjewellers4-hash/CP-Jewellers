@@ -15,6 +15,7 @@ const DEFAULTS = clone({
   texts: SITE.texts,
   collections,
   products,
+  showPrices: SITE.showPrices,
 });
 export const defaultContent = () => clone(DEFAULTS);
 
@@ -54,6 +55,7 @@ function cleanProduct(p) {
     images: images.length ? images : ['placeholder'],
     featured: !!p.featured,
     hidden: !!p.hidden,
+    showPrice: p.showPrice !== false,
   };
 }
 
@@ -119,6 +121,7 @@ export function applyContent(payload) {
 
   const prods = Array.isArray(c?.products) ? c.products.map(cleanProduct).filter(Boolean) : null;
   replaceArray(products, prods ? prods : base.products);
+  SITE.showPrices = typeof c?.showPrices === 'boolean' ? c.showPrices : base.showPrices;
 
   const rates = cleanRates(payload?.rates);
   Object.assign(SITE.rates, rates || { showOnSite: false, mode: 'manual', live: false, items: [], updatedAt: 0, note: '' });

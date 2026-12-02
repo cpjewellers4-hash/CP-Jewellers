@@ -1,17 +1,15 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
-import { SITE } from '../data/site';
+import { useLayoutEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { formatPrice } from '../data/products';
-import { fetchContent } from '../content';
-
-const REFRESH_MS = 10 * 60 * 1000;
-const snapshot = () => ({ ...SITE.rates, items: SITE.rates.items.filter((r) => r.price > 0) });
+import { useRates } from '../hooks/useRates';
 
 /**
  * Slim moving strip with today's gold & silver rates, pinned above the navbar.
- * Turned on in Admin → Gold rates. Re-checks every 10 minutes (live mode).
+ * Tapping it opens /rates. Turned on in Admin → Gold rates. Re-checks every 10 minutes.
  */
 export default function RateBand() {
-  const [rates, setRates] = useState(snapshot);
+  const rates = useRates();
   const show = rates.showOnSite && rates.items.length > 0;
 
   // tell the navbar / page how tall the band is
@@ -21,16 +19,6 @@ export default function RateBand() {
     else root.style.removeProperty('--band-h');
     return () => root.style.removeProperty('--band-h');
   }, [show]);
-
-  useEffect(() => {
-    const t = setInterval(async () => {
-      try {
-        const p = await fetchContent(8000);
-        if (p?.rates?.items) setRates({ ...p.rates, items: p.rates.items.filter((r) => Number(r.price) > 0) });
-      } catch { /* keep showing the last rates */ }
-    }, REFRESH_MS);
-    return () => clearInterval(t);
-  }, []);
 
   if (!show) return null;
   const time = rates.updatedAt ? new Date(rates.updatedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
@@ -49,9 +37,9 @@ export default function RateBand() {
   );
 
   return (
-    <div
-      role="region"
-      aria-label="Today's gold and silver rates"
+    <Link
+      to="/rates"
+      aria-label={`Today's gold and silver rates: ${rates.items.map((r) => `${r.label} ${formatPrice(r.price)}`).join(', ')}. Open the rates page.`}
       className="rate-band fixed inset-x-0 top-0 z-[55] flex h-[var(--band-h,32px)] items-center overflow-hidden bg-cocoa font-label text-[0.68rem] uppercase tracking-[0.2em] text-cream lg:text-[0.72rem]"
     >
       <span className="relative z-10 flex h-full shrink-0 items-center gap-2 bg-cocoa pl-4 pr-4 text-gold shadow-[12px_0_14px_-6px_#33251D] sm:pl-6 lg:pl-12 xl:pl-16">
@@ -61,15 +49,18 @@ export default function RateBand() {
         </span>
         {rates.live ? 'Live rate' : 'Today’s rate'}
       </span>
-      <div className="min-w-0 flex-1 overflow-hidden">
+      <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
         <div className="rate-band-track flex w-max whitespace-nowrap">
           {[0, 1].map((half) => (
-            <div key={half} className="flex" aria-hidden={half === 1 || undefined}>
+            <div key={half} className="flex">
               {group}{group}{group}{group}
             </div>
           ))}
         </div>
       </div>
-    </div>
+      <span className="relative z-10 flex h-full shrink-0 items-center gap-1 bg-cocoa pl-3 pr-3 text-gold shadow-[-12px_0_14px_-6px_#33251D] sm:pr-6 lg:pr-12 xl:pr-16">
+        <span className="hidden sm:inline">View all</span><ChevronRight size={14} />
+      </span>
+    </Link>
   );
 }

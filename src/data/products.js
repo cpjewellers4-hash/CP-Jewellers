@@ -1,3 +1,4 @@
+import { SITE } from './site';
 // Demo catalogue: product photos are stock images and prices are placeholders.
 // Replace with the store's real pieces, weights and prices.
 const D = {
@@ -47,7 +48,7 @@ export const products = [
 
 export const featuredIds = ['diamond-solitaire-ring', 'gold-hoop-earrings', 'diamond-pendant-necklace', 'classic-gold-bracelet'];
 // Default flags (the admin can change them per product).
-products.forEach((p) => { p.featured = featuredIds.includes(p.id); p.hidden = false; });
+products.forEach((p) => { p.featured = featuredIds.includes(p.id); p.hidden = false; p.showPrice = true; });
 
 const fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 export const formatPrice = (n) => (Number.isFinite(Number(n)) && Number(n) > 0 ? fmt.format(Number(n)) : 'Price on request');
@@ -61,3 +62,8 @@ export function featuredProducts() {
   const f = list.filter((p) => p.featured);
   return (f.length ? f : list).slice(0, 4);
 }
+/**
+ * Price text to show for a product on the website, or '' when prices are
+ * turned off (for every product, or just this one). 0 → "Price on request".
+ */
+export const shownPrice = (p) => (SITE.showPrices !== false && p?.showPrice !== false ? formatPrice(p?.price) : '');

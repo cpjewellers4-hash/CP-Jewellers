@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Clock, Copy, ExternalLink, Pencil, Plus, Trash2 } f
 import { Card, Field, IconBtn, PageTitle, Segmented, Toggle, moveItem } from '../ui';
 import AdEditor from '../AdEditor';
 import { AdSlide, ScreenChrome, hasRateBoard } from '../../ads/AdSlide';
-import { adStatus, blankAd, KINDS, newAdId } from '../../ads/defaults';
+import { adEvery, adRepeat, adStatus, blankAd, buildPlaylist, cycleRounds, KINDS, newAdId } from '../../ads/defaults';
 
 const STATUS = {
   live: { label: 'Live', cls: 'bg-emerald-100 text-emerald-800' },
@@ -18,7 +18,10 @@ export default function ScreenTab({ screen, setScreen, data }) {
   const { ads, settings } = screen;
   const selected = ads.find((a) => a.id === selectedId) || ads[0];
   const live = useMemo(() => ads.filter((a) => adStatus(a) === 'live'), [ads]);
-  const loop = live.reduce((n, a) => n + Number(a.duration || 0), 0);
+  const playlist = useMemo(() => buildPlaylist(live), [live]);
+  const rounds = cycleRounds(live);
+  // average length of one round (rounds differ when some ads skip rounds)
+  const loop = Math.round(playlist.reduce((n, a) => n + Number(a.duration || 0), 0) / rounds);
 
   const setAds = (fn) => setScreen((s) => ({ ...s, ads: fn(s.ads) }));
   const setSettings = (patch) => setScreen((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
@@ -33,7 +36,7 @@ export default function ScreenTab({ screen, setScreen, data }) {
 
   return (
     <>
-      <PageTitle title={<>Screen <em>ads</em></>} description={`${live.length} live ads · loop ${Math.floor(loop / 60)}:${String(loop % 60).padStart(2, '0')} min. The TV picks up published changes within 30 seconds.`}
+      <PageTitle title={<>Screen <em>ads</em></>} description={`${live.length} live ads · ${rounds > 1 ? 'one round ≈ ' : 'loop '}${Math.floor(loop / 60)}:${String(loop % 60).padStart(2, '0')} min. The TV picks up published changes within 30 seconds.`}
         actions={<>
           <a href="/screen" target="_blank" rel="noopener" className="btn btn-light min-h-11 px-5 text-xs"><ExternalLink size={14} /> Open screen</a>
           <button type="button" onClick={() => setEditing(blankAd())} className="btn btn-dark min-h-11 px-5 text-xs"><Plus size={14} /> New ad</button>
@@ -41,7 +44,7 @@ export default function ScreenTab({ screen, setScreen, data }) {
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
         <section aria-label="Ads" className="rounded-[24px] bg-[#EFE4D6] p-3 sm:p-4">
-          <p className="px-2 pb-3 text-sm text-muted">Plays top to bottom.</p>
+          <p className="px-2 pb-3 text-sm text-muted">Plays top to bottom. Edit an ad → “How it plays” to repeat it, skip rounds or play it right after another ad.</p>
           {ads.length === 0 && (
             <div className="rounded-2xl bg-cream p-8 text-center">
               <p className="font-display text-2xl">No ads yet</p>
@@ -65,6 +68,10 @@ export default function ScreenTab({ screen, setScreen, data }) {
                           <span>{kindLabel(ad.kind)}</span>
                           <span className="flex items-center gap-1"><Clock size={11} /> {ad.duration}s</span>
                           {(ad.startDate || ad.endDate) && <span>{ad.startDate || '…'} → {ad.endDate || '…'}</span>}
+                          {ads.some((x) => x.id === ad.after) && ad.after !== ad.id
+                            ? <span className="rounded-full bg-sand px-2 py-0.5">After “{titleOf(ads.find((x) => x.id === ad.after))}”</span>
+                            : adRepeat(ad) > 1 && <span className="rounded-full bg-sand px-2 py-0.5">{adRepeat(ad)}× per round</span>}
+                          {adEvery(ad) > 1 && <span className="rounded-full bg-sand px-2 py-0.5">Every {['', '', '2nd', '3rd', '4th'][adEvery(ad)]} round</span>}
                         </p>
                       </button>
                       <Toggle checked={ad.active} onChange={() => setAds((l) => l.map((x) => (x.id === ad.id ? { ...x, active: !x.active } : x)))} />
@@ -106,7 +113,7 @@ export default function ScreenTab({ screen, setScreen, data }) {
         </div>
       </div>
 
-      <AdEditor open={!!editing} initial={editing} settings={settings} data={data} onSave={save} onClose={() => setEditing(null)} />
+      <AdEditor open={!!editing} initial={editing} settings={settings} data={data} ads={ads} titleOf={titleOf} onSave={save} onClose={() => setEditing(null)} />
     </>
   );
 }

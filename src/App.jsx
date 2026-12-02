@@ -22,7 +22,8 @@ const loadAbout = () => import('./pages/About');
 const loadEditorial = () => import('./pages/Editorial');
 const loadContact = () => import('./pages/Contact');
 const loadNotFound = () => import('./pages/NotFound');
-const PAGE_IMPORTS = [loadCollection, loadProduct, loadAbout, loadEditorial, loadContact, loadNotFound];
+const loadRates = () => import('./pages/Rates');
+const PAGE_IMPORTS = [loadCollection, loadProduct, loadAbout, loadEditorial, loadContact, loadNotFound, loadRates];
 
 const Collection = lazy(loadCollection);
 const ProductDetails = lazy(loadProduct);
@@ -30,6 +31,7 @@ const About = lazy(loadAbout);
 const Editorial = lazy(loadEditorial);
 const Contact = lazy(loadContact);
 const NotFound = lazy(loadNotFound);
+const Rates = lazy(loadRates);
 // Standalone tools (no site chrome, loader or smooth scroll)
 const Screen = lazy(() => import('./pages/Screen'));
 const WaRedirect = lazy(() => import('./pages/WaRedirect'));
@@ -200,6 +202,7 @@ export default function App() {
             <Route path="/our-story" element={<About />} />
             <Route path="/editorial" element={<Editorial />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/rates" element={<Rates />} />
             <Route path="/account" element={<Navigate to="/" replace />} />
             <Route path="/checkout" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />

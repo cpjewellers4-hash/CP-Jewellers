@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, IndianRupee, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react';
 import { Field, IconBtn, PageTitle, Toggle, moveItem } from '../ui';
 import { ImageField } from '../ImagePicker';
 import { slugify } from '../api';
@@ -13,9 +13,9 @@ const DEFAULT_TEXT = {
   shipping: 'Please visit our store in Kohka or Supela or call to check availability and today’s price.',
 };
 
-const blankProduct = (category) => ({ id: '', name: '', category, price: 0, badge: '', alt: '', description: '', ...DEFAULT_TEXT, images: ['roseRing'], featured: false, hidden: false });
+const blankProduct = (category) => ({ id: '', name: '', category, price: 0, badge: '', alt: '', description: '', ...DEFAULT_TEXT, images: ['roseRing'], featured: false, hidden: false, showPrice: true });
 
-function ProductEditor({ initial, collections, takenIds, onSave, onClose }) {
+function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClose }) {
   const [p, setP] = useState(initial);
   const [errors, setErrors] = useState({});
   useEffect(() => { setP(initial); setErrors({}); }, [initial]);
@@ -68,6 +68,7 @@ function ProductEditor({ initial, collections, takenIds, onSave, onClose }) {
                 <div className="flex flex-wrap gap-6">
                   <Toggle checked={p.featured} onChange={set('featured')} label="Featured" hint="Shown on the home page" />
                   <Toggle checked={!p.hidden} onChange={(v) => setP((x) => ({ ...x, hidden: !v }))} label="Visible on site" />
+                  <Toggle checked={p.showPrice !== false} onChange={(v) => setP((x) => ({ ...x, showPrice: v }))} label="Show price" hint={showAll ? 'Price on the website for this piece' : 'All prices are hidden right now (Products → Show prices)'} />
                 </div>
               </div>
               <div className="space-y-3">
@@ -103,6 +104,9 @@ export default function ProductsTab({ content, setContent }) {
   const [cat, setCat] = useState('all');
   const [editing, setEditing] = useState(null);
   const { products, collections } = content;
+  const showAll = content.showPrices !== false;
+  const pricesShown = products.filter((p) => p.showPrice !== false).length;
+  const setAllItems = (v) => setContent((c) => ({ ...c, products: c.products.map((p) => ({ ...p, showPrice: v })) }));
   const colName = (slug) => collections.find((c) => c.slug === slug)?.name || slug || '—';
 
   const list = useMemo(() => {
@@ -128,6 +132,17 @@ export default function ProductsTab({ content, setContent }) {
       <PageTitle title={<>Prod<em>ucts</em></>} description={`${products.length} products · ${products.filter((p) => p.featured && !p.hidden).length} featured on the home page (first 4 are shown).`}
         actions={<button type="button" onClick={() => setEditing(blankProduct(collections[0]?.slug || ''))} className="btn btn-dark min-h-11 px-5 text-xs"><Plus size={14} /> Add product</button>} />
 
+      <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-[#EFE4D6] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <Toggle checked={showAll} onChange={(v) => setContent((c) => ({ ...c, showPrices: v }))} label="Show prices on the website"
+          hint={showAll ? `${pricesShown} of ${products.length} products show their price. Tap ₹ on a product to hide just that one.` : 'All prices are hidden — customers see no price on any product.'} />
+        {showAll && (
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => setAllItems(true)} className="btn btn-light min-h-10 px-4 text-xs">Show all</button>
+            <button type="button" onClick={() => setAllItems(false)} className="btn btn-light min-h-10 px-4 text-xs">Hide all</button>
+          </div>
+        )}
+      </div>
+
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <label className="relative flex-1">
           <span className="sr-only">Search products</span>
@@ -150,13 +165,22 @@ export default function ProductsTab({ content, setContent }) {
             <button type="button" onClick={() => setEditing(p)} className="min-w-0 flex-1 text-left">
               <p className="truncate font-display text-lg leading-tight">{p.name}</p>
               <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted">
-                <span>{colName(p.category)}</span><span>{formatPrice(p.price)}</span>
+                <span>{colName(p.category)}</span>
+                <span className={showAll && p.showPrice !== false ? '' : 'line-through opacity-60'}>{formatPrice(p.price)}</span>
+                {showAll && p.showPrice === false && <span className="font-medium text-stone-600">Price hidden</span>}
                 {p.badge && <span className="rounded-full bg-cream px-2">{p.badge}</span>}
                 {p.hidden && <span className="font-medium text-stone-600">Hidden</span>}
               </p>
             </button>
             <div className="flex shrink-0 flex-wrap justify-end">
               <IconBtn label={p.featured ? 'Remove from featured' : 'Feature on home page'} onClick={() => toggle(p, 'featured')}><Star size={15} className={p.featured ? 'fill-gold text-gold' : ''} /></IconBtn>
+              <IconBtn label={p.showPrice === false ? 'Show price' : 'Hide price'} disabled={!showAll}
+                onClick={() => setProducts((ps) => ps.map((x) => (x.id === p.id ? { ...x, showPrice: x.showPrice === false } : x)))}>
+                <span className="relative grid place-items-center">
+                  <IndianRupee size={15} className={p.showPrice === false ? 'opacity-40' : 'text-gold'} />
+                  {p.showPrice === false && <span aria-hidden className="absolute h-[1.5px] w-5 rotate-45 rounded bg-current" />}
+                </span>
+              </IconBtn>
               <IconBtn label={p.hidden ? 'Show on site' : 'Hide from site'} onClick={() => toggle(p, 'hidden')}>{p.hidden ? <EyeOff size={15} /> : <Eye size={15} />}</IconBtn>
               <span className="hidden sm:flex">
                 <IconBtn label="Move up" disabled={i === 0} onClick={() => setProducts((ps) => moveItem(ps, i, i - 1))}><ArrowUp size={15} /></IconBtn>
@@ -170,7 +194,7 @@ export default function ProductsTab({ content, setContent }) {
         ))}
       </ul>
 
-      <ProductEditor initial={editing} collections={collections} takenIds={new Set(products.map((p) => p.id))} onSave={save} onClose={() => setEditing(null)} />
+      <ProductEditor initial={editing} collections={collections} showAll={showAll} takenIds={new Set(products.map((p) => p.id))} onSave={save} onClose={() => setEditing(null)} />
     </>
   );
 }
