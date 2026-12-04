@@ -16,6 +16,7 @@ export const STORE = {
   plusCode: '68CV+Q6 Bhilai, Chhattisgarh',
   hours: 'Closes 9 PM',
   phone: '088171 99991', // contact number used by every “Call” button
+  phone2: '', // optional second number for the main store
   whatsapp: '', // WhatsApp number for enquiries (empty → same as phone)
   rating: '4.0',
   reviews: 21,
@@ -29,6 +30,7 @@ export const STORE = {
       plusCode: '6942+75 Bhilai, Chhattisgarh',
       hours: '',
       phone: '088171 99991',
+      phone2: '',
       rating: '5.0',
       reviews: 5,
       reviewUrl: '',
@@ -51,6 +53,7 @@ const telOf = (phone) => {
 function deriveLocation(loc, name) {
   loc.address = (loc.addressLines || []).filter(Boolean).join(', ');
   loc.tel = telOf(loc.phone);
+  loc.tel2 = telOf(loc.phone2);
   // "Shop no 133," confuses Google's listing match — search by name + place instead
   const place = loc.address.replace(/^shop\s*no\.?\s*\d+\s*,?\s*/i, '');
   const query = `${name}, ${place}`;
@@ -72,8 +75,20 @@ refreshStoreDerived();
 
 /** Main store first, then branches — each with label, address, tel, maps links, rating. */
 export function storeLocations(s = STORE) {
-  const main = { label: s.label || 'Main store', addressLines: s.addressLines, area: s.area, plusCode: s.plusCode, hours: s.hours, phone: s.phone, rating: s.rating, reviews: s.reviews, address: s.address, tel: s.tel, mapsUrl: s.mapsUrl, mapsEmbed: s.mapsEmbed, reviewLink: s.reviewLink, primary: true };
+  const main = { label: s.label || 'Main store', addressLines: s.addressLines, area: s.area, plusCode: s.plusCode, hours: s.hours, phone: s.phone, phone2: s.phone2, tel2: s.tel2, rating: s.rating, reviews: s.reviews, address: s.address, tel: s.tel, mapsUrl: s.mapsUrl, mapsEmbed: s.mapsEmbed, reviewLink: s.reviewLink, primary: true };
   return [main, ...(s.branches || []).filter((b) => b.address)];
+}
+
+/** Every distinct phone number across the stores (main first), as typed. */
+export function phoneList(s = STORE) {
+  const all = [s.phone, s.phone2, ...(s.branches || []).flatMap((b) => [b?.phone, b?.phone2])];
+  const seen = new Set();
+  return all.map((p) => String(p || '').trim()).filter((p) => {
+    const key = p.replace(/\D/g, '').replace(/^0+/, '').replace(/^91(?=\d{10}$)/, '');
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /** “Kohka & Supela, Bhilai”-style short label covering every location. */
@@ -90,4 +105,4 @@ export function whatsappUrl(text, s = STORE) {
 }
 
 /** Fields the admin can edit. */
-export const STORE_FIELDS = ['name', 'short', 'hindiName', 'label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'whatsapp', 'rating', 'reviews', 'reviewUrl', 'branches'];
+export const STORE_FIELDS = ['name', 'short', 'hindiName', 'label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'phone2', 'whatsapp', 'rating', 'reviews', 'reviewUrl', 'branches'];

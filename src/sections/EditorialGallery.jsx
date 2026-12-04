@@ -12,10 +12,10 @@ import { SITE } from '../data/site';
 /** Glass chip overlaid on a photo, like the hero's info cards. */
 function Chip({ index, category, text, to }) {
   return (
-    <Link to={to} data-caption className="group absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-cream/92 p-3 pl-4 shadow-[0_12px_40px_-20px_rgba(51,37,29,.6)] sm:inset-x-4 sm:bottom-4">
+    <Link to={to} data-caption className="group absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-2xl bg-cream/92 p-2.5 pl-3 sm:inset-x-3 sm:bottom-3 sm:gap-3 sm:p-3 sm:pl-4 shadow-[0_12px_40px_-20px_rgba(51,37,29,.6)] sm:inset-x-4 sm:bottom-4">
       <div className="min-w-0">
         <p className="label text-xs text-gold">{category}</p>
-        <p className="mt-0.5 truncate font-display text-lg italic leading-snug">{text}</p>
+        <p className="mt-0.5 line-clamp-2 font-display text-base italic leading-snug sm:truncate sm:text-lg">{text}</p>
       </div>
       <RoundArrow><ArrowUpRight size={15} strokeWidth={1.4} /></RoundArrow>
     </Link>
@@ -67,7 +67,7 @@ export default function EditorialGallery() {
           <figure className="relative col-span-2 lg:col-span-6">
             <ImageReveal name="goldPendant" alt="Fine gold necklace with a faceted pendant, glowing in warm light" sizes="(min-width: 1024px) 48vw, 100vw" className="aspect-[16/10] rounded-[24px]" direction="left" />
             <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-cream/92 px-4 py-2 text-xs shadow-sm sm:left-4 sm:top-4">
-              <MapPin size={13} /> {STORE.addressLines[0]}, {STORE.area}
+              <MapPin size={13} /> {STORE.addressLines.slice(0, 2).join(", ")}
             </a>
             <Chip index="04" category="Pendants" text="Light, suspended." to="/collections/necklaces" />
           </figure>

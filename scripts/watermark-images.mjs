@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { watermarkSvg } from '../src/data/watermark.js';
+import { stamp } from './stamp.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'public', 'images');
@@ -21,10 +21,7 @@ const list = keys.length ? keys : Object.keys(manifest).filter((k) => !manifest[
 for (const key of list) {
   for (const size of [800, 1600]) {
     const src = path.join(dir, `${key}-${size}.webp`);
-    const input = sharp(src);
-    const { width, height } = await input.metadata();
-    const svg = Buffer.from(watermarkSvg(width, height));
-    const out = input.composite([{ input: svg, top: 0, left: 0 }]);
+    const out = await stamp(src);
     if (preview) {
       await out.clone().jpeg({ quality: 82 }).toFile(path.join(root, `wm-preview-${key}-${size}.jpg`));
     } else {

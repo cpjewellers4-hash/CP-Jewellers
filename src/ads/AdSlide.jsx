@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone } from 'lucide-react';
 import { img } from '../data/images';
-import { STORE, storeLocations, whatsappUrl } from '../data/store';
+import { STORE, phoneList, storeLocations, whatsappUrl } from '../data/store';
 import { formatPrice } from '../data/products';
 import { imageRef, isStdKind, videoSrc } from './defaults';
 import Qr from './Qr';
@@ -307,7 +307,7 @@ function InfoPanel({ ad, data, motionOn, light, index, total }) {
           {storeLocations(s).slice(0, 2).map((l, i) => (
             <I key={l.address} {...it}><div className={`${i ? 'mt-[2cqh]' : 'mt-[3cqh]'} flex gap-[calc(1*var(--u))] ${soft}`}><MapPin className="mt-[calc(0.3*var(--u))] h-[calc(1.8*var(--u))] w-[calc(1.8*var(--u))] shrink-0" style={{ color: GOLD }} /><div><p className="font-label text-[calc(0.8*var(--u))] font-semibold uppercase tracking-[0.28em]" style={{ color: GOLD }}>{l.label}{l.rating ? ` · ${l.rating} ★` : ''}</p><p className="mt-[calc(0.4*var(--u))] text-[calc(1.5*var(--u))] leading-snug">{l.addressLines.join(', ')}</p></div></div></I>
           ))}
-          <I {...it}><p className={`mt-[2.4cqh] flex items-center gap-[calc(1*var(--u))] font-display text-[calc(3.6*var(--u))] ${ink}`}><Phone className="h-[calc(2.4*var(--u))] w-[calc(2.4*var(--u))]" style={{ color: GOLD }} />{s.phone}</p></I>
+          <I {...it}><p className={`mt-[2.4cqh] flex items-center gap-[calc(1*var(--u))] font-display text-[calc(3.6*var(--u))] ${ink}`}><Phone className="h-[calc(2.4*var(--u))] w-[calc(2.4*var(--u))]" style={{ color: GOLD }} />{phoneList(s).join("  ·  ") || s.phone}</p></I>
         </>
       ) : (
         <>
@@ -523,7 +523,7 @@ export function ScreenChrome({ settings, rates, store, now = new Date(), progres
     ? (rates?.items || []).filter((r) => r.price > 0).map((r) => `${r.label} ${formatPrice(r.price)}${r.unit ? `/${r.unit}` : ''}`).join('   ·   ')
     : '';
   const branch = (s.branches || []).find((b) => b.addressLines?.length);
-  const fill = { ...s, branch: branch ? (branch.address || branch.addressLines.join(', ')) : '' };
+  const fill = { ...s, phone: phoneList(s).join(' / ') || s.phone, branch: branch ? (branch.address || branch.addressLines.join(', ')) : '' };
   const base = String(settings.tickerText || '')
     .replace(/\{(name|address|phone|area|branch)\}/g, (_, k) => fill[k] || '')
     .replace(/ · Also at\s*(?= ·|$)/, ''); // no branch → drop the empty "Also at"

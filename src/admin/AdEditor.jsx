@@ -4,8 +4,9 @@ import { Film, Loader2, Trash2, Upload, X } from 'lucide-react';
 import { Field, Segmented, Toggle } from './ui';
 import { ImageField } from './ImagePicker';
 import { AdSlide, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
-import { EVERY_OPTIONS, INTRO_VIDEO, KINDS, LAYOUTS, REPEAT_OPTIONS, THEMES, adEvery, adRepeat, imageRef, isStdKind, videoSrc } from '../ads/defaults';
+import { EVERY_OPTIONS, INTRO_VIDEO, KINDS, LAYOUTS, PHONE_POS, PLAY_MODES, REPEAT_OPTIONS, THEMES, adEvery, adRepeat, imageRef, isStdKind, videoSrc } from '../ads/defaults';
 import { api } from './api';
+import { phoneList } from '../data/store';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -173,6 +174,20 @@ export default function AdEditor({ open, initial, settings, data, ads, titleOf =
                   <div className="rounded-2xl bg-white/70 p-3 ring-1 ring-line">
                     <Toggle checked={ad.fullVideo !== false} onChange={set('fullVideo')} label="Play the video full screen"
                       hint="Rates, stand and text fade away while it plays, then everything comes back and the next ad starts. Off: the video plays inside the card." />
+                    {ad.fullVideo !== false && (
+                      <div className="mt-4 border-t border-line pt-4">
+                        <Toggle checked={!!ad.phoneStrip} onChange={set('phoneStrip')} label="Show phone numbers on the video"
+                          hint="A strip with your numbers sits over the video — change the numbers any time without editing the clip." />
+                        {ad.phoneStrip && (
+                          <div className="mt-3 grid gap-3">
+                            <Field id="ad-phones" label="Numbers to show" value={ad.phoneText || ''} onChange={set('phoneText')} maxLength={90}
+                              placeholder={phoneList(data?.store).join('  ·  ') || '088171 99991  ·  98xxx xxxxx'}
+                              hint="Leave empty to use every number from Store info. Separate numbers with ·" />
+                            <Segmented label="Strip position" value={ad.phonePos === 'top' ? 'top' : 'bottom'} options={PHONE_POS} onChange={set('phonePos')} />
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
                 {isStd && (
@@ -200,6 +215,9 @@ export default function AdEditor({ open, initial, settings, data, ads, titleOf =
                   <p className="font-medium">How it plays</p>
                   <p className="mb-3 text-xs text-muted">One round = every live ad once, top to bottom.</p>
                   <div className="grid gap-3">
+                    <Segmented label="Plays" value={PLAY_MODES.some((m) => m.id === ad.playMode) ? ad.playMode : 'always'} options={PLAY_MODES} onChange={set('playMode')} />
+                    {ad.playMode === 'start' && <p className="-mt-1 px-1 text-xs text-muted">Plays one time each time the TV screen is opened, then stays off until the screen is reloaded.</p>}
+                    {ad.playMode === 'daily' && <p className="-mt-1 px-1 text-xs text-muted">Plays one time a day on this TV, then stays off until tomorrow.</p>}
                     {!afterName && <Segmented label="Times in each round" value={String(adRepeat(ad))} options={REPEAT_OPTIONS} onChange={(v) => setAd((a) => ({ ...a, repeat: Number(v) }))} />}
                     <Segmented label="Which rounds" value={String(adEvery(ad))} options={EVERY_OPTIONS} onChange={(v) => setAd((a) => ({ ...a, every: Number(v) }))} />
                     <div>

@@ -95,13 +95,27 @@ export const blankAd = (kind = 'custom') => ({
   repeat: 1, // times per round
   every: 1, // every Nth round
   after: '', // play straight after this ad (id)
+  playMode: 'always', // 'always' | 'start' (once each time the screen starts) | 'daily' (once a day)
+  phoneStrip: false, // full-screen videos: show the store's phone numbers over the clip
+  phoneText: '', // custom numbers line (empty → every number from Store info)
+  phonePos: 'bottom', // where the phone strip sits: 'bottom' | 'top'
 });
+
+export const PLAY_MODES = [
+  { id: 'always', label: 'Every round' },
+  { id: 'start', label: 'Once, then off' },
+  { id: 'daily', label: 'Once a day' },
+];
+export const PHONE_POS = [
+  { id: 'bottom', label: 'Bottom' },
+  { id: 'top', label: 'Top' },
+];
 
 /** Default loop until the admin publishes their own: brand intro video, then products. */
 export const sampleScreen = () => ({
   settings: defaultSettings(),
   ads: [
-    { ...blankAd(), id: 'intro', title: STORE.name, tagline: 'Timeless Elegance', cta: 'Kohka · Supela, Bhilai', image: 'roseRing', video: INTRO_VIDEO, waQr: false, duration: 12 },
+    { ...blankAd(), id: 'intro', title: STORE.name, tagline: 'Timeless Elegance', cta: 'Kohka · Supela, Bhilai', image: 'roseRing', video: INTRO_VIDEO, waQr: false, duration: 12, phoneStrip: true },
     { ...blankAd('product'), id: 'p-haar', productId: 'long-gold-haar-01', tagline: 'Bestseller', cta: 'Ask us in store' },
     { ...blankAd('product'), id: 'p-jhumka', productId: 'gold-jhumka-01', cta: 'Ask us in store' },
     { ...blankAd('product'), id: 'p-bangles', productId: 'gold-bangles-01', cta: 'Ask us in store' },

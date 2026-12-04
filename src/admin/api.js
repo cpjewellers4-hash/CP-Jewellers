@@ -1,4 +1,4 @@
-import { watermarkSvg } from '../data/watermark';
+import { applyAdaptiveMark, watermarkSvg } from '../data/watermark';
 import { STORE } from '../data/store';
 // Browser-side client for the admin API (session cookie is httpOnly).
 
@@ -92,18 +92,44 @@ export async function resizeImage(file, maxSide = MAX_SIDE, { watermark = false 
 
 export const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60);
 
-/** Draw the C.P. Jewellers watermark (same design as the site photos) onto a canvas. */
+const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+/**
+ * Burn the C.P. Jewellers watermark (same design as the site photos) into a
+ * canvas: dark letters over light parts of the photo, light letters over dark.
+ */
 export async function stampWatermark(ctx, w, h) {
-  const svg = watermarkSvg(w, h, { name: STORE.wordmark || String(STORE.name || '').toUpperCase() || undefined });
+  const svg = watermarkSvg(w, h, { name: STORE.wordmark || String(STORE.name || '').toUpperCase() || undefined, solid: true });
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  let mark;
   try {
-    const mark = new Image();
+    mark = new Image();
     mark.src = url;
     await mark.decode();
-    ctx.drawImage(mark, 0, 0, w, h);
   } finally {
     URL.revokeObjectURL(url);
   }
+  // where the letters are
+  const mctx = canvasOf(w, h).getContext('2d');
+  mctx.drawImage(mark, 0, 0, w, h);
+  const md = mctx.getImageData(0, 0, w, h).data;
+  const mask = new Uint8Array(w * h);
+  for (let i = 0; i < mask.length; i++) mask[i] = md[i * 4 + 3];
+  // softened brightness of the photo, from a small blurred copy
+  const k = 8;
+  const sw = Math.max(1, Math.round(w / k));
+  const sh = Math.max(1, Math.round(h / k));
+  const lctx = canvasOf(sw, sh).getContext('2d');
+  lctx.filter = 'blur(2px)';
+  lctx.drawImage(ctx.canvas, 0, 0, sw, sh);
+  const ld = lctx.getImageData(0, 0, sw, sh).data;
+  const lumAt = (x, y) => {
+    const j = (Math.min(sh - 1, Math.floor((y * sh) / h)) * sw + Math.min(sw - 1, Math.floor((x * sw) / w))) * 4;
+    return 0.299 * ld[j] + 0.587 * ld[j + 1] + 0.114 * ld[j + 2];
+  };
+  const img = ctx.getImageData(0, 0, w, h);
+  applyAdaptiveMark(img.data, 4, w, h, mask, lumAt);
+  ctx.putImageData(img, 0, 0);
 }
 
 /** Re-save an already uploaded photo with the watermark burned in; returns the new media id. */

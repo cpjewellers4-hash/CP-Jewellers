@@ -59,6 +59,9 @@ export default function Contact() {
                 <p className="mt-2 flex gap-3 leading-snug"><MapPin size={16} strokeWidth={1.4} className="mt-0.5 shrink-0 text-muted" /> {l.address}</p>
                 {l.hours && <p className="mt-2 flex gap-3 text-sm text-muted"><Clock size={16} strokeWidth={1.4} className="mt-0.5 shrink-0" /> {l.hours}</p>}
                 {l.plusCode && <p className="mt-2 flex gap-3 text-sm text-muted"><Hash size={16} strokeWidth={1.4} className="mt-0.5 shrink-0" /> {l.plusCode}</p>}
+                {[[l.phone, l.tel], [l.phone2, l.tel2]].filter(([p, t]) => p && t).map(([p, t]) => (
+                  <a key={t} href={`tel:${t}`} className="mt-2 flex gap-3 text-sm hover:text-gold"><Phone size={16} strokeWidth={1.4} className="mt-0.5 shrink-0 text-muted" /> {p}</a>
+                ))}
                 <a href={l.mapsUrl} target="_blank" rel="noreferrer" className="link-underline mt-3 inline-flex items-center gap-2 text-sm"><Navigation size={13} /> Directions</a>
               </div>
             ))}

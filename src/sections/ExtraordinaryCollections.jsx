@@ -56,15 +56,15 @@ function Panel({ c, active, onActivate }) {
 }
 
 /** Mobile / tablet: simple card. */
-function Tile({ c }) {
+function Tile({ c, wide = false }) {
   return (
-    <Link to={`/collections/${c.slug}`} data-card className="group relative block aspect-[3/4] overflow-hidden rounded-[22px] bg-sand">
+    <Link to={`/collections/${c.slug}`} data-card className={`group relative block overflow-hidden rounded-[22px] bg-sand ${wide ? 'col-span-2 aspect-[16/9]' : 'aspect-[3/4]'}`}>
       <Img name={c.image} alt={c.alt} sizes="50vw" className="h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-cocoa/70 via-transparent to-transparent" />
       <span className="label absolute left-3 top-3 rounded-full bg-cream/90 px-2.5 py-1 text-[0.65rem]">{c.count} designs</span>
       <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-cream">
-        <h3 className="font-display text-2xl leading-tight sm:text-3xl">{c.name}</h3>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream text-cocoa"><ArrowUpRight size={14} strokeWidth={1.5} /></span>
+        <h3 className="min-w-0 font-display text-[1.05rem] leading-tight min-[380px]:text-2xl sm:text-3xl">{c.name}</h3>
+        <span className="grid h-7 w-7 shrink-0 min-[380px]:h-8 min-[380px]:w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-cream text-cocoa"><ArrowUpRight size={14} strokeWidth={1.5} /></span>
       </div>
     </Link>
   );
@@ -111,7 +111,7 @@ export default function ExtraordinaryCollections() {
 
         {/* Mobile / tablet: grid */}
         <div data-cards className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:hidden">
-          {items.map((c) => <Tile key={c.slug} c={c} />)}
+          {items.map((c, i) => <Tile key={c.slug} c={c} wide={items.length % 2 === 1 && i === items.length - 1} />)}
         </div>
       </div>
     </SectionCard>

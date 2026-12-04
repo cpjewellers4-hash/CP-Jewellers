@@ -162,7 +162,7 @@ export default function Hero() {
           <h1
             id="hero-title"
             data-name
-            className="text-maroon -mt-[2vw] whitespace-nowrap font-display text-[14vw] font-semibold leading-[1.12] tracking-[-0.01em] sm:text-[12vw] lg:-mt-[0.6vw] lg:text-[7vw]"
+            className="text-maroon -mt-[2vw] whitespace-nowrap font-display text-[12.6vw] font-semibold leading-[1.12] tracking-[-0.01em] sm:text-[12vw] lg:-mt-[0.6vw] lg:text-[7vw]"
           >
             {STORE.name}
           </h1>

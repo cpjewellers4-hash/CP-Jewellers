@@ -12,7 +12,7 @@ import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { watermarkSvg } from '../src/data/watermark.js';
+import { stamp } from './stamp.mjs';
 
 const CATALOG = [
   { category: 'necklaces', groups: [
@@ -77,7 +77,12 @@ const ROTATE = {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = process.argv[2];
-if (!src) { console.error('Usage: node scripts/import-catalog.mjs <photo-folder>'); process.exit(1); }
+// optional: folder of white-background versions (<n>.jpg, already upright and resized);
+// a photo found there replaces the original
+const whiteArg = process.argv.find((a) => a.startsWith('--white='));
+const white = whiteArg ? whiteArg.slice(8) : '';
+if (!src) { console.error('Usage: node scripts/import-catalog.mjs <photo-folder> [--white=<folder>]'); process.exit(1); }
+const whiteFiles = new Set(white ? (await readdir(white)).filter((f) => /^\d+\.jpg$/.test(f)).map((f) => parseInt(f, 10)) : []);
 
 const files = Object.fromEntries((await readdir(src)).filter((f) => /^\d+\.(jpe?g|png|webp)$/i.test(f)).map((f) => [parseInt(f, 10), f]));
 const outDir = path.join(root, 'public', 'images', 'p');
@@ -103,11 +108,15 @@ for (const { category, groups } of CATALOG) {
         seen.add(n);
         if (!files[n]) throw new Error(`photo ${n} not found`);
         const key = j ? `${id}-${j + 1}` : id;
-        let base = await sharp(path.join(src, files[n])).rotate().toBuffer();
-        if (ROTATE[n]) base = await sharp(base).rotate(ROTATE[n]).toBuffer();
+        let base;
+        if (whiteFiles.has(n)) base = await sharp(path.join(white, `${n}.jpg`)).toBuffer();
+        else {
+          base = await sharp(path.join(src, files[n])).rotate().toBuffer();
+          if (ROTATE[n]) base = await sharp(base).rotate(ROTATE[n]).toBuffer();
+        }
         const buf = await sharp(base).resize({ width: 1000, height: 1600, fit: 'inside', withoutEnlargement: true }).toBuffer();
         const { width, height } = await sharp(buf).metadata();
-        const out = await sharp(buf).composite([{ input: Buffer.from(watermarkSvg(width, height)), top: 0, left: 0 }]).webp({ quality: 74 }).toBuffer();
+        const out = await (await stamp(buf)).webp({ quality: 74 }).toBuffer();
         await writeFile(path.join(outDir, `${key}.webp`), out);
         manifest[key] = { w: width, h: height, f: `p/${key}.webp`, src: n };
         images.push(key);

@@ -1,19 +1,36 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Maximize, Pause, WifiOff } from 'lucide-react';
+import { Maximize, Pause, Phone, WifiOff } from 'lucide-react';
 import { useScreenData } from '../ads/useScreenData';
-import { INTRO_VIDEO, INTRO_VIDEO_WIDE, adStatus, buildPlaylist, imageRef, videoSrc } from '../ads/defaults';
+import { INTRO_VIDEO, INTRO_VIDEO_WIDE, adStatus, buildPlaylist, imageRef, localDate, videoSrc } from '../ads/defaults';
 import { Showroom, ScreenChrome, hasRateBoard } from '../ads/AdSlide';
 import { img } from '../data/images';
 import { products as liveProducts } from '../data/products';
-import { STORE } from '../data/store';
+import { STORE, phoneList } from '../data/store';
 
 /**
  * Full-screen video: everything else fades away while the clip plays, then
  * comes back when it ends (the screen moves on to the next ad).
  */
-function FullScreenVideo({ src, poster, loop, paused, onEnded }) {
+/** Store phone numbers over a full-screen video (editable in the ad, no need to re-edit the clip). */
+function PhoneStrip({ text, top }) {
+  if (!text) return null;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: top ? -20 : 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className={`absolute inset-x-0 z-10 flex items-center justify-center gap-[1.6vmin] px-[4vmin] py-[2.4vmin] ${top ? 'top-0 bg-gradient-to-b' : 'bottom-0 bg-gradient-to-t'} from-[#080504] via-[#080504]/90 to-[#080504]/0`}
+    >
+      <span className="grid h-[6vmin] w-[6vmin] shrink-0 place-items-center rounded-full bg-[#D9B56F] text-[#2a1d16]"><Phone className="h-[3vmin] w-[3vmin]" /></span>
+      <p className="font-display text-[4.6vmin] leading-tight tracking-[0.02em] text-[#F6EFE6]">
+        <span className="mr-[1.4vmin] font-label text-[2vmin] uppercase tracking-[0.3em] text-[#D9B56F]">Call</span>
+        {text}
+      </p>
+    </motion.div>
+  );
+}
+
+function FullScreenVideo({ src, poster, loop, paused, onEnded, phones = '', phonesTop = false }) {
   const ref = useRef(null);
   // the brand intro has a landscape cut that fills a normal TV edge to edge
   const landscape = typeof window !== 'undefined' && window.innerWidth > window.innerHeight;
@@ -41,8 +58,22 @@ function FullScreenVideo({ src, poster, loop, paused, onEnded }) {
         initial={{ scale: fills ? 1.03 : 0.96 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className={fills ? 'absolute inset-0 h-full w-full object-cover' : 'relative h-full max-w-full object-contain shadow-[0_0_120px_-20px_rgba(217,181,111,.35)]'}
       />
+      <PhoneStrip text={phones} top={phonesTop} />
     </motion.div>
   );
+}
+
+/* ---------- "play once" ads ----------
+ * playMode 'start': plays one time each time the screen is opened.
+ * playMode 'daily': plays one time a day on this TV (remembered in localStorage).
+ */
+const isOnce = (ad) => ad?.playMode === 'start' || ad?.playMode === 'daily';
+const DAILY_KEY = 'cp-screen-played-today';
+function readDaily(today) {
+  try { const d = JSON.parse(localStorage.getItem(DAILY_KEY)); return d?.date === today && Array.isArray(d.ids) ? d.ids : []; } catch { return []; }
+}
+function writeDaily(today, id) {
+  try { localStorage.setItem(DAILY_KEY, JSON.stringify({ date: today, ids: [...new Set([...readDaily(today), id])] })); } catch { /* storage blocked */ }
 }
 
 /** Decode the next ad's photo ahead of time (smooth slide changes). */
@@ -94,6 +125,8 @@ export default function Screen() {
   const [pos, setPos] = useState(0); // grows forever so the stand always turns forward
   const [cycle, setCycle] = useState(0); // bumps on every slide change (restarts progress)
   const [paused, setPaused] = useState(false);
+  const [playedNow, setPlayedNow] = useState(() => new Set()); // 'start' ads already shown since the screen opened
+  const [dailyTick, setDailyTick] = useState(0); // re-read the daily list after writing to it
   const [hint, setHint] = useState(true);
   const rootRef = useRef(null);
   const idle = useIdleCursor();
@@ -106,11 +139,14 @@ export default function Screen() {
   }, []);
 
   const board = hasRateBoard(settings, rates); // rates always on the left, ads on the right
+  const today = localDate(now);
+  const playedToday = useMemo(() => new Set(readDaily(today)), [today, dailyTick]); // eslint-disable-line react-hooks/exhaustive-deps
+  const played = useCallback((a) => (a.playMode === 'start' && playedNow.has(a.id)) || (a.playMode === 'daily' && playedToday.has(a.id)), [playedNow, playedToday]);
   const live = useMemo(() => {
-    const all = ads.filter((a) => adStatus(a, now) === 'live');
+    const all = ads.filter((a) => adStatus(a, now) === 'live' && !played(a));
     const noRates = all.filter((a) => a.kind !== 'rates'); // the board already shows them
     return buildPlaylist(board && noRates.length ? noRates : all); // repeats / every Nth round / play-after rules
-  }, [ads, now, board]);
+  }, [ads, now, board, played]);
   const safeIndex = live.length ? ((pos % live.length) + live.length) % live.length : 0;
   const current = live[safeIndex];
   const duration = Math.min(120, Math.max(3, Number(current?.duration) || 8));
@@ -119,9 +155,22 @@ export default function Screen() {
 
   const go = useCallback((dir = 1) => {
     if (!live.length) return;
+    if (current && isOnce(current)) {
+      // this ad is done: drop it, and land on the ad that came after it (the stand keeps turning forward)
+      const restLen = live.filter((a) => a.id !== current.id).length;
+      const before = live.slice(0, safeIndex).filter((a) => a.id === current.id).length;
+      if (current.playMode === 'daily') { writeDaily(today, current.id); setDailyTick((t) => t + 1); }
+      else setPlayedNow((s) => new Set(s).add(current.id));
+      if (restLen) {
+        const target = (((safeIndex - before + (dir > 0 ? 0 : -1)) % restLen) + restLen) % restLen;
+        setPos((p) => { let n = p + 1; while (((n % restLen) + restLen) % restLen !== target) n++; return n; });
+      } else setPos((p) => p + 1);
+      setCycle((c) => c + 1);
+      return;
+    }
     setPos((p) => p + dir);
     setCycle((c) => c + 1);
-  }, [live.length]);
+  }, [live, current, safeIndex, today]);
 
   // advance after the current ad's duration (full-screen videos move on when they end;
   // the long timer is only a safety net in case the clip never reports "ended")
@@ -187,7 +236,8 @@ export default function Screen() {
       <AnimatePresence>
         {fullVideo && (
           <FullScreenVideo key={`${current.id}-${cycle}`} src={videoSrc(current.video)} poster={img(imageRef(current.image)).src}
-            loop={live.length < 2} paused={paused} onEnded={() => go(1)} />
+            loop={live.length < 2 && !isOnce(current)} paused={paused} onEnded={() => go(1)}
+            phones={current.phoneStrip ? (String(current.phoneText || '').trim() || phoneList(data.store).join('  ·  ')) : ''} phonesTop={current.phonePos === 'top'} />
         )}
       </AnimatePresence>
 

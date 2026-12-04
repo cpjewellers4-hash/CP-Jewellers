@@ -23,7 +23,7 @@ export const defaultContent = () => clone(DEFAULTS);
 const str = (v, max = 400) => (typeof v === 'string' ? v.slice(0, max) : undefined);
 const isRef = (v) => typeof v === 'string' && v.length > 0 && v.length < 600;
 
-const LOCATION_FIELDS = ['label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'rating', 'reviews', 'reviewUrl'];
+const LOCATION_FIELDS = ['label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'phone2', 'rating', 'reviews', 'reviewUrl'];
 function cleanFields(s, fields) {
   const out = {};
   for (const k of fields) {

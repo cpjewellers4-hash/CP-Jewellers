@@ -115,7 +115,7 @@ export default function Navbar({ ready }) {
           </ul>
 
           <Link to="/" data-nav-item className="flex flex-col leading-none lg:items-center lg:px-10" aria-label={`${STORE.name} home`}>
-            <span className="font-display text-[1.2rem] font-medium tracking-[0.14em] sm:text-[1.35rem] lg:text-[1.55rem]">{STORE.wordmark}</span>
+            <span className="whitespace-nowrap font-display text-[clamp(0.95rem,5vw,1.2rem)] font-medium tracking-[0.12em] sm:text-[1.35rem] sm:tracking-[0.14em] lg:text-[1.55rem]">{STORE.wordmark}</span>
             <span className="mt-1 text-[0.7rem] tracking-[0.04em] text-muted">{STORE.hindiName}</span>
           </Link>
 

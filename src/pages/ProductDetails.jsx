@@ -111,7 +111,7 @@ function ProductView({ product }) {
                 </ol>
               </nav>
               {product.badge && <p data-fade className="label mt-5 inline-flex rounded-full bg-[#EFE4D6] px-3 py-1.5 text-xs">{product.badge}</p>}
-              <h1 className="display mt-4 text-5xl lg:text-[3.8rem]">{product.name}</h1>
+              <h1 className="display mt-4 text-[2.6rem] leading-[1.05] sm:text-5xl lg:text-[3.8rem]">{product.name}</h1>
               {shownPrice(product) && (
                 <p data-fade className="mt-4 font-display text-3xl tabular-nums">
                   {shownPrice(product)}
@@ -126,7 +126,7 @@ function ProductView({ product }) {
                   <span className="w-8 text-center tabular-nums" aria-live="polite" aria-label={`Quantity ${qty}`}>{qty}</span>
                   <button type="button" onClick={() => setQty((q) => Math.min(MAX_ITEM_QTY, q + 1))} aria-label="Increase quantity" className="grid h-11 w-11 place-items-center"><Plus size={14} /></button>
                 </div>
-                <MagneticButton onClick={onAdd} variant="dark" strength={0.2} className="flex-1">
+                <MagneticButton onClick={onAdd} variant="dark" strength={0.2} className="min-w-[11rem] flex-1">
                   {added ? <><Check size={14} /> Added to bag</> : <>Add to bag</>}
                 </MagneticButton>
               </div>

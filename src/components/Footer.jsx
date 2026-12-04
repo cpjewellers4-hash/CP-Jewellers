@@ -79,6 +79,9 @@ export default function Footer() {
                         <address className="not-italic">{l.addressLines.map((x) => <span key={x} className="block">{x}</span>)}</address>
                       </a>
                       {l.plusCode && <p className="mt-1 text-xs text-champagne/55">Plus code: {l.plusCode}</p>}
+                      {[[l.phone, l.tel], [l.phone2, l.tel2]].filter(([p, t]) => p && t && (!l.primary || t !== STORE.tel)).map(([p, t]) => (
+                        <a key={t} href={`tel:${t}`} className="mt-1 flex items-center gap-1.5 text-xs transition-colors hover:text-cream"><Phone size={12} strokeWidth={1.4} /> {p}</a>
+                      ))}
                     </div>
                   </li>
                 ))}
