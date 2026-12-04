@@ -199,11 +199,13 @@ export default function Hero() {
                 <MapPin size={14} /> {areasLabel()}
               </a>
             </li>
-            <li>
-              <a href={`tel:${STORE.tel}`} className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
-                <Phone size={14} /> {STORE.phone}
-              </a>
-            </li>
+            {[[STORE.phone, STORE.tel], [STORE.phone2, STORE.tel2]].filter(([p, t]) => p && t).map(([p, t]) => (
+              <li key={t}>
+                <a href={`tel:${t}`} className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
+                  <Phone size={14} /> {p}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 

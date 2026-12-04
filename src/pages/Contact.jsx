@@ -70,6 +70,7 @@ export default function Contact() {
               <div>
                 <p className="label text-xs text-champagne">Phone</p>
                 <a href={`tel:${STORE.tel}`} className="mt-1 block font-display text-2xl hover:text-gold">{STORE.phone}</a>
+                {STORE.phone2 && STORE.tel2 && <a href={`tel:${STORE.tel2}`} className="mt-1 block font-display text-2xl hover:text-gold">{STORE.phone2}</a>}
                 <p className="mt-1 text-xs text-champagne/70">Please call to confirm timings before you visit.</p>
               </div>
             </div>

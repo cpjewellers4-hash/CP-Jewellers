@@ -71,9 +71,9 @@ function ProductView({ product }) {
     <Page title={product.name} description={product.description}>
       <div className="h-[84px] lg:h-[96px]" aria-hidden />
       <SectionCard first tone="sand" clip={false} label={collection.title}>
-        <div ref={scope} className="grid gap-4 p-3 pt-16 sm:p-4 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:p-5 lg:pt-20">
+        <div ref={scope} className="grid grid-cols-[minmax(0,1fr)] gap-4 p-3 pt-16 sm:p-4 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:p-5 lg:pt-20">
           {/* Gallery */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Swiper
               modules={[Thumbs, Keyboard, A11y, EffectFade]}
               effect="fade"
@@ -102,7 +102,7 @@ function ProductView({ product }) {
           </div>
 
           {/* Details */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-[24px] bg-cream/85 p-6 shadow-[0_14px_40px_-30px_rgba(51,37,29,.7)] sm:p-8 lg:sticky lg:top-[calc(var(--band-h,0px)+7rem)]">
               <nav aria-label="Breadcrumb" className="label text-xs text-muted">
                 <ol className="flex flex-wrap gap-2">
