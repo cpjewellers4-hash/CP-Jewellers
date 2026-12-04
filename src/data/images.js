@@ -9,12 +9,15 @@ export const SITE_IMAGE_KEYS = Object.keys(manifest);
 /**
  * Responsive image props for an image reference:
  *  - a built-in photo key (e.g. "roseRing")      → /images/<key>-800|1600.webp
+ *  - a store product photo key (manifest `f`)     → /images/p/<key>.webp (already watermarked)
  *  - "media:<id>" (uploaded in the admin)         → /api/media/<id>
  *  - a full https:// link
  */
 export function img(ref, { marked = false } = {}) {
   if (typeof ref === 'string' && manifest[ref]) {
     const m = manifest[ref];
+    // store product photos: one file with the watermark already burned in
+    if (m.f) return { src: `/images/${m.f}`, srcSet: undefined, width: m.w, height: m.h };
     const v = marked ? `${ref}-wm` : ref; // -wm copies carry the burned-in watermark
     return {
       src: `/images/${v}-1600.webp`,
@@ -33,7 +36,7 @@ export function img(ref, { marked = false } = {}) {
 }
 
 /** Small thumbnail URL for admin pickers. */
-export const thumb = (ref, { marked = false } = {}) => (isSiteImage(ref) ? `/images/${ref}${marked ? '-wm' : ''}-800.webp` : img(ref).src);
+export const thumb = (ref, { marked = false } = {}) => (isSiteImage(ref) && !manifest[ref].f ? `/images/${ref}${marked ? '-wm' : ''}-800.webp` : img(ref).src);
 
 /**
  * True when the photo has the C.P. Jewellers watermark burned in when shown

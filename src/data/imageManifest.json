@@ -178,5 +178,2189 @@
     "w": 1800,
     "h": 2700,
     "id": "1600721391776-b5cd0e0048f9"
+  },
+  "long-gold-haar-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-01.webp",
+    "src": 14
+  },
+  "long-gold-haar-01-2": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-01-2.webp",
+    "src": 15
+  },
+  "long-gold-haar-02": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-02.webp",
+    "src": 2
+  },
+  "long-gold-haar-03": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-03.webp",
+    "src": 3
+  },
+  "long-gold-haar-04": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-04.webp",
+    "src": 4
+  },
+  "long-gold-haar-05": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-05.webp",
+    "src": 5
+  },
+  "long-gold-haar-06": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-06.webp",
+    "src": 6
+  },
+  "long-gold-haar-07": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-07.webp",
+    "src": 7
+  },
+  "long-gold-haar-08": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-08.webp",
+    "src": 8
+  },
+  "long-gold-haar-09": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-09.webp",
+    "src": 9
+  },
+  "long-gold-haar-10": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-10.webp",
+    "src": 10
+  },
+  "long-gold-haar-11": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-11.webp",
+    "src": 11
+  },
+  "long-gold-haar-12": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-12.webp",
+    "src": 12
+  },
+  "long-gold-haar-13": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-13.webp",
+    "src": 16
+  },
+  "long-gold-haar-14": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-14.webp",
+    "src": 17
+  },
+  "long-gold-haar-15": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-15.webp",
+    "src": 18
+  },
+  "long-gold-haar-16": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-16.webp",
+    "src": 19
+  },
+  "long-gold-haar-17": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/long-gold-haar-17.webp",
+    "src": 152
+  },
+  "long-gold-haar-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/long-gold-haar-18.webp",
+    "src": 158
+  },
+  "long-gold-haar-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/long-gold-haar-19.webp",
+    "src": 170
+  },
+  "antique-necklace-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/antique-necklace-01.webp",
+    "src": 13
+  },
+  "antique-necklace-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/antique-necklace-02.webp",
+    "src": 160
+  },
+  "gold-choker-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-01.webp",
+    "src": 153
+  },
+  "gold-choker-01-2": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-01-2.webp",
+    "src": 154
+  },
+  "gold-choker-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-02.webp",
+    "src": 155
+  },
+  "gold-choker-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-03.webp",
+    "src": 156
+  },
+  "gold-choker-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-04.webp",
+    "src": 157
+  },
+  "gold-choker-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-05.webp",
+    "src": 159
+  },
+  "gold-choker-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-choker-06.webp",
+    "src": 150
+  },
+  "gold-necklace-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-01.webp",
+    "src": 134
+  },
+  "gold-necklace-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-02.webp",
+    "src": 136
+  },
+  "gold-necklace-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-03.webp",
+    "src": 137
+  },
+  "gold-necklace-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-04.webp",
+    "src": 138
+  },
+  "gold-necklace-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-05.webp",
+    "src": 139
+  },
+  "gold-necklace-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-06.webp",
+    "src": 140
+  },
+  "gold-necklace-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-07.webp",
+    "src": 141
+  },
+  "gold-necklace-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-08.webp",
+    "src": 142
+  },
+  "gold-necklace-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-09.webp",
+    "src": 143
+  },
+  "gold-necklace-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-10.webp",
+    "src": 144
+  },
+  "gold-necklace-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-11.webp",
+    "src": 145
+  },
+  "gold-necklace-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-12.webp",
+    "src": 146
+  },
+  "gold-necklace-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-13.webp",
+    "src": 147
+  },
+  "gold-necklace-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-14.webp",
+    "src": 148
+  },
+  "gold-necklace-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-15.webp",
+    "src": 151
+  },
+  "gold-necklace-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-16.webp",
+    "src": 191
+  },
+  "gold-necklace-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-17.webp",
+    "src": 193
+  },
+  "gold-necklace-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-18.webp",
+    "src": 195
+  },
+  "gold-necklace-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-19.webp",
+    "src": 196
+  },
+  "gold-necklace-20": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-20.webp",
+    "src": 197
+  },
+  "gold-necklace-21": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-21.webp",
+    "src": 198
+  },
+  "gold-necklace-22": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-22.webp",
+    "src": 201
+  },
+  "gold-necklace-23": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-23.webp",
+    "src": 202
+  },
+  "gold-necklace-24": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-24.webp",
+    "src": 203
+  },
+  "gold-necklace-25": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-25.webp",
+    "src": 204
+  },
+  "gold-necklace-26": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-26.webp",
+    "src": 205
+  },
+  "gold-necklace-27": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-27.webp",
+    "src": 206
+  },
+  "gold-necklace-28": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-28.webp",
+    "src": 207
+  },
+  "gold-necklace-29": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-29.webp",
+    "src": 208
+  },
+  "gold-necklace-30": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-30.webp",
+    "src": 209
+  },
+  "gold-necklace-31": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-31.webp",
+    "src": 210
+  },
+  "gold-necklace-32": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-32.webp",
+    "src": 211
+  },
+  "gold-necklace-33": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-33.webp",
+    "src": 212
+  },
+  "gold-necklace-34": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-34.webp",
+    "src": 213
+  },
+  "gold-necklace-35": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-35.webp",
+    "src": 215
+  },
+  "gold-necklace-36": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-necklace-36.webp",
+    "src": 216
+  },
+  "gold-bib-necklace-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bib-necklace-01.webp",
+    "src": 149
+  },
+  "stone-necklace-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/stone-necklace-01.webp",
+    "src": 20
+  },
+  "stone-necklace-02": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/stone-necklace-02.webp",
+    "src": 23
+  },
+  "stone-necklace-03": {
+    "w": 960,
+    "h": 1280,
+    "f": "p/stone-necklace-03.webp",
+    "src": 133
+  },
+  "stone-necklace-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-necklace-04.webp",
+    "src": 190
+  },
+  "stone-necklace-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-necklace-05.webp",
+    "src": 192
+  },
+  "stone-necklace-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-necklace-06.webp",
+    "src": 194
+  },
+  "stone-necklace-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-necklace-07.webp",
+    "src": 199
+  },
+  "stone-necklace-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-necklace-08.webp",
+    "src": 200
+  },
+  "gold-thushi-necklace-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-thushi-necklace-01.webp",
+    "src": 25
+  },
+  "gold-thushi-necklace-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-thushi-necklace-02.webp",
+    "src": 188
+  },
+  "bead-necklace-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/bead-necklace-01.webp",
+    "src": 21
+  },
+  "bead-necklace-02": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/bead-necklace-02.webp",
+    "src": 26
+  },
+  "bead-necklace-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/bead-necklace-03.webp",
+    "src": 162
+  },
+  "bead-necklace-04": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/bead-necklace-04.webp",
+    "src": 22
+  },
+  "bead-necklace-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/bead-necklace-05.webp",
+    "src": 187
+  },
+  "bead-necklace-06": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/bead-necklace-06.webp",
+    "src": 24
+  },
+  "gold-earrings-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-01.webp",
+    "src": 48
+  },
+  "gold-earrings-01-2": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-01-2.webp",
+    "src": 220
+  },
+  "gold-earrings-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-02.webp",
+    "src": 31
+  },
+  "gold-earrings-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-03.webp",
+    "src": 32
+  },
+  "gold-earrings-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-04.webp",
+    "src": 33
+  },
+  "gold-earrings-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-05.webp",
+    "src": 34
+  },
+  "gold-earrings-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-06.webp",
+    "src": 36
+  },
+  "gold-earrings-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-07.webp",
+    "src": 37
+  },
+  "gold-earrings-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-08.webp",
+    "src": 38
+  },
+  "gold-earrings-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-09.webp",
+    "src": 39
+  },
+  "gold-earrings-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-10.webp",
+    "src": 41
+  },
+  "gold-earrings-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-11.webp",
+    "src": 43
+  },
+  "gold-earrings-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-12.webp",
+    "src": 44
+  },
+  "gold-earrings-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-13.webp",
+    "src": 45
+  },
+  "gold-earrings-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-14.webp",
+    "src": 47
+  },
+  "gold-earrings-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-15.webp",
+    "src": 49
+  },
+  "gold-earrings-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-16.webp",
+    "src": 51
+  },
+  "gold-earrings-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-17.webp",
+    "src": 52
+  },
+  "gold-earrings-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-18.webp",
+    "src": 55
+  },
+  "gold-earrings-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-19.webp",
+    "src": 56
+  },
+  "gold-earrings-20": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-20.webp",
+    "src": 57
+  },
+  "gold-earrings-21": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/gold-earrings-21.webp",
+    "src": 60
+  },
+  "gold-earrings-22": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-22.webp",
+    "src": 87
+  },
+  "gold-earrings-23": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-23.webp",
+    "src": 88
+  },
+  "gold-earrings-24": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-24.webp",
+    "src": 89
+  },
+  "gold-earrings-25": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-25.webp",
+    "src": 90
+  },
+  "gold-earrings-26": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-26.webp",
+    "src": 91
+  },
+  "gold-earrings-27": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-27.webp",
+    "src": 92
+  },
+  "gold-earrings-28": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-28.webp",
+    "src": 93
+  },
+  "gold-earrings-29": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-29.webp",
+    "src": 94
+  },
+  "gold-earrings-30": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-30.webp",
+    "src": 95
+  },
+  "gold-earrings-31": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/gold-earrings-31.webp",
+    "src": 96
+  },
+  "gold-earrings-32": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/gold-earrings-32.webp",
+    "src": 97
+  },
+  "gold-earrings-33": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-33.webp",
+    "src": 98
+  },
+  "gold-earrings-34": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/gold-earrings-34.webp",
+    "src": 99
+  },
+  "gold-earrings-35": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-35.webp",
+    "src": 100
+  },
+  "gold-earrings-36": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-36.webp",
+    "src": 101
+  },
+  "gold-earrings-37": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-37.webp",
+    "src": 102
+  },
+  "gold-earrings-38": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-38.webp",
+    "src": 103
+  },
+  "gold-earrings-39": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-earrings-39.webp",
+    "src": 104
+  },
+  "gold-earrings-40": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/gold-earrings-40.webp",
+    "src": 122
+  },
+  "gold-earrings-41": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-earrings-41.webp",
+    "src": 219
+  },
+  "gold-earrings-42": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-42.webp",
+    "src": 343
+  },
+  "gold-earrings-43": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-43.webp",
+    "src": 344
+  },
+  "gold-earrings-44": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-44.webp",
+    "src": 347
+  },
+  "gold-earrings-45": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-45.webp",
+    "src": 348
+  },
+  "gold-earrings-46": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-46.webp",
+    "src": 349
+  },
+  "gold-earrings-47": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-47.webp",
+    "src": 350
+  },
+  "gold-earrings-48": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-48.webp",
+    "src": 351
+  },
+  "gold-earrings-49": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-49.webp",
+    "src": 352
+  },
+  "gold-earrings-50": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-50.webp",
+    "src": 353
+  },
+  "gold-earrings-51": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-51.webp",
+    "src": 354
+  },
+  "gold-earrings-52": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-52.webp",
+    "src": 355
+  },
+  "gold-earrings-53": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-53.webp",
+    "src": 356
+  },
+  "gold-earrings-54": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-54.webp",
+    "src": 357
+  },
+  "gold-earrings-55": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-earrings-55.webp",
+    "src": 358
+  },
+  "stone-earrings-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-01.webp",
+    "src": 27
+  },
+  "stone-earrings-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-02.webp",
+    "src": 28
+  },
+  "stone-earrings-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-03.webp",
+    "src": 29
+  },
+  "stone-earrings-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-04.webp",
+    "src": 30
+  },
+  "stone-earrings-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-05.webp",
+    "src": 35
+  },
+  "stone-earrings-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-06.webp",
+    "src": 40
+  },
+  "stone-earrings-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-07.webp",
+    "src": 42
+  },
+  "stone-earrings-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-08.webp",
+    "src": 46
+  },
+  "stone-earrings-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-09.webp",
+    "src": 50
+  },
+  "stone-earrings-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-10.webp",
+    "src": 53
+  },
+  "stone-earrings-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-earrings-11.webp",
+    "src": 54
+  },
+  "stone-earrings-12": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/stone-earrings-12.webp",
+    "src": 58
+  },
+  "stone-earrings-13": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/stone-earrings-13.webp",
+    "src": 59
+  },
+  "stone-earrings-14": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/stone-earrings-14.webp",
+    "src": 61
+  },
+  "stone-earrings-15": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/stone-earrings-15.webp",
+    "src": 217
+  },
+  "stone-earrings-16": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/stone-earrings-16.webp",
+    "src": 218
+  },
+  "stone-earrings-17": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-earrings-17.webp",
+    "src": 221
+  },
+  "stone-earrings-18": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-earrings-18.webp",
+    "src": 222
+  },
+  "gold-jhumka-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-01.webp",
+    "src": 369
+  },
+  "gold-jhumka-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-02.webp",
+    "src": 345
+  },
+  "gold-jhumka-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-03.webp",
+    "src": 359
+  },
+  "gold-jhumka-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-04.webp",
+    "src": 360
+  },
+  "gold-jhumka-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-05.webp",
+    "src": 361
+  },
+  "gold-jhumka-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-06.webp",
+    "src": 362
+  },
+  "gold-jhumka-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-07.webp",
+    "src": 363
+  },
+  "gold-jhumka-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-08.webp",
+    "src": 364
+  },
+  "gold-jhumka-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-09.webp",
+    "src": 365
+  },
+  "gold-jhumka-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-10.webp",
+    "src": 366
+  },
+  "gold-jhumka-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-11.webp",
+    "src": 367
+  },
+  "gold-jhumka-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-12.webp",
+    "src": 368
+  },
+  "gold-jhumka-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-13.webp",
+    "src": 370
+  },
+  "gold-jhumka-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-14.webp",
+    "src": 371
+  },
+  "gold-jhumka-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-15.webp",
+    "src": 372
+  },
+  "gold-jhumka-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-16.webp",
+    "src": 373
+  },
+  "gold-jhumka-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-17.webp",
+    "src": 374
+  },
+  "gold-jhumka-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-18.webp",
+    "src": 375
+  },
+  "gold-jhumka-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-jhumka-19.webp",
+    "src": 377
+  },
+  "sui-dhaga-earrings-01": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/sui-dhaga-earrings-01.webp",
+    "src": 84
+  },
+  "sui-dhaga-earrings-01-2": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/sui-dhaga-earrings-01-2.webp",
+    "src": 85
+  },
+  "sui-dhaga-earrings-02": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-02.webp",
+    "src": 62
+  },
+  "sui-dhaga-earrings-03": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-03.webp",
+    "src": 63
+  },
+  "sui-dhaga-earrings-04": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-04.webp",
+    "src": 64
+  },
+  "sui-dhaga-earrings-05": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-05.webp",
+    "src": 65
+  },
+  "sui-dhaga-earrings-06": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-06.webp",
+    "src": 66
+  },
+  "sui-dhaga-earrings-07": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-07.webp",
+    "src": 67
+  },
+  "sui-dhaga-earrings-08": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-08.webp",
+    "src": 68
+  },
+  "sui-dhaga-earrings-09": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-09.webp",
+    "src": 69
+  },
+  "sui-dhaga-earrings-10": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-10.webp",
+    "src": 70
+  },
+  "sui-dhaga-earrings-11": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-11.webp",
+    "src": 71
+  },
+  "sui-dhaga-earrings-12": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-12.webp",
+    "src": 72
+  },
+  "sui-dhaga-earrings-13": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-13.webp",
+    "src": 73
+  },
+  "sui-dhaga-earrings-14": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-14.webp",
+    "src": 74
+  },
+  "sui-dhaga-earrings-15": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-15.webp",
+    "src": 75
+  },
+  "sui-dhaga-earrings-16": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-16.webp",
+    "src": 76
+  },
+  "sui-dhaga-earrings-17": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-17.webp",
+    "src": 77
+  },
+  "sui-dhaga-earrings-18": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-18.webp",
+    "src": 78
+  },
+  "sui-dhaga-earrings-19": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-19.webp",
+    "src": 79
+  },
+  "sui-dhaga-earrings-20": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-20.webp",
+    "src": 80
+  },
+  "sui-dhaga-earrings-21": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-21.webp",
+    "src": 81
+  },
+  "sui-dhaga-earrings-22": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-22.webp",
+    "src": 82
+  },
+  "sui-dhaga-earrings-23": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-23.webp",
+    "src": 83
+  },
+  "sui-dhaga-earrings-24": {
+    "w": 576,
+    "h": 1280,
+    "f": "p/sui-dhaga-earrings-24.webp",
+    "src": 86
+  },
+  "gold-tops-01": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-01.webp",
+    "src": 108
+  },
+  "gold-tops-02": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-02.webp",
+    "src": 106
+  },
+  "gold-tops-03": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-03.webp",
+    "src": 109
+  },
+  "gold-tops-04": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-04.webp",
+    "src": 110
+  },
+  "gold-tops-05": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-05.webp",
+    "src": 111
+  },
+  "gold-tops-06": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-06.webp",
+    "src": 113
+  },
+  "gold-tops-07": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-07.webp",
+    "src": 114
+  },
+  "gold-tops-08": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-08.webp",
+    "src": 115
+  },
+  "gold-tops-09": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-09.webp",
+    "src": 118
+  },
+  "gold-tops-10": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-10.webp",
+    "src": 119
+  },
+  "gold-tops-11": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-11.webp",
+    "src": 120
+  },
+  "gold-tops-12": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/gold-tops-12.webp",
+    "src": 121
+  },
+  "gold-tops-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-13.webp",
+    "src": 334
+  },
+  "gold-tops-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-14.webp",
+    "src": 335
+  },
+  "gold-tops-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-15.webp",
+    "src": 337
+  },
+  "gold-tops-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-16.webp",
+    "src": 338
+  },
+  "gold-tops-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-17.webp",
+    "src": 339
+  },
+  "gold-tops-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-18.webp",
+    "src": 340
+  },
+  "gold-tops-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-19.webp",
+    "src": 341
+  },
+  "gold-tops-20": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-20.webp",
+    "src": 342
+  },
+  "gold-tops-21": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-tops-21.webp",
+    "src": 346
+  },
+  "stone-tops-01": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-01.webp",
+    "src": 105
+  },
+  "stone-tops-02": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-02.webp",
+    "src": 107
+  },
+  "stone-tops-03": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-03.webp",
+    "src": 112
+  },
+  "stone-tops-04": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-04.webp",
+    "src": 116
+  },
+  "stone-tops-05": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-05.webp",
+    "src": 117
+  },
+  "stone-tops-06": {
+    "w": 720,
+    "h": 1600,
+    "f": "p/stone-tops-06.webp",
+    "src": 123
+  },
+  "gold-pendant-01": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-pendant-01.webp",
+    "src": 386
+  },
+  "gold-pendant-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-02.webp",
+    "src": 227
+  },
+  "gold-pendant-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-03.webp",
+    "src": 228
+  },
+  "gold-pendant-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-04.webp",
+    "src": 229
+  },
+  "gold-pendant-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-05.webp",
+    "src": 231
+  },
+  "gold-pendant-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-06.webp",
+    "src": 232
+  },
+  "gold-pendant-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-07.webp",
+    "src": 233
+  },
+  "gold-pendant-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-08.webp",
+    "src": 236
+  },
+  "gold-pendant-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-09.webp",
+    "src": 238
+  },
+  "gold-pendant-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-10.webp",
+    "src": 239
+  },
+  "gold-pendant-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-11.webp",
+    "src": 240
+  },
+  "gold-pendant-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-12.webp",
+    "src": 241
+  },
+  "gold-pendant-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-13.webp",
+    "src": 242
+  },
+  "gold-pendant-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-14.webp",
+    "src": 243
+  },
+  "gold-pendant-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-15.webp",
+    "src": 244
+  },
+  "gold-pendant-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-16.webp",
+    "src": 245
+  },
+  "gold-pendant-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-17.webp",
+    "src": 246
+  },
+  "gold-pendant-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-pendant-18.webp",
+    "src": 249
+  },
+  "gold-pendant-19": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-pendant-19.webp",
+    "src": 385
+  },
+  "stone-pendant-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-01.webp",
+    "src": 226
+  },
+  "stone-pendant-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-02.webp",
+    "src": 230
+  },
+  "stone-pendant-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-03.webp",
+    "src": 234
+  },
+  "stone-pendant-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-04.webp",
+    "src": 235
+  },
+  "stone-pendant-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-05.webp",
+    "src": 237
+  },
+  "stone-pendant-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-06.webp",
+    "src": 247
+  },
+  "stone-pendant-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/stone-pendant-07.webp",
+    "src": 248
+  },
+  "stone-pendant-08": {
+    "w": 1000,
+    "h": 563,
+    "f": "p/stone-pendant-08.webp",
+    "src": 250
+  },
+  "stone-pendant-09": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/stone-pendant-09.webp",
+    "src": 384
+  },
+  "gold-bangles-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-01.webp",
+    "src": 126
+  },
+  "gold-bangles-01-2": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-01-2.webp",
+    "src": 129
+  },
+  "gold-bangles-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-02.webp",
+    "src": 130
+  },
+  "gold-bangles-02-2": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-02-2.webp",
+    "src": 132
+  },
+  "gold-bangles-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-03.webp",
+    "src": 124
+  },
+  "gold-bangles-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-04.webp",
+    "src": 125
+  },
+  "gold-bangles-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-05.webp",
+    "src": 127
+  },
+  "gold-bangles-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-06.webp",
+    "src": 128
+  },
+  "gold-bangles-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-07.webp",
+    "src": 131
+  },
+  "gold-bangles-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-08.webp",
+    "src": 135
+  },
+  "gold-bangles-09": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-bangles-09.webp",
+    "src": 223
+  },
+  "gold-bangles-10": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-bangles-10.webp",
+    "src": 224
+  },
+  "gold-bangles-11": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-bangles-11.webp",
+    "src": 225
+  },
+  "gold-bangles-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-12.webp",
+    "src": 255
+  },
+  "gold-bangles-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-13.webp",
+    "src": 256
+  },
+  "gold-bangles-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-14.webp",
+    "src": 257
+  },
+  "gold-bangles-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-15.webp",
+    "src": 258
+  },
+  "gold-bangles-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-16.webp",
+    "src": 259
+  },
+  "gold-bangles-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-17.webp",
+    "src": 260
+  },
+  "gold-bangles-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-18.webp",
+    "src": 261
+  },
+  "gold-bangles-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-19.webp",
+    "src": 262
+  },
+  "gold-bangles-20": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-20.webp",
+    "src": 263
+  },
+  "gold-bangles-21": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-21.webp",
+    "src": 264
+  },
+  "gold-bangles-22": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-22.webp",
+    "src": 265
+  },
+  "gold-bangles-23": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-23.webp",
+    "src": 266
+  },
+  "gold-bangles-24": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-24.webp",
+    "src": 267
+  },
+  "gold-bangles-25": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-25.webp",
+    "src": 268
+  },
+  "gold-bangles-26": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-26.webp",
+    "src": 269
+  },
+  "gold-bangles-27": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-27.webp",
+    "src": 270
+  },
+  "gold-bangles-28": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-28.webp",
+    "src": 271
+  },
+  "gold-bangles-29": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-29.webp",
+    "src": 272
+  },
+  "gold-bangles-30": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-30.webp",
+    "src": 273
+  },
+  "gold-bangles-31": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-31.webp",
+    "src": 274
+  },
+  "gold-bangles-32": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-32.webp",
+    "src": 275
+  },
+  "gold-bangles-33": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-33.webp",
+    "src": 276
+  },
+  "gold-bangles-34": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-34.webp",
+    "src": 277
+  },
+  "gold-bangles-35": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-35.webp",
+    "src": 278
+  },
+  "gold-bangles-36": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-36.webp",
+    "src": 279
+  },
+  "gold-bangles-37": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-37.webp",
+    "src": 280
+  },
+  "gold-bangles-38": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-38.webp",
+    "src": 281
+  },
+  "gold-bangles-39": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-39.webp",
+    "src": 282
+  },
+  "gold-bangles-40": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-40.webp",
+    "src": 283
+  },
+  "gold-bangles-41": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-41.webp",
+    "src": 284
+  },
+  "gold-bangles-42": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-42.webp",
+    "src": 285
+  },
+  "gold-bangles-43": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-43.webp",
+    "src": 286
+  },
+  "gold-bangles-44": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bangles-44.webp",
+    "src": 287
+  },
+  "gold-plastic-chudi-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-01.webp",
+    "src": 378
+  },
+  "gold-plastic-chudi-01-2": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-01-2.webp",
+    "src": 379
+  },
+  "gold-plastic-chudi-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-02.webp",
+    "src": 251
+  },
+  "gold-plastic-chudi-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-03.webp",
+    "src": 252
+  },
+  "gold-plastic-chudi-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-04.webp",
+    "src": 253
+  },
+  "gold-plastic-chudi-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-05.webp",
+    "src": 254
+  },
+  "gold-plastic-chudi-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-06.webp",
+    "src": 376
+  },
+  "gold-plastic-chudi-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-07.webp",
+    "src": 380
+  },
+  "gold-plastic-chudi-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-08.webp",
+    "src": 381
+  },
+  "gold-plastic-chudi-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-plastic-chudi-09.webp",
+    "src": 383
+  },
+  "gold-plastic-chudi-10": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-plastic-chudi-10.webp",
+    "src": 387
+  },
+  "gold-plastic-chudi-11": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-plastic-chudi-11.webp",
+    "src": 388
+  },
+  "gold-plastic-chudi-12": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/gold-plastic-chudi-12.webp",
+    "src": 389
+  },
+  "ladies-ring-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-01.webp",
+    "src": 307
+  },
+  "ladies-ring-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-02.webp",
+    "src": 288
+  },
+  "ladies-ring-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-03.webp",
+    "src": 289
+  },
+  "ladies-ring-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-04.webp",
+    "src": 290
+  },
+  "ladies-ring-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-05.webp",
+    "src": 291
+  },
+  "ladies-ring-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-06.webp",
+    "src": 292
+  },
+  "ladies-ring-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-07.webp",
+    "src": 293
+  },
+  "ladies-ring-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-08.webp",
+    "src": 294
+  },
+  "ladies-ring-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-09.webp",
+    "src": 295
+  },
+  "ladies-ring-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-10.webp",
+    "src": 296
+  },
+  "ladies-ring-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-11.webp",
+    "src": 297
+  },
+  "ladies-ring-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-12.webp",
+    "src": 298
+  },
+  "ladies-ring-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-13.webp",
+    "src": 299
+  },
+  "ladies-ring-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-14.webp",
+    "src": 300
+  },
+  "ladies-ring-15": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-15.webp",
+    "src": 301
+  },
+  "ladies-ring-16": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-16.webp",
+    "src": 302
+  },
+  "ladies-ring-17": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-17.webp",
+    "src": 303
+  },
+  "ladies-ring-18": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-18.webp",
+    "src": 304
+  },
+  "ladies-ring-19": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-19.webp",
+    "src": 305
+  },
+  "ladies-ring-20": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-20.webp",
+    "src": 306
+  },
+  "ladies-ring-21": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-21.webp",
+    "src": 308
+  },
+  "ladies-ring-22": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-22.webp",
+    "src": 309
+  },
+  "ladies-ring-23": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-ring-23.webp",
+    "src": 311
+  },
+  "ladies-ring-24": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/ladies-ring-24.webp",
+    "src": 390
+  },
+  "ladies-ring-25": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/ladies-ring-25.webp",
+    "src": 391
+  },
+  "ladies-ring-26": {
+    "w": 900,
+    "h": 1600,
+    "f": "p/ladies-ring-26.webp",
+    "src": 392
+  },
+  "gold-bracelet-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-01.webp",
+    "src": 327
+  },
+  "gold-bracelet-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-02.webp",
+    "src": 310
+  },
+  "gold-bracelet-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-03.webp",
+    "src": 313
+  },
+  "gold-bracelet-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-04.webp",
+    "src": 314
+  },
+  "gold-bracelet-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-05.webp",
+    "src": 315
+  },
+  "gold-bracelet-06": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-06.webp",
+    "src": 316
+  },
+  "gold-bracelet-07": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-07.webp",
+    "src": 318
+  },
+  "gold-bracelet-08": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-08.webp",
+    "src": 320
+  },
+  "gold-bracelet-09": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-09.webp",
+    "src": 325
+  },
+  "gold-bracelet-10": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-10.webp",
+    "src": 328
+  },
+  "gold-bracelet-11": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-11.webp",
+    "src": 329
+  },
+  "gold-bracelet-12": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-12.webp",
+    "src": 331
+  },
+  "gold-bracelet-13": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-13.webp",
+    "src": 333
+  },
+  "gold-bracelet-14": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/gold-bracelet-14.webp",
+    "src": 336
+  },
+  "ladies-kada-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-01.webp",
+    "src": 330
+  },
+  "ladies-kada-01-2": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-01-2.webp",
+    "src": 332
+  },
+  "ladies-kada-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-02.webp",
+    "src": 317
+  },
+  "ladies-kada-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-03.webp",
+    "src": 321
+  },
+  "ladies-kada-04": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-04.webp",
+    "src": 322
+  },
+  "ladies-kada-05": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/ladies-kada-05.webp",
+    "src": 324
+  },
+  "mangalsutra-bracelet-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/mangalsutra-bracelet-01.webp",
+    "src": 319
+  },
+  "mangalsutra-bracelet-02": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/mangalsutra-bracelet-02.webp",
+    "src": 323
+  },
+  "mangalsutra-bracelet-03": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/mangalsutra-bracelet-03.webp",
+    "src": 326
+  },
+  "kids-bangle-01": {
+    "w": 720,
+    "h": 1280,
+    "f": "p/kids-bangle-01.webp",
+    "src": 312
   }
 }

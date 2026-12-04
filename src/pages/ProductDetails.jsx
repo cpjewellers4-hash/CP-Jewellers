@@ -52,8 +52,8 @@ function ProductView({ product }) {
   // Fallback if the product's category has no collection (e.g. renamed in admin)
   const collection = getCollection(product.category) || { slug: '', name: 'Jewellery', title: 'Jewellery', image: product.images[0] };
   const related = visibleProducts().filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3);
-  // Add a third gallery frame from the collection imagery for richness
-  const gallery = [...product.images, collection.image].filter((v, i, a) => a.indexOf(v) === i);
+  // Only this piece's own photos (never another product's).
+  const gallery = product.images.filter((v, i, a) => a.indexOf(v) === i);
 
   const scope = useGsap((root) => {
     revealLines(root.querySelector('h1'), { scroll: false, delay: 0.5 });
@@ -92,13 +92,13 @@ function ProductView({ product }) {
                 </SwiperSlide>
               ))}
             </Swiper>
-            <Swiper onSwiper={setThumbs} modules={[Thumbs]} slidesPerView={3} spaceBetween={10} watchSlidesProgress className="mt-3 [&_.swiper-slide-thumb-active]:opacity-100 [&_.swiper-slide-thumb-active_div]:ring-2 [&_.swiper-slide-thumb-active_div]:ring-cocoa">
+            {gallery.length > 1 && <Swiper onSwiper={setThumbs} modules={[Thumbs]} slidesPerView={3} spaceBetween={10} watchSlidesProgress className="mt-3 [&_.swiper-slide-thumb-active]:opacity-100 [&_.swiper-slide-thumb-active_div]:ring-2 [&_.swiper-slide-thumb-active_div]:ring-cocoa">
               {gallery.map((g) => (
                 <SwiperSlide key={g} className="cursor-pointer opacity-60 transition-opacity duration-500 hover:opacity-100">
                   <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-sand ring-offset-2 ring-offset-[#EFE4D6]"><Img name={g} alt="" sizes="20vw" className="h-full w-full object-cover" /></div>
                 </SwiperSlide>
               ))}
-            </Swiper>
+            </Swiper>}
           </div>
 
           {/* Details */}

@@ -3,7 +3,7 @@
 // To replace an asset: change its photo id below (or drop your own file in
 // public/images/<key>-{800,1600}.webp) and re-run `npm run images`.
 import sharp from 'sharp';
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const IMAGES = {
   heroModel: '1599459183200-59c7687a0275',
@@ -45,7 +45,9 @@ const IMAGES = {
 };
 
 await mkdir('public/images', { recursive: true });
-const manifest = {};
+// keep the store's product photos (added by import-catalog.mjs)
+const old = JSON.parse(await readFile('src/data/imageManifest.json', 'utf8').catch(() => '{}'));
+const manifest = Object.fromEntries(Object.entries(old).filter(([, v]) => v.f));
 await Promise.all(Object.entries(IMAGES).map(async ([key, id]) => {
   const res = await fetch(`https://images.unsplash.com/photo-${id}?w=1800&q=85`);
   if (!res.ok) throw new Error(`${key}: ${res.status}`);

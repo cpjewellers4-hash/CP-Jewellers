@@ -33,14 +33,16 @@ const DOC_LABEL = { content: 'Website', screen: 'Screen ads', rates: 'Gold rates
 function normalize(payload) {
   const base = defaultContent();
   const c = payload?.content || {};
+  const current = c.catalog === base.catalog; // older catalogue → start from the new built-in products
   const content = {
     ...base,
     ...c,
     store: { ...base.store, ...(c.store || {}) },
     hero: { ...base.hero, ...(c.hero || {}), slides: Array.isArray(c.hero?.slides) && c.hero.slides.length ? c.hero.slides : base.hero.slides },
     texts: { ...base.texts, ...(c.texts || {}) },
-    collections: Array.isArray(c.collections) && c.collections.length ? c.collections : base.collections,
-    products: Array.isArray(c.products) ? c.products : base.products,
+    collections: current && Array.isArray(c.collections) && c.collections.length ? c.collections : base.collections,
+    products: current && Array.isArray(c.products) ? c.products : base.products,
+    catalog: base.catalog,
   };
   const s = payload?.screen || sampleScreen();
   const screen = { settings: { ...defaultSettings(), ...(s.settings || {}) }, ads: Array.isArray(s.ads) ? s.ads : [] };

@@ -2,7 +2,7 @@
 // defaults *before* the site renders (see main.jsx). Every field is validated
 // so bad data can never break the page; anything missing keeps its default.
 import { STORE, STORE_FIELDS, refreshStoreDerived } from '../data/store';
-import { products } from '../data/products';
+import { products, CATALOG_VERSION } from '../data/products';
 import { collections } from '../data/collections';
 import { SITE } from '../data/site';
 
@@ -16,6 +16,7 @@ const DEFAULTS = clone({
   collections,
   products,
   showPrices: SITE.showPrices,
+  catalog: CATALOG_VERSION,
 });
 export const defaultContent = () => clone(DEFAULTS);
 
@@ -116,10 +117,12 @@ export function applyContent(payload) {
     for (const k of Object.keys(base.texts)) { const v = str(c.texts[k], 1000); if (v !== undefined && v.trim()) SITE.texts[k] = v; }
   }
 
-  const cols = Array.isArray(c?.collections) ? c.collections.map(cleanCollection).filter(Boolean) : null;
+  // products/collections published against an older built-in catalogue are replaced by the new one
+  const current = c?.catalog === base.catalog;
+  const cols = current && Array.isArray(c?.collections) ? c.collections.map(cleanCollection).filter(Boolean) : null;
   replaceArray(collections, cols && cols.length ? cols : base.collections);
 
-  const prods = Array.isArray(c?.products) ? c.products.map(cleanProduct).filter(Boolean) : null;
+  const prods = current && Array.isArray(c?.products) ? c.products.map(cleanProduct).filter(Boolean) : null;
   replaceArray(products, prods ? prods : base.products);
   SITE.showPrices = typeof c?.showPrices === 'boolean' ? c.showPrices : base.showPrices;
 

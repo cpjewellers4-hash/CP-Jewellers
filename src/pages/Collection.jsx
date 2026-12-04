@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Page from '../components/Page';
 import PageHeader from '../components/PageHeader';
@@ -7,6 +7,8 @@ import SectionCard from '../components/SectionCard';
 import { visibleProducts } from '../data/products';
 import { collections, getCollection } from '../data/collections';
 import { gsap, Flip, ScrollTrigger, prefersReducedMotion } from '../animations/gsapConfig';
+
+const PAGE = 24; // cards shown at once; 'Load more' adds another page
 
 const SORTS = {
   featured: { label: 'Featured', fn: () => 0 },
@@ -31,6 +33,9 @@ export default function Collection() {
     const base = cat === 'all' ? all : all.filter((p) => p.category === cat);
     return [...base].sort(SORTS[sort].fn);
   }, [collection, filter, sort]);
+  const [count, setCount] = useState(PAGE);
+  useEffect(() => { setCount(PAGE); }, [collection, filter]);
+  const shown = list.slice(0, count);
 
   // Capture layout before the change, then FLIP into the new arrangement.
   const change = (fn) => {
@@ -94,12 +99,18 @@ export default function Collection() {
           </div>
 
           <div ref={grid} className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-            {list.map((p) => (
+            {shown.map((p) => (
               <div key={p.id} data-flip-id={p.id}>
                 <ProductCard product={p} />
               </div>
             ))}
           </div>
+          {list.length > shown.length && (
+            <div className="mt-8 flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setCount((c) => c + PAGE)} className="btn btn-dark min-h-11 px-6">Load more designs</button>
+              <p className="text-xs text-muted">Showing {shown.length} of {list.length}</p>
+            </div>
+          )}
         </div>
       </SectionCard>
     </Page>

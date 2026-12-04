@@ -15,7 +15,8 @@ const manifest = JSON.parse(await readFile(path.join(root, 'src', 'data', 'image
 const args = process.argv.slice(2);
 const preview = args.includes('--preview');
 const keys = args.filter((a) => !a.startsWith('--'));
-const list = keys.length ? keys : Object.keys(manifest);
+// store product photos (entries with `f`) are watermarked by import-catalog.mjs
+const list = keys.length ? keys : Object.keys(manifest).filter((k) => !manifest[k].f);
 
 for (const key of list) {
   for (const size of [800, 1600]) {

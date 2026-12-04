@@ -4,6 +4,7 @@ import { Check, Plus, ArrowUpRight } from 'lucide-react';
 import Img from './Img';
 import ImageMark from './ImageMark';
 import { shownPrice } from '../data/products';
+import { getCollection } from '../data/collections';
 import { useCart, useUI } from '../store/cartStore';
 
 /** Product tile in the hero's card language: rounded photo, glass badge, round actions. */
@@ -44,7 +45,7 @@ function ProductCard({ product, sizes = '(min-width: 1024px) 25vw, (min-width: 6
       </div>
       <div className="flex flex-1 items-start justify-between gap-3 px-3 pb-2 pt-4">
         <div className="min-w-0">
-          <p className="label text-xs text-muted">{product.category}</p>
+          <p className="label text-xs text-muted">{getCollection(product.category)?.name || product.category}</p>
           <h3 className="mt-1 font-display text-[1.3rem] leading-tight">
             <Link to={`/product/${product.id}`}>{product.name}</Link>
           </h3>

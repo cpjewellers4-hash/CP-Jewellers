@@ -171,11 +171,11 @@ export default function Navbar({ ready }) {
                     Shop all jewellery <ArrowUpRight size={14} strokeWidth={1.3} />
                   </Link>
                 </div>
-                <ul className="grid grid-cols-4 gap-5">
+                <ul className="grid grid-cols-5 gap-4">
                   {collections.map((c, i) => (
                     <motion.li key={c.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i + 0.1, duration: 0.7, ease: EASE_LUXE }}>
                       <Link to={`/collections/${c.slug}`} className="group block" onClick={() => setDropdown(false)}>
-                        <div className="img-zoom aspect-[4/5] overflow-hidden rounded-[2px] bg-sand">
+                        <div className="img-zoom aspect-square overflow-hidden rounded-[2px] bg-sand">
                           <Img name={c.image} alt="" sizes="20vw" className="h-full w-full object-cover" />
                         </div>
                         <p className="mt-3 font-display text-xl">{c.name}</p>

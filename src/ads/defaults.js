@@ -102,10 +102,10 @@ export const sampleScreen = () => ({
   settings: defaultSettings(),
   ads: [
     { ...blankAd(), id: 'intro', title: STORE.name, tagline: 'Timeless Elegance', cta: 'Kohka · Supela, Bhilai', image: 'roseRing', video: INTRO_VIDEO, waQr: false, duration: 12 },
-    { ...blankAd('product'), id: 'p-solitaire', productId: 'diamond-solitaire-ring', tagline: 'Bestseller', cta: 'Ask us in store' },
-    { ...blankAd('product'), id: 'p-heart', productId: 'heart-diamond-necklace', cta: 'Ask us in store' },
-    { ...blankAd('product'), id: 'p-bangles', productId: 'gold-bangle-set', cta: 'Ask us in store' },
-    { ...blankAd('product'), id: 'p-studs', productId: 'diamond-studs', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-haar', productId: 'long-gold-haar-01', tagline: 'Bestseller', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-jhumka', productId: 'gold-jhumka-01', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-bangles', productId: 'gold-bangles-01', cta: 'Ask us in store' },
+    { ...blankAd('product'), id: 'p-earrings', productId: 'gold-earrings-01', cta: 'Ask us in store' },
   ],
 });
 
