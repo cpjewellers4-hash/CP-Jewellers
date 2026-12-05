@@ -11,7 +11,6 @@
     "watermark": "node scripts/watermark-images.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
     "@libsql/client": "^0.14.0",
     "framer-motion": "^11.15.0",
     "gsap": "^3.13.0",

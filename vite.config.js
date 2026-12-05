@@ -25,7 +25,7 @@ function apiServer() {
 export default defineConfig(({ mode }) => {
   // Expose TURSO_* / SESSION_SECRET from .env files to the server code.
   const env = loadEnv(mode, process.cwd(), '');
-  for (const k of ['TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN', 'SESSION_SECRET', 'ANTHROPIC_API_KEY']) {
+  for (const k of ['TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN', 'SESSION_SECRET']) {
     if (env[k] && !process.env[k]) process.env[k] = env[k];
   }
   return {
