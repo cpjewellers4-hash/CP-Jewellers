@@ -6,6 +6,7 @@ import { useGsap } from '../hooks/useGsap';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { collections } from '../data/collections';
 import { STORE, areasLabel, storeLocations } from '../data/store';
+import InstagramIcon from './InstagramIcon';
 import { SITE } from '../data/site';
 
 const getCols = () => [
@@ -86,6 +87,7 @@ export default function Footer() {
                   </li>
                 ))}
                 <li><a href={`tel:${STORE.tel}`} className="flex gap-3 transition-colors hover:text-cream"><Phone size={16} strokeWidth={1.3} className="mt-0.5" /> {STORE.phone}</a></li>
+                {STORE.igUrl && <li><a href={STORE.igUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 transition-colors hover:text-cream"><InstagramIcon size={16} strokeWidth={1.4} className="mt-0.5" /> {STORE.igHandle}</a></li>}
               </ul>
               <div className="mt-8">
                 <p className="label mb-4 text-cream">Stay updated</p>

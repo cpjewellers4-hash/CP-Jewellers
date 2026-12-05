@@ -37,10 +37,11 @@ export default function RateBand() {
   );
 
   return (
+    <div className="rate-band fixed inset-x-0 top-0 z-[55] flex h-[var(--band-h,32px)] items-center overflow-hidden bg-cocoa font-label text-[0.68rem] uppercase tracking-[0.2em] text-cream lg:text-[0.72rem]">
     <Link
       to="/rates"
       aria-label={`Today's gold and silver rates: ${rates.items.map((r) => `${r.label} ${formatPrice(r.price)}`).join(', ')}. Open the rates page.`}
-      className="rate-band fixed inset-x-0 top-0 z-[55] flex h-[var(--band-h,32px)] items-center overflow-hidden bg-cocoa font-label text-[0.68rem] uppercase tracking-[0.2em] text-cream lg:text-[0.72rem]"
+      className="flex h-full min-w-0 flex-1 items-center"
     >
       <span className="relative z-10 flex h-full shrink-0 items-center gap-2 bg-cocoa pl-4 pr-4 text-gold shadow-[12px_0_14px_-6px_#33251D] sm:pl-6 lg:pl-12 xl:pl-16">
         <span className="relative flex h-1.5 w-1.5">
@@ -58,9 +59,10 @@ export default function RateBand() {
           ))}
         </div>
       </div>
-      <span className="relative z-10 flex h-full shrink-0 items-center gap-1 bg-cocoa pl-3 pr-3 text-gold shadow-[-12px_0_14px_-6px_#33251D] sm:pr-6 lg:pr-12 xl:pr-16">
+      <span className={`relative z-10 flex h-full shrink-0 items-center gap-1 bg-cocoa pl-3 text-gold shadow-[-12px_0_14px_-6px_#33251D] pr-3 sm:pr-6 lg:pr-12 xl:pr-16`}>
         <span className="hidden sm:inline">View all</span><ChevronRight size={14} />
       </span>
     </Link>
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, ArrowUpRight, Navigation } from 'lucide-react';
 import { STORE, areasLabel } from '../data/store';
 import Img from '../components/Img';
+import InstagramIcon from '../components/InstagramIcon';
 import { useGsap } from '../hooks/useGsap';
 import { revealLines, fadeUp } from '../animations/scrollAnimations';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
@@ -56,9 +57,16 @@ export default function InstagramGallery() {
             <p data-fade className="label flex items-center gap-3 text-muted"><MapPin size={14} strokeWidth={1.3} className="text-gold" /> {areasLabel()}</p>
             <h2 id="ig-title" className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-[4.4rem]">Moments <em>in gold</em></h2>
           </div>
-          <a data-fade href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-dark w-fit">
-            Get Directions <Navigation size={14} strokeWidth={1.3} />
-          </a>
+          <div data-fade className="flex flex-wrap gap-3">
+            {STORE.igUrl && (
+              <a href={STORE.igUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light w-fit">
+                <InstagramIcon size={14} /> Follow {STORE.igHandle}
+              </a>
+            )}
+            <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-dark w-fit">
+              Get Directions <Navigation size={14} strokeWidth={1.3} />
+            </a>
+          </div>
         </div>
 
         <div className="no-scrollbar mt-10 overflow-x-auto lg:mt-12 lg:overflow-visible" data-lenis-prevent-touch>

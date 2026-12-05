@@ -18,6 +18,7 @@ export const STORE = {
   phone: '088171 99991', // contact number used by every “Call” button
   phone2: '', // optional second number for the main store
   whatsapp: '', // WhatsApp number for enquiries (empty → same as phone)
+  instagram: 'https://www.instagram.com/cp_jewellers_9991/', // Instagram profile link (empty → hidden)
   rating: '4.0',
   reviews: 21,
   // Google “write a review” link (Business Profile → Ask for reviews). Empty → the Maps listing.
@@ -49,8 +50,27 @@ const telOf = (phone) => {
   return digits.length === 11 && digits.startsWith('0') ? `+91${digits.slice(1)}` : digits.length === 10 ? `+91${digits}` : digits ? `+${digits}` : '';
 };
 
+/** Clean Instagram profile link (accepts a full link, instagram.com/… or @handle); '' when invalid. */
+const igUrlOf = (v) => {
+  const raw = String(v || '').trim();
+  if (!raw) return '';
+  const m = raw.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})/i) || raw.match(/^@?([A-Za-z0-9._]{1,30})$/);
+  return m ? `https://www.instagram.com/${m[1]}/` : '';
+};
+
+/**
+ * Show every number the same way: a bare 10-digit mobile gets the leading 0
+ * (7224081192 → 07224081192), like the main number. Others stay as typed.
+ */
+const showPhone = (p) => {
+  const raw = String(p || '').trim();
+  return /^[6-9]\d{9}$/.test(raw.replace(/[\s-]/g, '')) ? `0${raw.replace(/[\s-]/g, '')}` : raw;
+};
+
 /** Fill address / tel / maps links on one location. */
 function deriveLocation(loc, name) {
+  loc.phone = showPhone(loc.phone);
+  loc.phone2 = showPhone(loc.phone2);
   loc.address = (loc.addressLines || []).filter(Boolean).join(', ');
   loc.tel = telOf(loc.phone);
   loc.tel2 = telOf(loc.phone2);
@@ -67,6 +87,8 @@ function deriveLocation(loc, name) {
 export function refreshStoreDerived(s = STORE) {
   s.wordmark = String(s.name || '').toUpperCase();
   s.waNumber = telOf(s.whatsapp || s.phone).replace('+', '');
+  s.igUrl = igUrlOf(s.instagram);
+  s.igHandle = s.igUrl ? `@${s.igUrl.replace(/\/+$/, '').split('/').pop()}` : '';
   deriveLocation(s, s.name);
   s.branches = (Array.isArray(s.branches) ? s.branches : []).map((b) => deriveLocation({ ...b }, s.name));
   return s;
@@ -105,4 +127,4 @@ export function whatsappUrl(text, s = STORE) {
 }
 
 /** Fields the admin can edit. */
-export const STORE_FIELDS = ['name', 'short', 'hindiName', 'label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'phone2', 'whatsapp', 'rating', 'reviews', 'reviewUrl', 'branches'];
+export const STORE_FIELDS = ['name', 'short', 'hindiName', 'label', 'addressLines', 'area', 'plusCode', 'hours', 'phone', 'phone2', 'whatsapp', 'instagram', 'rating', 'reviews', 'reviewUrl', 'branches'];

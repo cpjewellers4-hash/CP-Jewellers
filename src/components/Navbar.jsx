@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, ShoppingBag, ChevronDown, X, ArrowUpRight } from 'lucide-react';
+import InstagramIcon from './InstagramIcon';
 import { useCart, useUI, selectCount } from '../store/cartStore';
 import { collections } from '../data/collections';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
@@ -119,14 +120,14 @@ export default function Navbar({ ready }) {
             <span className="mt-1 text-[0.7rem] tracking-[0.04em] text-muted">{STORE.hindiName}</span>
           </Link>
 
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-end gap-0 sm:gap-1">
             <ul className="mr-2 hidden items-center gap-1 lg:flex">
               {LINKS.slice(3).map(renderLink)}
             </ul>
-            <button data-nav-item type="button" onClick={openSearch} aria-label="Search" className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ivory/70">
+            <button data-nav-item type="button" onClick={openSearch} aria-label="Search" className="grid h-10 w-10 place-items-center sm:h-11 sm:w-11 rounded-full transition-colors hover:bg-ivory/70">
               <Search size={18} strokeWidth={1.3} />
             </button>
-            <button data-nav-item type="button" onClick={openCart} aria-label={`Shopping bag, ${count} items`} className="relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ivory/70">
+            <button data-nav-item type="button" onClick={openCart} aria-label={`Shopping bag, ${count} items`} className="relative grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-ivory/70 sm:h-11 sm:w-11">
               <ShoppingBag size={18} strokeWidth={1.3} />
               {count > 0 && (
                 <span ref={badge} className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-cocoa px-1 font-label text-xs font-semibold text-cream">
@@ -134,13 +135,19 @@ export default function Navbar({ ready }) {
                 </span>
               )}
             </button>
+            {STORE.igUrl && (
+              <a data-nav-item href={STORE.igUrl} target="_blank" rel="noopener noreferrer" aria-label={`${STORE.name} on Instagram`} title={STORE.igHandle}
+                className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-ivory/70 sm:h-11 sm:w-11">
+                <InstagramIcon size={18} strokeWidth={1.4} />
+              </a>
+            )}
             <button
               data-nav-item
               type="button"
               onClick={toggleMenu}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="ml-1 grid h-11 w-11 place-items-center lg:hidden"
+              className="grid h-10 w-10 place-items-center sm:ml-1 sm:h-11 sm:w-11 lg:hidden"
             >
               <span className="relative block h-3 w-6">
                 <span className={`absolute left-0 h-px w-6 bg-current transition-all duration-500 ${menuOpen ? 'top-1.5 rotate-45' : 'top-0'}`} />

@@ -65,6 +65,9 @@ export default function StoreTab({ content, setContent }) {
           <div className="grid gap-4">
             <Field id="st-wa" label="WhatsApp number" value={s.whatsapp || ''} onChange={set('whatsapp')} maxLength={20} placeholder={s.phone}
               hint={`Bag enquiries are sent here${derived.waNumber ? ` (wa.me/${derived.waNumber})` : ''}. Leave empty to use the phone number.`} />
+            <Field id="st-ig" label="Instagram" value={s.instagram || ''} onChange={set('instagram')} maxLength={120} placeholder="https://www.instagram.com/your_page/"
+              hint={s.instagram && !derived.igUrl ? 'Paste the full profile link or @username.' : derived.igUrl ? `Shown on the website as ${derived.igHandle}. Leave empty to hide.` : 'Paste your Instagram profile link or @username. Leave empty to hide.'}
+              error={s.instagram && !derived.igUrl ? 'This doesn’t look like an Instagram link.' : undefined} />
           </div>
         </Card>
 

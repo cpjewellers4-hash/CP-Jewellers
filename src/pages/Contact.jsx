@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader';
 import SectionCard from '../components/SectionCard';
 import Field from '../components/Field';
 import { STORE, storeLocations } from '../data/store';
+import InstagramIcon from '../components/InstagramIcon';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -40,6 +41,7 @@ export default function Contact() {
         <div className="flex flex-wrap gap-3">
           <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-dark"><Navigation size={14} /> Get directions</a>
           <a href={`tel:${STORE.tel}`} className="btn btn-light"><Phone size={14} /> Call now</a>
+          {STORE.igUrl && <a href={STORE.igUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light"><InstagramIcon size={14} /> Instagram</a>}
         </div>
       </PageHeader>
 
