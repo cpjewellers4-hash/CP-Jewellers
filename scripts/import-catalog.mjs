@@ -9,6 +9,7 @@
 // Photos left out on purpose: 1 (screen screenshot), 214 (blurred) and the
 // lower-resolution repeats of the same shots (161, 163–169, 171–186, 189, 382, 393).
 import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -118,7 +119,8 @@ for (const { category, groups } of CATALOG) {
         const { width, height } = await sharp(buf).metadata();
         const out = await (await stamp(buf)).webp({ quality: 74 }).toBuffer();
         await writeFile(path.join(outDir, `${key}.webp`), out);
-        manifest[key] = { w: width, h: height, f: `p/${key}.webp`, src: n };
+        // v = content hash: the site links /images/p/<key>.webp?v=… so a changed photo is never served from an old cache
+        manifest[key] = { w: width, h: height, f: `p/${key}.webp`, v: createHash('sha1').update(out).digest('hex').slice(0, 8), src: n };
         images.push(key);
       }
       catalog.push({ id, name, category, images, alt: `${name} — ${g.name.toLowerCase()} from C.P. Jewellers`, description: g.text });

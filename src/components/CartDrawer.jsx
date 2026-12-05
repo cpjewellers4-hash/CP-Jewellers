@@ -5,7 +5,7 @@ import { X, Minus, Plus, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCart, useUI, selectCount, MAX_ITEM_QTY } from '../store/cartStore';
 import { getProduct } from '../data/products';
 import { getCollection } from '../data/collections';
-import { STORE, whatsappUrl } from '../data/store';
+import { STORE, storeLocations, whatsappUrl } from '../data/store';
 import { drawerVariants, fadeVariants, EASE_LUXE } from '../animations/pageTransitions';
 import Img from './Img';
 
@@ -16,15 +16,37 @@ export default function CartDrawer() {
   const remove = useCart((s) => s.remove);
   const count = useCart(selectCount);
 
-  // "I like these pieces" message with names, quantities and links
+  // "I like these pieces" message: each piece with collection, carat, tag no., quantity and link.
+  // Plain text only (no emoji) so it reads the same on every phone; *…* is WhatsApp bold.
   const sendOnWhatsApp = () => {
-    const lines = items.map((item, i) => {
-      const p = getProduct(item.id);
-      if (!p) return null;
+    const pieces = items.map((item) => ({ item, p: getProduct(item.id) })).filter((x) => x.p);
+    const blocks = pieces.map(({ item, p }, i) => {
       const cat = getCollection(p.category)?.name || p.category;
-      return `${i + 1}. ${p.name}${cat ? ` (${cat})` : ''} × ${item.qty}\n   ${window.location.origin}/product/${p.id}`;
-    }).filter(Boolean);
-    const text = `Namaste ${STORE.name} 🙏\n\nMujhe ye jewellery pasand aayi hai:\n\n${lines.join('\n')}\n\nKripya aaj ka price aur availability bataiye.`;
+      const meta = [p.karat && `Carat: ${p.karat}`, p.tag && `Tag no.: ${p.tag}`].filter(Boolean).join('  |  ');
+      return [
+        `${i + 1}. *${p.name}*`,
+        cat && `   Collection: ${cat}`,
+        meta && `   ${meta}`,
+        `   Quantity: ${item.qty}`,
+        `   ${window.location.origin}/product/${p.id}`,
+      ].filter(Boolean).join('\n');
+    });
+    const total = pieces.reduce((n, x) => n + x.item.qty, 0);
+    const stores = storeLocations().map((l) => String(l.area || '').split(',')[0].trim()).filter(Boolean).join(' / ');
+    const text = [
+      `Namaste ${STORE.name},`,
+      '',
+      `Mujhe aapki website par ye jewellery pasand aayi hai (${total} item${total > 1 ? 's' : ''}):`,
+      '',
+      blocks.join('\n\n'),
+      '',
+      'Kripya bataiye:',
+      '- Aaj ka price (making charges ke saath)',
+      `- Kis store mein available hai${stores ? ` (${stores})` : ''}`,
+      '- Kab aakar dekh sakte hain',
+      '',
+      'Dhanyavaad!',
+    ].join('\n');
     window.open(whatsappUrl(text), '_blank', 'noopener');
   };
 

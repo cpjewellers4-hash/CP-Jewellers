@@ -17,7 +17,26 @@ const D = {
  */
 export const CATALOG_VERSION = 2;
 
-export const products = catalog.map((p) => ({ ...p, price: 0, badge: '', ...D }));
+export const products = catalog.map((p) => ({ ...p, price: 0, badge: '', karat: '', tag: '', ...D }));
+
+/* ---------- carat (purity) & tag no. ---------- */
+/** Purities the admin can pick, purest first. Hallmark numbers in brackets. */
+export const KARATS = [
+  { id: '24K', label: '24K (999)' },
+  { id: '22K', label: '22K (916)' },
+  { id: '20K', label: '20K (833)' },
+  { id: '18K', label: '18K (750)' },
+  { id: '14K', label: '14K (585)' },
+  { id: 'Silver', label: 'Silver' },
+];
+export const isKarat = (k) => KARATS.some((x) => x.id === k);
+const karatRank = (k) => { const i = KARATS.findIndex((x) => x.id === k); return i < 0 ? 99 : i; };
+const naturally = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+/** Sort helpers: purest first / tag numbers in natural order (ER2 before ER10). Empty values go last. */
+export const byKarat = (a, b) => karatRank(a.karat) - karatRank(b.karat);
+export const byTag = (a, b) => (!a.tag - !b.tag) || naturally.compare(a.tag || '', b.tag || '');
+/** "22K · Tag ER158" (whatever is set). */
+export const productMeta = (p) => [p?.karat, p?.tag && `Tag ${p.tag}`].filter(Boolean).join(' · ');
 
 export const featuredIds = ['long-gold-haar-01', 'gold-earrings-01', 'gold-jhumka-01', 'gold-bangles-01'];
 // Default flags (the admin can change them per product).

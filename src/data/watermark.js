@@ -21,8 +21,11 @@ export function watermarkSvg(w, h, { name = 'C.P. JEWELLERS', solid = false } = 
   const serif = "Georgia, 'Times New Roman', 'Noto Serif', serif";
 
   const pf = Math.max(9, Math.round(s * 0.026)); // pattern font size
-  const tw = Math.round(pf * name.length * 0.95); // tile width ≈ text width + gap
-  const th = Math.round(pf * 5.2);
+  // the name is ≈ 0.87 × font size per letter (with its letter spacing); leave a
+  // wide gap after each one and between rows so the mark stays light and sparse
+  const textW = pf * name.length * 0.87;
+  const tw = Math.round(textW + pf * 9); // tile width = name + ~9 letters of space
+  const th = Math.round(pf * 11); // row pitch (two staggered rows per tile)
   const paint = solid
     ? 'fill="#fff"'
     : `fill="#fff" fill-opacity=".2" stroke="#000" stroke-opacity=".07" stroke-width="${Math.max(0.6, pf * 0.05)}"`;

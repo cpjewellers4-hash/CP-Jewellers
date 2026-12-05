@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone } from 'lucide-react';
 import { img } from '../data/images';
-import { STORE, phoneList, storeLocations, whatsappUrl } from '../data/store';
+import { STORE, phoneList, reviewShortLink, storeLocations, whatsappUrl } from '../data/store';
 import { formatPrice } from '../data/products';
 import { imageRef, isStdKind, videoSrc } from './defaults';
 import Qr from './Qr';
@@ -32,7 +32,9 @@ export function adWhatsApp(ad, data = {}) {
   const s = data.store || STORE;
   const a = resolveAd(ad, data);
   const link = ad.kind === 'product' && ad.productId && typeof window !== 'undefined' ? `\n${window.location.origin}/product/${ad.productId}` : '';
-  const text = (ad.waText || '').trim() || `Namaste ${s.name} 🙏\nMujhe "${a.title || 'aapki jewellery'}" ke baare mein jaanna hai. Kripya details aur aaj ka price bhejiye.${link}`;
+  const p = ad.kind === 'product' ? (data.products || []).find((x) => x.id === ad.productId) : null;
+  const meta = p ? [p.karat && `Carat: ${p.karat}`, p.tag && `Tag no.: ${p.tag}`].filter(Boolean).join('  |  ') : '';
+  const text = (ad.waText || '').trim() || `Namaste ${s.name},\n\nMujhe *${a.title || 'aapki jewellery'}* ke baare mein jaanna hai.${meta ? `\n${meta}` : ''}\n\nKripya details aur aaj ka price bhejiye.${link}\n\nDhanyavaad!`;
   return whatsappUrl(text, s);
 }
 
@@ -334,7 +336,7 @@ function ReviewQr({ store, size = 'calc(6.2*var(--u))', light = false, compact =
   const s = store || STORE;
   return (
     <div className="flex items-center gap-[calc(1.2*var(--u))]">
-      <div className="shrink-0 rounded-[calc(0.7*var(--u))] bg-[#f8f3ed] p-[calc(0.4*var(--u))]" style={{ width: size }}><Qr value={s.reviewLink || s.mapsUrl} className="aspect-square w-full" /></div>
+      <div className="shrink-0 rounded-[calc(0.7*var(--u))] bg-[#f8f3ed] p-[calc(0.4*var(--u))]" style={{ width: size }}><Qr value={typeof window !== 'undefined' ? reviewShortLink(1) : (s.reviewLink || s.mapsUrl)} className="aspect-square w-full" /></div>
       <div className="leading-tight">
         <p className="font-label text-[calc(0.72*var(--u))] font-semibold uppercase tracking-[0.28em]" style={{ color: GOLD }}>Scan &amp; review us</p>
         <p className={`mt-[calc(0.35*var(--u))] font-display ${compact ? 'text-[calc(1.1*var(--u))]' : 'text-[calc(1.35*var(--u))]'} ${light ? 'text-[#21170f]' : 'text-[#f6efe6]'}`}>Loved it? Tell others on Google</p>

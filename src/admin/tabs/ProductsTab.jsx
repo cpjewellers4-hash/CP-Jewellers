@@ -5,7 +5,7 @@ import { Field, IconBtn, PageTitle, Toggle, moveItem } from '../ui';
 import { ImageField } from '../ImagePicker';
 import { slugify, watermarkMedia } from '../api';
 import { thumb } from '../../data/images';
-import { formatPrice } from '../../data/products';
+import { KARATS, byKarat, byTag, formatPrice, productMeta } from '../../data/products';
 
 const DEFAULT_TEXT = {
   materials: 'Ask in store for metal purity, weight and making charges.',
@@ -13,7 +13,7 @@ const DEFAULT_TEXT = {
   shipping: 'Please visit our store in Kohka or Supela or call to check availability and today’s price.',
 };
 
-const blankProduct = (category) => ({ id: '', name: '', category, price: 0, badge: '', alt: '', description: '', ...DEFAULT_TEXT, images: ['roseRing'], featured: false, hidden: false, showPrice: true });
+const blankProduct = (category) => ({ id: '', name: '', category, price: 0, badge: '', karat: '', tag: '', alt: '', description: '', ...DEFAULT_TEXT, images: ['roseRing'], featured: false, hidden: false, showPrice: true });
 
 function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClose }) {
   const [p, setP] = useState(initial);
@@ -33,7 +33,7 @@ function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClos
     if (p.price !== '' && (Number(p.price) < 0 || !Number.isFinite(Number(p.price)))) er.price = 'Enter a valid price (0 = price on request).';
     setErrors(er);
     if (Object.keys(er).length) return;
-    onSave({ ...p, id, name: p.name.trim(), price: Number(p.price) || 0, alt: p.alt.trim() || p.name.trim() });
+    onSave({ ...p, id, name: p.name.trim(), price: Number(p.price) || 0, tag: String(p.tag || '').trim().toUpperCase(), alt: p.alt.trim() || p.name.trim() });
   };
 
   return (
@@ -59,6 +59,17 @@ function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClos
                     {errors.category && <p role="alert" className="mt-1 px-1 text-xs text-red-600">{errors.category}</p>}
                   </div>
                   <Field id="p-price" type="number" min={0} step="1" label="Price (₹)" value={p.price} onChange={set('price')} error={errors.price} hint="0 shows “Price on request”" />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="p-karat" className="label mb-1.5 block px-1 text-xs text-muted">Carat (purity)</label>
+                    <select id="p-karat" value={p.karat || ''} onChange={set('karat')} className="w-full rounded-2xl bg-white/85 px-4 py-3 outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa">
+                      <option value="">Not set</option>
+                      {KARATS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
+                    </select>
+                    <p className="mt-1 px-1 text-xs text-muted">On the tag: 91.6 = 22K, 83.33 = 20K, 75.00 = 18K</p>
+                  </div>
+                  <Field id="p-tag" label="Tag no." value={p.tag || ''} onChange={set('tag')} maxLength={20} placeholder="e.g. ER158, DP141" hint="The code on the shop’s tag" />
                 </div>
                 <Field id="p-badge" label="Badge" value={p.badge} onChange={set('badge')} maxLength={30} placeholder="e.g. New, Bestseller" />
                 <Field id="p-desc" as="textarea" rows={3} label="Description" value={p.description} onChange={set('description')} maxLength={800} />
@@ -102,6 +113,7 @@ function ProductEditor({ initial, collections, takenIds, showAll, onSave, onClos
 export default function ProductsTab({ content, setContent }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
+  const [sort, setSort] = useState('list'); // list | karat | tag
   const [editing, setEditing] = useState(null);
   const { products, collections } = content;
   const showAll = content.showPrices !== false;
@@ -111,8 +123,20 @@ export default function ProductsTab({ content, setContent }) {
 
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return products.map((p, i) => ({ p, i })).filter(({ p }) => (cat === 'all' || p.category === cat) && (!t || p.name.toLowerCase().includes(t)));
-  }, [products, q, cat]);
+    const rows = products.map((p, i) => ({ p, i })).filter(({ p }) => (cat === 'all' || p.category === cat) && (!t || p.name.toLowerCase().includes(t) || String(p.tag || '').toLowerCase().includes(t)));
+    if (sort === 'karat') rows.sort((a, b) => byKarat(a.p, b.p) || byTag(a.p, b.p));
+    if (sort === 'tag') rows.sort((a, b) => byTag(a.p, b.p));
+    return rows;
+  }, [products, q, cat, sort]);
+  // make the sorted order the real order on the website (within each collection the site keeps this order)
+  const applyOrder = () => {
+    const cmp = sort === 'karat' ? (a, b) => byKarat(a, b) || byTag(a, b) : byTag;
+    if (!window.confirm(`Arrange all products by ${sort === 'karat' ? 'carat' : 'tag no.'} on the website? You can still move them by hand afterwards.`)) return;
+    setContent((c) => ({ ...c, products: [...c.products].sort(cmp) }));
+    setSort('list');
+  };
+  const withKarat = products.filter((p) => p.karat).length;
+  const withTag = products.filter((p) => p.tag).length;
 
   const setProducts = (fn) => setContent((c) => ({ ...c, products: fn(c.products) }));
   const save = (p) => {
@@ -163,13 +187,26 @@ export default function ProductsTab({ content, setContent }) {
         <label className="relative flex-1">
           <span className="sr-only">Search products</span>
           <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" className="w-full rounded-full bg-white/85 py-3 pl-11 pr-4 text-sm outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or tag no.…" className="w-full rounded-full bg-white/85 py-3 pl-11 pr-4 text-sm outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa" />
         </label>
         <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by collection" className="rounded-full bg-white/85 px-4 py-3 text-sm outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa">
           <option value="all">All collections</option>
           {collections.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products" className="rounded-full bg-white/85 px-4 py-3 text-sm outline-none ring-1 ring-line focus:ring-2 focus:ring-cocoa">
+          <option value="list">Website order</option>
+          <option value="karat">By carat (24K → 14K)</option>
+          <option value="tag">By tag no.</option>
+        </select>
       </div>
+      {sort !== 'list' && (
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-white/70 p-3 text-sm ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-muted">
+            Showing products {sort === 'karat' ? 'by carat' : 'by tag no.'} — {sort === 'karat' ? `${withKarat} of ${products.length} have a carat` : `${withTag} of ${products.length} have a tag no.`}; the rest are at the end.
+          </p>
+          <button type="button" onClick={applyOrder} className="btn btn-dark min-h-10 shrink-0 px-5 text-xs">Use this order on the website</button>
+        </div>
+      )}
 
       {(unmarked.length > 0 || marking.error) && (
         <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 sm:flex-row sm:items-center sm:justify-between">
@@ -200,6 +237,7 @@ export default function ProductsTab({ content, setContent }) {
                 <span>{colName(p.category)}</span>
                 <span className={showAll && p.showPrice !== false ? '' : 'line-through opacity-60'}>{formatPrice(p.price)}</span>
                 {showAll && p.showPrice === false && <span className="font-medium text-stone-600">Price hidden</span>}
+                {productMeta(p) && <span className="font-medium text-cocoa/80">{productMeta(p)}</span>}
                 {p.badge && <span className="rounded-full bg-cream px-2">{p.badge}</span>}
                 {p.hidden && <span className="font-medium text-stone-600">Hidden</span>}
               </p>
@@ -214,7 +252,7 @@ export default function ProductsTab({ content, setContent }) {
                 </span>
               </IconBtn>
               <IconBtn label={p.hidden ? 'Show on site' : 'Hide from site'} onClick={() => toggle(p, 'hidden')}>{p.hidden ? <EyeOff size={15} /> : <Eye size={15} />}</IconBtn>
-              <span className="hidden sm:flex">
+              <span className={sort === 'list' ? 'hidden sm:flex' : 'hidden'}>
                 <IconBtn label="Move up" disabled={i === 0} onClick={() => setProducts((ps) => moveItem(ps, i, i - 1))}><ArrowUp size={15} /></IconBtn>
                 <IconBtn label="Move down" disabled={i === products.length - 1} onClick={() => setProducts((ps) => moveItem(ps, i, i + 1))}><ArrowDown size={15} /></IconBtn>
                 <IconBtn label="Duplicate" onClick={() => duplicate(p)}><Copy size={15} /></IconBtn>

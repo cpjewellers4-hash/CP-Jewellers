@@ -27,7 +27,7 @@ export default function Rates() {
   const updated = rates.updatedAt
     ? new Date(rates.updatedAt).toLocaleString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })
     : '';
-  const wa = whatsappUrl(`Namaste ${STORE.name} 🙏\nAaj ka gold / silver rate confirm kar dijiye.`);
+  const wa = whatsappUrl(`Namaste ${STORE.name},\n\nAaj ka gold / silver rate confirm kar dijiye.\n\nDhanyavaad!`);
 
   return (
     <Page title="Today’s gold & silver rate" description={`Today’s gold (24K, 22K, 20K, 18K) and silver rates at ${STORE.name}, Bhilai.`}>

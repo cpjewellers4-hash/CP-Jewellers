@@ -34,7 +34,8 @@ export const STORE = {
       phone2: '',
       rating: '5.0',
       reviews: 5,
-      reviewUrl: '',
+      // Google “write a review” link for this listing (from its Maps place)
+      reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJjxrdoRMjKToRoRAB5lNbiTI',
     },
   ],
   // derived (see refreshStoreDerived)
@@ -112,6 +113,9 @@ export function phoneList(s = STORE) {
     return true;
   });
 }
+
+/** Short link for store n's Google review page (1 = main, 2 = first branch …) — keeps QR codes small. See /review/:n. */
+export const reviewShortLink = (n) => (typeof window !== 'undefined' ? `${window.location.origin}/review/${n}` : `/review/${n}`);
 
 /** “Kohka & Supela, Bhilai”-style short label covering every location. */
 export function areasLabel(s = STORE) {

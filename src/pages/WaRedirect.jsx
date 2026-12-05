@@ -18,7 +18,7 @@ export default function WaRedirect() {
   useEffect(() => {
     let done = false;
     const go = (url) => { if (!done) { done = true; window.location.replace(url); } };
-    const fallback = () => whatsappUrl(`Namaste ${STORE.name} 🙏\nMujhe aapki jewellery ke baare mein jaanna hai.`);
+    const fallback = () => whatsappUrl(`Namaste ${STORE.name},\n\nMujhe aapki jewellery ke baare mein jaanna hai.\n\nDhanyavaad!`);
     fetchContent(6000)
       .then((p) => {
         applyContent(p);

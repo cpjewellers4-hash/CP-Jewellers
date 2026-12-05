@@ -3,6 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import { DEFAULT_TURSO_URL, kvGet, kvGetMany, kvSet, mediaDelete, mediaGet, mediaList, mediaPut, usingTurso } from './db.js';
 import { LIVE_TTL, computeLiveItems, fetchSpot } from './liveRates.js';
+import { generateReview, reviewAiEnabled } from './reviewAssist.js';
 import { clearCookie, createSession, hashPassword, isAuthed, sessionCookie, verifyPassword } from './auth.js';
 
 const DOCS = ['content', 'screen', 'rates'];
@@ -211,6 +212,19 @@ export async function handle(req, res, pathOverride) {
       }
       attempts.delete(ip);
       return send(res, 200, { ok: true }, { 'Set-Cookie': sessionCookie(await createSession(), req) });
+    }
+
+    // Public: review helper for the /review/:n page (customer's own notes → editable suggestion).
+    if (path === '/api/review-assist' && method === 'GET') return send(res, 200, { enabled: reviewAiEnabled() });
+    if (path === '/api/review-assist' && method === 'POST') {
+      const body = await readJson(req);
+      try {
+        const { status, body: out } = await generateReview(body, clientIp(req));
+        return send(res, status, out);
+      } catch (e) {
+        console.error('[review-assist]', e?.status || '', e?.message);
+        return fail(res, 502, 'The suggestion service is busy. Please try again, or write your review yourself.');
+      }
     }
 
     if (path === '/api/admin/logout' && method === 'POST') {

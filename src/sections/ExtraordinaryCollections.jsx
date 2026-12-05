@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Img from '../components/Img';
@@ -16,13 +16,14 @@ import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 const getItems = () => collections.map((c) => ({ ...c, count: visibleProducts().filter((p) => p.category === c.slug).length }));
 
 /** Desktop: expanding panel. The active panel widens and reveals its details. */
-function Panel({ c, active, onActivate }) {
+function Panel({ c, active, onActivate, onLeave }) {
   return (
     <Link
       to={`/collections/${c.slug}`}
       data-card
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
+      onMouseEnter={() => onActivate(false)}
+      onMouseLeave={onLeave}
+      onFocus={() => onActivate(true)}
       aria-label={`${c.title} — ${c.count} designs`}
       className={`group relative block h-full min-w-0 overflow-hidden rounded-[24px] bg-sand transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${active ? 'grow-[3.2]' : 'grow'}`}
       style={{ flexBasis: 0 }}
@@ -73,6 +74,15 @@ function Tile({ c, wide = false }) {
 export default function ExtraordinaryCollections() {
   const items = getItems();
   const [active, setActive] = useState(0);
+  // hover intent: a panel opens only when the cursor rests on it briefly, so sweeping
+  // across the row (or sitting on a moving edge while panels resize) doesn't make them jump
+  const hoverTimer = useRef(0);
+  const activate = (i, now = false) => {
+    clearTimeout(hoverTimer.current);
+    if (now) setActive(i);
+    else hoverTimer.current = setTimeout(() => setActive(i), 160);
+  };
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
   const scope = useGsap((root) => {
     fadeUp(root.querySelectorAll('[data-intro]'), { stagger: 0.1 });
@@ -105,7 +115,7 @@ export default function ExtraordinaryCollections() {
         {/* Desktop: expanding panels */}
         <div data-cards className="mt-12 hidden h-[min(72vh,620px)] gap-3 lg:flex">
           {items.map((c, i) => (
-            <Panel key={c.slug} c={c} active={active === i} onActivate={() => setActive(i)} />
+            <Panel key={c.slug} c={c} active={active === i} onActivate={(now) => activate(i, now)} onLeave={() => clearTimeout(hoverTimer.current)} />
           ))}
         </div>
 

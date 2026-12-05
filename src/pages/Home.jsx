@@ -16,7 +16,7 @@ const Hold = () => <div aria-hidden="true" className="min-h-[80vh]" />;
 
 export default function Home() {
   return (
-    <Page description="C.P. Jewellers — gold, silver and diamond jewellery stores in Bhilai, Chhattisgarh: main store on Sirsa Road, Kohka and branch at Shop no 133, Akash Ganga, Supela. Call 088171 99991.">
+    <Page description="C.P. Jewellers — gold, silver and diamond jewellery stores in Bhilai, Chhattisgarh: main store on Sirsa Road, Kohka and branch at Shop no 133, Akash Ganga, Supela. Browse necklaces, earrings, jhumkas, bangles, rings and more.">
       <Hero />
       <Suspense fallback={<Hold />}>
         <EditorialGallery />

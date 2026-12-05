@@ -17,7 +17,7 @@ export function img(ref, { marked = false } = {}) {
   if (typeof ref === 'string' && manifest[ref]) {
     const m = manifest[ref];
     // store product photos: one file with the watermark already burned in
-    if (m.f) return { src: `/images/${m.f}`, srcSet: undefined, width: m.w, height: m.h };
+    if (m.f) return { src: `/images/${m.f}${m.v ? `?v=${m.v}` : ''}`, srcSet: undefined, width: m.w, height: m.h };
     const v = marked ? `${ref}-wm` : ref; // -wm copies carry the burned-in watermark
     return {
       src: `/images/${v}-1600.webp`,

@@ -2,7 +2,7 @@
 // defaults *before* the site renders (see main.jsx). Every field is validated
 // so bad data can never break the page; anything missing keeps its default.
 import { STORE, STORE_FIELDS, refreshStoreDerived } from '../data/store';
-import { products, CATALOG_VERSION } from '../data/products';
+import { products, CATALOG_VERSION, isKarat } from '../data/products';
 import { collections } from '../data/collections';
 import { SITE } from '../data/site';
 
@@ -48,6 +48,8 @@ function cleanProduct(p) {
     category: str(p.category, 60) || '',
     price: Number.isFinite(Number(p.price)) ? Math.max(0, Number(p.price)) : 0,
     badge: str(p.badge, 30) || '',
+    karat: isKarat(p.karat) ? p.karat : '',
+    tag: (str(p.tag, 20) || '').trim().toUpperCase(),
     alt: str(p.alt, 200) || str(p.name, 100),
     description: str(p.description, 800) || '',
     materials: str(p.materials, 300) || '',
@@ -109,6 +111,8 @@ export function applyContent(payload) {
   const base = defaultContent();
 
   Object.assign(STORE, base.store, c ? cleanStore(c.store) : {});
+  // a store published without a review link keeps the built-in one (matched by plus code)
+  STORE.branches = (STORE.branches || []).map((b) => (b.reviewUrl ? b : { ...b, reviewUrl: (base.store.branches || []).find((d) => d.plusCode && d.plusCode === b.plusCode)?.reviewUrl || '' }));
   refreshStoreDerived();
 
   Object.assign(SITE.hero, base.hero, c ? cleanHero(c.hero) : {});
@@ -148,15 +152,21 @@ export async function fetchContent(timeoutMs = 2500) {
 }
 
 /** Load published content before first render; fall back to cache, then defaults. */
+let bootVersions = null;
+/** Versions of the published docs this page was rendered with (for auto-update checks). */
+export const getBootVersions = () => bootVersions;
+
 export async function bootContent() {
   try {
     const data = await fetchContent();
     applyContent(data);
     writeCache(data);
+    bootVersions = data?.versions || null;
     return data;
   } catch {
     const cached = readCache();
     if (cached) applyContent(cached);
+    bootVersions = cached?.versions || null;
     return cached;
   }
 }

@@ -232,3 +232,9 @@ html[data-nav="hidden"] .sticky-under-nav { top: calc(var(--band-h, 0px) + 10px)
     display: block; padding: 4rem; text-align: center; font: 20px Georgia, serif;
   }
 }
+
+/* Instagram icon: site colour normally, Instagram's own gradient on hover / focus */
+.ig-icon .ig-plain, .ig-icon .ig-color { transition: opacity .35s ease; }
+.ig-icon .ig-color { opacity: 0; }
+a:hover .ig-icon .ig-color, a:focus-visible .ig-icon .ig-color { opacity: 1; }
+a:hover .ig-icon .ig-plain, a:focus-visible .ig-icon .ig-plain { opacity: 0; }

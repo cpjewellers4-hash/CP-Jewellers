@@ -7,6 +7,7 @@ import { curtainVariants } from './animations/pageTransitions';
 import { useUI } from './store/cartStore';
 import SmoothScroll from './components/SmoothScroll';
 import Preloader from './components/Preloader';
+import { useAutoUpdate, wasAutoReloaded } from './hooks/useAutoUpdate';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import RateBand from './components/RateBand';
@@ -36,6 +37,7 @@ const Rates = lazy(loadRates);
 // Standalone tools (no site chrome, loader or smooth scroll)
 const Screen = lazy(() => import('./pages/Screen'));
 const WaRedirect = lazy(() => import('./pages/WaRedirect'));
+const ReviewRedirect = lazy(() => import('./pages/ReviewRedirect'));
 const Admin = lazy(() => import('./pages/Admin'));
 /* ---- scroll positions per history entry (kept for the browser session) ---- */
 const POS_KEY = 'cp-scroll-positions';
@@ -84,13 +86,15 @@ function restorePosition(y, onDone) {
   timer = setTimeout(check, 50);
 }
 
-const isStandalone = (path) => /^\/(screen|admin|w)(\/|$)/.test(path);
+const isStandalone = (path) => /^\/(screen|admin|w|review)(\/|$)/.test(path);
 
 export default function App() {
   const location = useLocation();
   const navType = useNavigationType(); // 'POP' = browser back / forward
   const standalone = isStandalone(location.pathname);
-  const [loading, setLoading] = useState(() => !isStandalone(window.location.pathname));
+  // after an automatic refresh (new content / new version) skip the intro animation
+  const [skipIntro] = useState(() => wasAutoReloaded());
+  const [loading, setLoading] = useState(() => !isStandalone(window.location.pathname) && !skipIntro);
   const setReady = useUI((s) => s.setReady);
   const ready = useUI((s) => s.ready);
   const overlayOpen = useUI((s) => s.cartOpen || s.searchOpen || s.menuOpen);
@@ -102,6 +106,9 @@ export default function App() {
     setReady();
     ScrollTrigger.refresh();
   }, [setReady]);
+  useEffect(() => { if (skipIntro) onReveal(); }, [skipIntro, onReveal]);
+  // keep the open site up to date by itself (no manual reload)
+  useAutoUpdate(!standalone);
   // Loader fully gone → unmount it and unlock scrolling.
   const onLoaded = useCallback(() => setLoading(false), []);
 
@@ -178,6 +185,7 @@ export default function App() {
           <Route path="/screen" element={<Screen />} />
           <Route path="/admin/*" element={<Admin />} />
           <Route path="/w/:id" element={<WaRedirect />} />
+          <Route path="/review/:n" element={<ReviewRedirect />} />
         </Routes>
       </Suspense>
     );

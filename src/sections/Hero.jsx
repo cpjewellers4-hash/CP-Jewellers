@@ -9,10 +9,12 @@ import { useUI } from '../store/cartStore';
 import { useReducedMotion } from '../hooks/useMediaQuery';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { EASE_LUXE } from '../animations/pageTransitions';
-import { STORE, areasLabel } from '../data/store';
+import { STORE, storeLocations } from '../data/store';
 import { SITE } from '../data/site';
 
 // Hero slides come from SITE.hero (editable in Admin → Home page).
+// store chips under the hero buttons (no lift on hover: a moving target makes the cursor flicker on and off it)
+const CHIP = 'flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-colors duration-300 hover:bg-cream';
 const PROOF = ['stackRing', 'hoopsStone', 'goldPendant'];
 
 export default function Hero() {
@@ -188,25 +190,31 @@ export default function Hero() {
               Visit Store
             </Link>
           </div>
-          <ul className="mt-9 hidden flex-wrap gap-2.5 lg:flex">
-            <li>
-              <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
-                <Star size={14} className="fill-gold text-gold" /> {STORE.rating} on Google
-              </a>
-            </li>
-            <li>
-              <a href={STORE.mapsUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
-                <MapPin size={14} /> {areasLabel()}
-              </a>
-            </li>
-            {[[STORE.phone, STORE.tel], [STORE.phone2, STORE.tel2]].filter(([p, t]) => p && t).map(([p, t]) => (
-              <li key={t}>
-                <a href={`tel:${t}`} className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2.5 text-sm shadow-[0_6px_18px_-12px_rgba(51,37,29,.5)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream">
-                  <Phone size={14} /> {p}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {/* one row per store — main store first, then the branch: rating, address, then its numbers */}
+          {/* rows may run wider than the text above so each store stays on one line */}
+          <div className="mt-9 hidden w-max max-w-[min(46rem,88vw)] flex-col gap-2.5 lg:flex">
+            {storeLocations().map((l) => {
+              // short address: first line, plus the area when the line doesn't already name it
+              const line = String(l.addressLines?.[0] || '').trim();
+              const area = String(l.area || '').split(',')[0].trim();
+              const addr = line && area && !line.toLowerCase().includes(area.toLowerCase()) ? `${line}, ${area}` : line || area;
+              return (
+              <ul key={l.address} className="flex flex-wrap gap-2.5">
+                <li>
+                  <a href={l.mapsUrl} target="_blank" rel="noreferrer" className={CHIP} title="Open in Google Maps">
+                    {l.rating && <><Star size={14} className="fill-gold text-gold" /> {l.rating}<span className="mx-0.5 text-muted">·</span></>}
+                    <MapPin size={14} /> {addr}
+                  </a>
+                </li>
+                {[[l.phone, l.tel], [l.phone2, l.tel2]].filter(([p, t]) => p && t).map(([p, t]) => (
+                  <li key={t}>
+                    <a href={`tel:${t}`} className={CHIP}><Phone size={14} /> {p}</a>
+                  </li>
+                ))}
+              </ul>
+              );
+            })}
+          </div>
         </div>
 
         {/* Bottom right: social proof */}

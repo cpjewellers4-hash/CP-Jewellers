@@ -5,7 +5,7 @@ import Qr from '../ads/Qr';
 import { useGsap } from '../hooks/useGsap';
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig';
 import { collections } from '../data/collections';
-import { STORE, areasLabel, storeLocations } from '../data/store';
+import { STORE, areasLabel, reviewShortLink, storeLocations } from '../data/store';
 import InstagramIcon from './InstagramIcon';
 import { SITE } from '../data/site';
 
@@ -44,15 +44,20 @@ export default function Footer() {
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-champagne/75">
                 {SITE.texts.footerAbout}
               </p>
-              <a href={STORE.reviewLink} target="_blank" rel="noreferrer" aria-label={`Review ${STORE.name} on Google`}
-                className="group mt-6 flex w-fit items-center gap-4 rounded-2xl bg-champagne/10 p-3 pr-6 transition-colors hover:bg-champagne/15">
-                <span className="block rounded-xl bg-[#F8F3ED] p-1.5"><Qr value={STORE.reviewLink} className="h-[84px] w-[84px]" /></span>
-                <span className="block">
-                  <span className="label block text-[0.68rem] text-gold">Scan to review us</span>
-                  <span className="mt-1 block font-display text-lg leading-tight text-cream">Loved your jewellery?<br />Tell others on Google</span>
-                  <span className="mt-1.5 flex items-center gap-1.5 text-xs text-champagne/75"><Star size={12} className="fill-gold text-gold" aria-hidden /> {STORE.rating} · {STORE.reviews} reviews</span>
-                </span>
-              </a>
+              {/* one Google review QR per store: main store first, then the branch */}
+              <div className="mt-6 grid gap-3">
+                {storeLocations().map((l, i) => (
+                  <a key={l.address} href={l.reviewLink} target="_blank" rel="noreferrer" aria-label={`Review ${STORE.name} ${l.label} (${String(l.area || '').split(',')[0]}) on Google`}
+                    className="group flex w-fit items-center gap-4 rounded-2xl bg-champagne/10 p-3 pr-6 transition-colors hover:bg-champagne/15">
+                    <span className="block rounded-xl bg-[#F8F3ED] p-1.5"><Qr value={reviewShortLink(i + 1)} className="h-[84px] w-[84px]" /></span>
+                    <span className="block">
+                      <span className="label block text-[0.68rem] text-gold">Scan to review · {l.label}{l.area ? ` · ${String(l.area).split(',')[0]}` : ''}</span>
+                      <span className="mt-1 block font-display text-lg leading-tight text-cream">Loved your jewellery?<br />Tell others on Google</span>
+                      {l.rating && <span className="mt-1.5 flex items-center gap-1.5 text-xs text-champagne/75"><Star size={12} className="fill-gold text-gold" aria-hidden /> {l.rating} · {l.reviews} reviews</span>}
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div data-reveal className="grid grid-cols-2 gap-10 lg:col-span-3 lg:col-start-6">
@@ -71,7 +76,7 @@ export default function Footer() {
             <div data-reveal className="lg:col-span-3 lg:col-start-10">
               <p className="label mb-6 text-cream">{storeLocations().length > 1 ? 'Visit our stores' : 'Visit the store'}</p>
               <ul className="space-y-5 text-sm text-champagne/80">
-                {storeLocations().map((l) => (
+                {storeLocations().map((l, i) => (
                   <li key={l.address} className="flex gap-3">
                     <MapPin size={16} strokeWidth={1.3} className="mt-0.5 shrink-0" />
                     <div>

@@ -40,7 +40,7 @@ export default function SearchOverlay() {
     if (!t) return [];
     const words = t.split(/\s+/);
     return visibleProducts().filter((p) => {
-      const hay = `${p.name} ${p.category} ${p.description}`.toLowerCase();
+      const hay = `${p.name} ${p.category} ${p.description} ${p.karat || ''} ${p.tag || ''}`.toLowerCase();
       return words.every((w) => hay.includes(w.replace(/s$/, '')));
     });
   }, [q]);

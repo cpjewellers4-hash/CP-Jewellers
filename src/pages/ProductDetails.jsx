@@ -12,7 +12,7 @@ import Img from '../components/Img';
 import ImageMark from '../components/ImageMark';
 import ProductCard from '../components/ProductCard';
 import MagneticButton from '../components/MagneticButton';
-import { getProduct, shownPrice, visibleProducts } from '../data/products';
+import { getProduct, productMeta, shownPrice, visibleProducts } from '../data/products';
 import { getCollection } from '../data/collections';
 import { useCart, useUI, MAX_ITEM_QTY } from '../store/cartStore';
 import { useGsap } from '../hooks/useGsap';
@@ -112,6 +112,12 @@ function ProductView({ product }) {
               </nav>
               {product.badge && <p data-fade className="label mt-5 inline-flex rounded-full bg-[#EFE4D6] px-3 py-1.5 text-xs">{product.badge}</p>}
               <h1 className="display mt-4 text-[2.6rem] leading-[1.05] sm:text-5xl lg:text-[3.8rem]">{product.name}</h1>
+              {productMeta(product) && (
+                <p data-fade className="mt-3 flex flex-wrap gap-2 text-sm">
+                  {product.karat && <span className="rounded-full bg-[#EFE4D6] px-3 py-1 font-medium">{product.karat}</span>}
+                  {product.tag && <span className="rounded-full bg-[#EFE4D6] px-3 py-1">Tag no. <span className="font-medium tabular-nums">{product.tag}</span></span>}
+                </p>
+              )}
               {shownPrice(product) && (
                 <p data-fade className="mt-4 font-display text-3xl tabular-nums">
                   {shownPrice(product)}

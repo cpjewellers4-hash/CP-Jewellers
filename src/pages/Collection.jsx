@@ -4,7 +4,7 @@ import Page from '../components/Page';
 import PageHeader from '../components/PageHeader';
 import ProductCard from '../components/ProductCard';
 import SectionCard from '../components/SectionCard';
-import { visibleProducts } from '../data/products';
+import { byKarat, byTag, visibleProducts } from '../data/products';
 import { collections, getCollection } from '../data/collections';
 import { gsap, Flip, ScrollTrigger, prefersReducedMotion } from '../animations/gsapConfig';
 
@@ -13,6 +13,8 @@ const PAGE = 24; // cards shown at once; 'Load more' adds another page
 const SORTS = {
   featured: { label: 'Featured', fn: () => 0 },
   name: { label: 'Name', fn: (a, b) => a.name.localeCompare(b.name) },
+  karat: { label: 'Carat', fn: (a, b) => byKarat(a, b) || byTag(a, b) },
+  tag: { label: 'Tag no.', fn: byTag },
 };
 
 /**
